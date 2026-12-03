@@ -1,0 +1,93 @@
+import {useEffect,useRef,useState} from 'react';
+import {Game} from './games';
+import type {Snapshot,Ticket} from '../../packages/shared/match';
+import {PETIT_BAC_CATEGORIES} from '../../packages/shared/quiz';
+import {getFirebaseAuth} from './auth/firebase';
+
+export async function request<T>(path:string,body?:object,token?:string):Promise<T>{
+ const firebaseToken=await getFirebaseAuth().currentUser?.getIdToken();
+ if(!firebaseToken)throw Error('Session Google expirée. Reconnecte-toi.');
+ const res=await fetch('/api/rooms'+path,{
+  method:body?'POST':'GET',
+  headers:{'X-Firebase-Token':firebaseToken,...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},
+  body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(10000),
+ }).catch(()=>{throw Error('Connexion au serveur impossible. Réessaie dans un instant.')});
+ const data=await res.json().catch(()=>{throw Error('Serveur de jeu indisponible. Réessaie dans un instant.')});
+ if(!res.ok)throw Object.assign(Error(data.message??'Serveur indisponible.'),{status:res.status});
+ return data;
+}
+
+function Scoreboard({state,myId}:{state:Snapshot,myId?:string}){
+ const scores=state.scores??{};
+ const ranked=[...state.players].sort((a,b)=>(scores[b.id]??0)-(scores[a.id]??0)||a.name.localeCompare(b.name,'fr'));
+ return <section className="score-panel" aria-label="Classement et points">
+  <div className="score-panel-head"><span className="eyebrow">TABLEAU DES SCORES</span><span>{state.players.length} joueur{state.players.length>1?'s':''}</span></div>
+  <div className="my-score"><span>Mes points</span><strong>{myId?scores[myId]??0:0}</strong><small>pts</small></div>
+  <ol className="score-list">{ranked.map((player,i)=><li className={player.id===myId?'is-me':''} key={player.id}><span className="score-rank">{String(i+1).padStart(2,'0')}</span><span className="score-name">{player.name}{player.id===myId&&<small> · toi</small>}</span><strong>{scores[player.id]??0}</strong></li>)}</ol>
+ </section>;
+}
+
+function VerdictButton({valid,onClick,disabled}:{valid:boolean,onClick:()=>void,disabled:boolean}){
+ return <button type="button" className={'verdict-button '+(valid?'verdict-cancel':'verdict-validate')} disabled={disabled} onClick={onClick}>{valid?'Annuler':'Valider'}</button>;
+}
+
+function Review({state,busy,act}:{state:Snapshot,busy:boolean,act:(action:string,body?:object)=>Promise<void>}){
+ const sheet=state.review;
+ const index=state.reviewIndex??0;
+ if(!sheet)return <div className="status-card"><h2>Correction en cours…</h2></div>;
+ return <>
+  <div className="review-card">
+   <div className="review-top"><span className="eyebrow">CORRECTION {index+1} / {state.total}</span><h2>{sheet.title}</h2>{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle <strong>{sheet.solution}</strong></p></div>
+   <ul className="review-list">{state.players.map(player=>{const mark=sheet.marks[player.id];return <li key={player.id}>
+    <div className="review-player"><strong>{player.name}</strong>{mark?.distanceKm!==undefined&&<span>Écart : {Math.round(mark.distanceKm)} km</span>}</div>
+    {mark?.cells?<ul className="review-cells">{mark.cells.map((cell,k)=><li key={k}><span className="review-response">{PETIT_BAC_CATEGORIES[k]} · {cell.word||'—'}</span><div className="review-actions"><strong>{cell.correct?'2':'0'} pts</strong>{state.admin&&cell.word&&<VerdictButton valid={cell.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,cell:k,correct:!cell.correct})}/>}</div></li>)}</ul>
+    :<div className="review-answer"><span className="review-response">{mark?.distanceKm!==undefined?'Repère placé':mark?.value||'Aucune réponse'}{mark&&mark.distanceKm===undefined&&mark.value?` · ${(mark.elapsed/1000).toFixed(2)} s`:''}</span><div className="review-actions"><strong>{mark?.points??0} pts</strong>{state.admin&&mark?.value&&mark.distanceKm===undefined&&<VerdictButton valid={mark.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,correct:!mark.correct})}/>}</div></div>}
+   </li>})}</ul>
+  </div>
+  <div className="review-footer">{state.admin?<button className="primary-action" disabled={busy} onClick={()=>void act('next')}>{index+1===state.total?'Voir le classement final':'Correction suivante →'}</button>:<p>En attente de l’admin pour la correction suivante…</p>}</div>
+ </>;
+}
+
+export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>void}){
+ const [state,set]=useState<Snapshot>(),[error,setError]=useState(''),[busy,lock]=useState(false),[copied,setCopied]=useState(false);
+ const version=useRef(0),working=useRef(false);
+ const path='/'+ticket.code+'/';
+ useEffect(()=>{
+  let active=true;let timer:ReturnType<typeof setTimeout>;
+  async function poll(){
+   const current=version.current;
+   if(!working.current)try{
+    const next=await request<Snapshot>(path+'state',undefined,ticket.token);
+    if(active&&current===version.current)set(next);
+   }catch(e){if(active){setError((e as Error).message);if([403,404].includes((e as {status?:number}).status??0)){leave(true);return}}}
+   if(active)timer=setTimeout(poll,500);
+  }
+  void poll();return ()=>{active=false;clearTimeout(timer)};
+ },[path,ticket.token]);
+ async function act(action:string,body:object={}){
+  if(working.current)return;
+  working.current=true;version.current++;lock(true);setError('');
+  try{set(await request<Snapshot>(path+action,body,ticket.token))}catch(e){setError((e as Error).message)}finally{working.current=false;lock(false)}
+ }
+ const duration=state?.duration??1;
+ const timeLeft=state?.seconds??0;
+ const remaining=Math.max(0,Math.min(100,timeLeft/duration*100));
+ const me=state?.players.find(player=>player.id===ticket.id);
+ const allReady=!!state?.players.length&&state.players.every(player=>player.ready);
+ async function copyCode(){try{await navigator.clipboard.writeText(ticket.code);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setError('Copie impossible. Sélectionne le code pour le copier.')}}
+ return <section className={'game-shell phase-'+(state?.phase??'loading')}>
+  <div className="game-toolbar"><button className="text-action" onClick={()=>leave()}>← Retour au jeu</button><span>Partie classique</span></div>
+  {error&&<p className="game-error" role="alert">{error}</p>}
+  {!state?<div className="status-card"><p>Connexion au salon…</p></div>:<>
+   {state.phase==='lobby'&&<div className="game-layout lobby-layout"><div className="lobby-card"><span className="eyebrow">SALLE D’ATTENTE</span><h1>Prêts pour jouer ?</h1><p>Partage ce code avec les autres joueurs. Chacun doit se déclarer prêt avant le départ.</p><div className="lobby-code"><div><small>CODE DU SALON</small><strong>{ticket.code}</strong></div><button type="button" className="secondary-action" onClick={()=>void copyCode()}>{copied?'Copié !':'Copier le code'}</button></div><div className="lobby-count"><strong>{state.players.filter(player=>player.ready).length} / {state.players.length}</strong><span>joueurs prêts</span></div><div className="lobby-players">{state.players.map(player=><span className={player.ready?'is-ready':''} key={player.id}>{player.name} <small>{player.ready?'Prêt':'En attente'}</small></span>)}</div><p className="lobby-rules">Les réponses et les points seront dévoilés à la fin de la manche.</p><div className="lobby-actions"><button className={me?.ready?'secondary-action':'primary-action'} disabled={busy} onClick={()=>void act('ready',{ready:!me?.ready})}>{me?.ready?'Annuler ma préparation':'Je suis prêt'}</button>{state.admin?<button className="primary-action" disabled={busy||!allReady} onClick={()=>void act('start')}>Lancer les 20 questions →</button>:<p className="waiting-note">{allReady?'En attente du départ donné par l’hôte…':'En attente des autres joueurs…'}</p>}</div></div></div>}
+   {state.phase==='playing'&&state.question&&<div className="game-layout playing-layout"><div className="game-main">
+    <div className="round-hud"><div className="round-counter"><span className="eyebrow">QUESTION</span><strong>{String(state.index+1).padStart(2,'0')}<small> / {state.total}</small></strong></div><div className={'round-timer'+(timeLeft<=10?' is-urgent':'')} role="timer" aria-label={`Temps restant : ${timeLeft} secondes`}><span>Temps restant</span><strong>{timeLeft}<small> s</small></strong></div></div>
+    <div className="timer-track" role="progressbar" aria-label="Temps restant" aria-valuenow={timeLeft} aria-valuemax={duration} aria-valuemin={0}><span style={{width:remaining+'%'}}/></div>
+    <div className="question-card">{state.answered?<div className="answer-confirmation"><span aria-hidden="true">✓</span><h2>Réponse enregistrée</h2><p>La question suivante arrive quand tout le monde a répondu ou à la fin du chrono.</p></div>:<Game key={state.index} q={state.question} storageKey={ticket.code+'-'+ticket.id+'-'+state.index} save={async value=>{try{await request(path+'draft',{index:state.index,value},ticket.token)}catch(e){if(!String(e).includes('fermée')&&!String(e).includes('déjà enregistrée'))setError('Sauvegarde de la grille interrompue.')}}} busy={busy||timeLeft===0} send={value=>void act('answer',{index:state.index,value})}/>}
+    </div>
+   </div></div>}
+   {state.phase==='review'&&<div className="game-layout review-layout"><div className="game-main"><Review state={state} busy={busy} act={act}/></div><Scoreboard state={state} myId={ticket.id}/></div>}
+   {state.phase==='published'&&<div className="game-layout published-layout"><div className="result-heading"><span className="eyebrow">PARTIE TERMINÉE</span><h1>Classement final</h1><p>Merci d’avoir joué !</p></div><Scoreboard state={state} myId={ticket.id}/></div>}
+  </>}
+ </section>;
+}

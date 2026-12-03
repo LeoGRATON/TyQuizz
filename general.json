@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "general-001",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Quelle est la capitale de l'Australie ?",
+    "answer": "Canberra",
+    "explanation": "Ce n'est ni Sydney ni Melbourne : Canberra a été construite pour départager les deux."
+  },
+  {
+    "id": "general-002",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Quel est le plus long fleuve d'Afrique ?",
+    "answer": "Le Nil",
+    "aliases": [
+      "Nil"
+    ]
+  },
+  {
+    "id": "general-003",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Dans quel pays se trouve la ville de Tombouctou ?",
+    "answer": "Mali"
+  },
+  {
+    "id": "general-004",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Quelle est la capitale du Canada ?",
+    "answer": "Ottawa",
+    "explanation": "Ce n'est ni Toronto ni Montréal."
+  },
+  {
+    "id": "general-005",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Combien de pays ont une frontière terrestre avec la France métropolitaine ?",
+    "answer": "8",
+    "aliases": [
+      "huit"
+    ],
+    "explanation": "Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre et Espagne."
+  },
+  {
+    "id": "general-006",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Quel détroit sépare l'Asie de l'Amérique ?",
+    "answer": "Le détroit de Béring",
+    "aliases": [
+      "Béring",
+      "Bering"
+    ]
+  },
+  {
+    "id": "general-007",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Quelle ville est surnommée « la Ville rose » ?",
+    "answer": "Toulouse",
+    "explanation": "À cause de la brique de terre cuite de ses bâtiments."
+  },
+  {
+    "id": "general-008",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Dans quelle ville se trouve le Manneken-Pis ?",
+    "answer": "Bruxelles"
+  },
+  {
+    "id": "general-009",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lima est la capitale de quel pays ?",
+    "answer": "Pérou"
+  },
+  {
+    "id": "general-010",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Quelle est la capitale de la Nouvelle-Zélande ?",
+    "answer": "Wellington",
+    "explanation": "Ce n'est pas Auckland, la plus grande ville du pays."
+  },
+  {
+    "id": "general-011",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Quel est le plus petit département français en superficie ?",
+    "answer": "Paris",
+    "aliases": [
+      "Paris (75)",
+      "75"
+    ],
+    "explanation": "Environ 105 km², devant les Hauts-de-Seine."
+  },
+  {
+    "id": "general-012",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "En plus du Rhône, quel cours d'eau traverse Lyon ?",
+    "answer": "La Saône",
+    "aliases": [
+      "Saône"
+    ]
+  },
+  {
+    "id": "general-013",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Dans quel pays se trouve la cité antique de Pétra ?",
+    "answer": "Jordanie"
+  },
+  {
+    "id": "general-014",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Quelle est la capitale de la Turquie ?",
+    "answer": "Ankara",
+    "explanation": "Ce n'est pas Istanbul, la plus grande ville."
+  },
+  {
+    "id": "general-015",
+    "game": "general",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Quelle est la capitale du Maroc ?",
+    "answer": "Rabat",
+    "explanation": "Ce n'est pas Casablanca, la plus grande ville."
+  },
+  {
+    "id": "general-016",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "En quelle année a eu lieu la bataille de Marignan ?",
+    "answer": "1515",
+    "explanation": "Victoire de François Iᵉʳ en Italie."
+  },
+  {
+    "id": "general-017",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Quel roi de France était surnommé le Roi-Soleil ?",
+    "answer": "Louis XIV",
+    "aliases": [
+      "Louis 14"
+    ]
+  },
+  {
+    "id": "general-018",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Qui a été le premier président de la Ve République ?",
+    "answer": "Charles de Gaulle",
+    "aliases": [
+      "De Gaulle"
+    ]
+  },
+  {
+    "id": "general-019",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "En quelle année a eu lieu le débarquement en Normandie ?",
+    "answer": "1944",
+    "explanation": "Le 6 juin 1944, le « D-Day »."
+  },
+  {
+    "id": "general-020",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Quelle reine de France a été guillotinée en 1793 ?",
+    "answer": "Marie-Antoinette"
+  },
+  {
+    "id": "general-021",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 3,
+    "question": "Qui a été le premier empereur romain ?",
+    "answer": "Auguste",
+    "aliases": [
+      "Octave",
+      "Octavien"
+    ],
+    "explanation": "Jules César n'a jamais été empereur : c'est son fils adoptif Octave, devenu Auguste en 27 av. J.-C."
+  },
+  {
+    "id": "general-022",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Quelle guerre a opposé la France et l'Angleterre de 1337 à 1453 ?",
+    "answer": "La guerre de Cent Ans",
+    "aliases": [
+      "Guerre de Cent Ans"
+    ],
+    "explanation": "Elle a en réalité duré 116 ans."
+  },
+  {
+    "id": "general-023",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Quel navigateur portugais a dirigé la première expédition autour du monde ?",
+    "answer": "Fernand de Magellan",
+    "aliases": [
+      "Magellan"
+    ],
+    "explanation": "Il est mort en route, aux Philippines : c'est son équipage qui a terminé le voyage."
+  },
+  {
+    "id": "general-024",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Quel président américain a été assassiné à Dallas en 1963 ?",
+    "answer": "John F. Kennedy",
+    "aliases": [
+      "Kennedy",
+      "JFK"
+    ]
+  },
+  {
+    "id": "general-025",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Quel traité a mis fin à la Première Guerre mondiale entre les Alliés et l'Allemagne ?",
+    "answer": "Le traité de Versailles",
+    "aliases": [
+      "Versailles"
+    ],
+    "explanation": "Signé le 28 juin 1919."
+  },
+  {
+    "id": "general-026",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Quel pharaon a été découvert dans une tombe presque intacte en 1922 ?",
+    "answer": "Toutânkhamon",
+    "aliases": [
+      "Toutankhamon"
+    ],
+    "explanation": "Par l'archéologue britannique Howard Carter."
+  },
+  {
+    "id": "general-027",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Comment s'appelait la ville gauloise où Vercingétorix a capitulé ?",
+    "answer": "Alésia",
+    "explanation": "En 52 av. J.-C., face à Jules César."
+  },
+  {
+    "id": "general-028",
+    "game": "general",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Quelle scientifique a reçu deux prix Nobel dans deux sciences différentes ?",
+    "answer": "Marie Curie",
+    "aliases": [
+      "Curie"
+    ],
+    "explanation": "Physique en 1903, chimie en 1911."
+  },
+  {
+    "id": "general-029",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Quel est le symbole chimique de l'or ?",
+    "answer": "Au",
+    "explanation": "Du latin aurum."
+  },
+  {
+    "id": "general-030",
+    "game": "general",
+    "theme": "espace",
+    "difficulty": 1,
+    "question": "Quelle planète est la plus proche du Soleil ?",
+    "answer": "Mercure"
+  },
+  {
+    "id": "general-031",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 1,
+    "question": "Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?",
+    "answer": "Le dioxyde de carbone",
+    "aliases": [
+      "CO2",
+      "gaz carbonique"
+    ]
+  },
+  {
+    "id": "general-032",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Combien de chromosomes contient une cellule humaine ?",
+    "answer": "46",
+    "aliases": [
+      "23 paires"
+    ]
+  },
+  {
+    "id": "general-033",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Quel savant anglais a formulé la loi de la gravitation universelle ?",
+    "answer": "Isaac Newton",
+    "aliases": [
+      "Newton"
+    ]
+  },
+  {
+    "id": "general-034",
+    "game": "general",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "question": "Quel est le plus grand organe du corps humain ?",
+    "answer": "La peau",
+    "aliases": [
+      "Peau"
+    ]
+  },
+  {
+    "id": "general-035",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Quel est le symbole chimique du fer ?",
+    "answer": "Fe",
+    "explanation": "Du latin ferrum."
+  },
+  {
+    "id": "general-036",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Qui a découvert la pénicilline ?",
+    "answer": "Alexander Fleming",
+    "aliases": [
+      "Fleming"
+    ],
+    "explanation": "En 1928, un peu par hasard, grâce à une moisissure."
+  },
+  {
+    "id": "general-037",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 3,
+    "question": "Quelle est l'unité de mesure de la résistance électrique ?",
+    "answer": "L'ohm",
+    "aliases": [
+      "Ohm",
+      "Ω"
+    ]
+  },
+  {
+    "id": "general-038",
+    "game": "general",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "question": "Quel est l'os le plus long du corps humain ?",
+    "answer": "Le fémur",
+    "aliases": [
+      "Fémur"
+    ]
+  },
+  {
+    "id": "general-039",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 3,
+    "question": "Quel est le symbole chimique du sodium ?",
+    "answer": "Na",
+    "explanation": "Du latin natrium."
+  },
+  {
+    "id": "general-040",
+    "game": "general",
+    "theme": "animaux",
+    "difficulty": 3,
+    "question": "Comment appelle-t-on le cri du cerf ?",
+    "answer": "Le brame",
+    "aliases": [
+      "Brame",
+      "Bramer",
+      "Il brame"
+    ]
+  },
+  {
+    "id": "general-041",
+    "game": "general",
+    "theme": "sciences",
+    "difficulty": 1,
+    "question": "Quel scientifique français a mis au point le vaccin contre la rage ?",
+    "answer": "Louis Pasteur",
+    "aliases": [
+      "Pasteur"
+    ],
+    "explanation": "En 1885."
+  },
+  {
+    "id": "general-042",
+    "game": "general",
+    "theme": "espace",
+    "difficulty": 3,
+    "question": "Quelle est la planète la plus chaude du système solaire ?",
+    "answer": "Vénus",
+    "explanation": "Pas Mercure : l'épaisse atmosphère de Vénus piège la chaleur, plus de 460 °C en surface."
+  },
+  {
+    "id": "general-043",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 1,
+    "question": "Qui a écrit « Les Misérables » ?",
+    "answer": "Victor Hugo",
+    "aliases": [
+      "Hugo"
+    ]
+  },
+  {
+    "id": "general-044",
+    "game": "general",
+    "theme": "art",
+    "difficulty": 1,
+    "question": "Qui a peint « La Joconde » ?",
+    "answer": "Léonard de Vinci",
+    "aliases": [
+      "De Vinci",
+      "Leonardo da Vinci"
+    ]
+  },
+  {
+    "id": "general-045",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 1,
+    "question": "Qui a écrit « Le Petit Prince » ?",
+    "answer": "Antoine de Saint-Exupéry",
+    "aliases": [
+      "Saint-Exupéry",
+      "Saint Ex"
+    ]
+  },
+  {
+    "id": "general-046",
+    "game": "general",
+    "theme": "art",
+    "difficulty": 1,
+    "question": "Quel peintre néerlandais s'est coupé une partie de l'oreille ?",
+    "answer": "Vincent van Gogh",
+    "aliases": [
+      "Van Gogh"
+    ]
+  },
+  {
+    "id": "general-047",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 2,
+    "question": "Qui a écrit « Les Fleurs du mal » ?",
+    "answer": "Charles Baudelaire",
+    "aliases": [
+      "Baudelaire"
+    ]
+  },
+  {
+    "id": "general-048",
+    "game": "general",
+    "theme": "art",
+    "difficulty": 2,
+    "question": "Quel sculpteur a réalisé « Le Penseur » ?",
+    "answer": "Auguste Rodin",
+    "aliases": [
+      "Rodin"
+    ]
+  },
+  {
+    "id": "general-049",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 2,
+    "question": "Quel auteur a créé le détective Sherlock Holmes ?",
+    "answer": "Arthur Conan Doyle",
+    "aliases": [
+      "Conan Doyle"
+    ]
+  },
+  {
+    "id": "general-050",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 2,
+    "question": "Qui a écrit « Germinal » ?",
+    "answer": "Émile Zola",
+    "aliases": [
+      "Zola"
+    ]
+  },
+  {
+    "id": "general-051",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 1,
+    "question": "Quel dramaturge a écrit « Roméo et Juliette » ?",
+    "answer": "William Shakespeare",
+    "aliases": [
+      "Shakespeare"
+    ]
+  },
+  {
+    "id": "general-052",
+    "game": "general",
+    "theme": "art",
+    "difficulty": 2,
+    "question": "À quel mouvement artistique est associé le peintre Claude Monet ?",
+    "answer": "L'impressionnisme",
+    "aliases": [
+      "Impressionnisme"
+    ],
+    "explanation": "Le mouvement tire son nom de son tableau « Impression, soleil levant »."
+  },
+  {
+    "id": "general-053",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 2,
+    "question": "Qui a écrit « Les Trois Mousquetaires » ?",
+    "answer": "Alexandre Dumas",
+    "aliases": [
+      "Dumas"
+    ]
+  },
+  {
+    "id": "general-054",
+    "game": "general",
+    "theme": "art",
+    "difficulty": 2,
+    "question": "Quel peintre espagnol a réalisé « Guernica » ?",
+    "answer": "Pablo Picasso",
+    "aliases": [
+      "Picasso"
+    ]
+  },
+  {
+    "id": "general-055",
+    "game": "general",
+    "theme": "littérature",
+    "difficulty": 1,
+    "question": "Quel auteur a écrit « Vingt Mille Lieues sous les mers » ?",
+    "answer": "Jules Verne",
+    "aliases": [
+      "Verne"
+    ]
+  },
+  {
+    "id": "general-056",
+    "game": "general",
+    "theme": "langue française",
+    "difficulty": 2,
+    "question": "Quel est le féminin de « canard » ?",
+    "answer": "Cane"
+  },
+  {
+    "id": "general-057",
+    "game": "general",
+    "theme": "langue française",
+    "difficulty": 2,
+    "question": "Comment appelle-t-on un mot qui se lit dans les deux sens, comme « radar » ?",
+    "answer": "Un palindrome",
+    "aliases": [
+      "Palindrome"
+    ]
+  },
+  {
+    "id": "general-058",
+    "game": "general",
+    "theme": "langue française",
+    "difficulty": 2,
+    "question": "Quelle langue compte le plus de locuteurs natifs au monde ?",
+    "answer": "Le mandarin",
+    "aliases": [
+      "Chinois",
+      "Chinois mandarin"
+    ]
+  },
+  {
+    "id": "general-059",
+    "game": "general",
+    "theme": "langue française",
+    "difficulty": 3,
+    "question": "Que signifie l'expression « tirer les marrons du feu » ?",
+    "answer": "Prendre des risques pour le profit d'un autre",
+    "aliases": [
+      "Profiter du travail d'un autre"
+    ],
+    "explanation": "Le sens a glissé : on l'emploie aussi aujourd'hui pour « tirer profit d'une situation »."
+  },
+  {
+    "id": "general-060",
+    "game": "general",
+    "theme": "animaux",
+    "difficulty": 2,
+    "question": "Comment appelle-t-on le petit de la chèvre ?",
+    "answer": "Le chevreau",
+    "aliases": [
+      "Chevreau",
+      "Cabri"
+    ]
+  },
+  {
+    "id": "general-061",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 2,
+    "question": "Quel réalisateur a signé « Titanic » et « Avatar » ?",
+    "answer": "James Cameron",
+    "aliases": [
+      "Cameron"
+    ]
+  },
+  {
+    "id": "general-062",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Dans quelle saga entend-on la réplique « Non, je suis ton père » ?",
+    "answer": "Star Wars",
+    "aliases": [
+      "La Guerre des étoiles",
+      "L'Empire contre-attaque"
+    ],
+    "explanation": "Dans « L'Empire contre-attaque » (1980)."
+  },
+  {
+    "id": "general-063",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 2,
+    "question": "Comment s'appelle l'oncle de Simba dans « Le Roi lion » ?",
+    "answer": "Scar"
+  },
+  {
+    "id": "general-064",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Quel acteur incarne Jack Sparrow dans « Pirates des Caraïbes » ?",
+    "answer": "Johnny Depp",
+    "aliases": [
+      "Depp"
+    ]
+  },
+  {
+    "id": "general-065",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 2,
+    "question": "Quel compositeur italien a écrit « Les Quatre Saisons » ?",
+    "answer": "Antonio Vivaldi",
+    "aliases": [
+      "Vivaldi"
+    ]
+  },
+  {
+    "id": "general-066",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 1,
+    "question": "Quel groupe britannique a chanté « Bohemian Rhapsody » ?",
+    "answer": "Queen"
+  },
+  {
+    "id": "general-067",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 1,
+    "question": "Quel grand compositeur allemand est devenu sourd ?",
+    "answer": "Ludwig van Beethoven",
+    "aliases": [
+      "Beethoven"
+    ],
+    "explanation": "Il a composé sa 9ᵉ symphonie alors qu'il était presque totalement sourd."
+  },
+  {
+    "id": "general-068",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 1,
+    "question": "Quelle chanteuse française a interprété « La Vie en rose » ?",
+    "answer": "Édith Piaf",
+    "aliases": [
+      "Piaf"
+    ]
+  },
+  {
+    "id": "general-069",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Quel film français de 2011 réunit Omar Sy et François Cluzet ?",
+    "answer": "Intouchables"
+  },
+  {
+    "id": "general-070",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Dans quelle ville se déroule le festival qui décerne la Palme d'or ?",
+    "answer": "Cannes"
+  },
+  {
+    "id": "general-071",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 2,
+    "question": "Quel groupe était surnommé les « Fab Four » ?",
+    "answer": "The Beatles",
+    "aliases": [
+      "Beatles",
+      "Les Beatles"
+    ]
+  },
+  {
+    "id": "general-072",
+    "game": "general",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Quel réalisateur a fait « Les Dents de la mer » et « E.T. » ?",
+    "answer": "Steven Spielberg",
+    "aliases": [
+      "Spielberg"
+    ]
+  },
+  {
+    "id": "general-073",
+    "game": "general",
+    "theme": "musique",
+    "difficulty": 1,
+    "question": "Quel duo électro français se produisait avec des casques de robots ?",
+    "answer": "Daft Punk"
+  },
+  {
+    "id": "general-074",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Quel pays a participé à toutes les phases finales de la Coupe du monde de football ?",
+    "answer": "Le Brésil",
+    "aliases": [
+      "Brésil"
+    ]
+  },
+  {
+    "id": "general-075",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+    "answer": "La France",
+    "aliases": [
+      "France"
+    ]
+  },
+  {
+    "id": "general-076",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Combien de points vaut un essai au rugby à XV ?",
+    "answer": "5",
+    "aliases": [
+      "cinq"
+    ]
+  },
+  {
+    "id": "general-077",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Sur quelle surface se joue le tournoi de Roland-Garros ?",
+    "answer": "La terre battue",
+    "aliases": [
+      "Terre battue",
+      "Ocre"
+    ]
+  },
+  {
+    "id": "general-078",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Quelle couleur est le maillot du leader du classement général du Tour de France ?",
+    "answer": "Jaune",
+    "aliases": [
+      "Maillot jaune"
+    ]
+  },
+  {
+    "id": "general-079",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Quel nageur américain détient le record de médailles olympiques ?",
+    "answer": "Michael Phelps",
+    "aliases": [
+      "Phelps"
+    ],
+    "explanation": "28 médailles, dont 23 en or."
+  },
+  {
+    "id": "general-080",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Combien de temps dure un round de boxe professionnelle ?",
+    "answer": "3 minutes",
+    "aliases": [
+      "3 min",
+      "trois minutes"
+    ]
+  },
+  {
+    "id": "general-081",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Quel sport se joue lors du Tournoi des Six Nations ?",
+    "answer": "Le rugby",
+    "aliases": [
+      "Rugby"
+    ]
+  },
+  {
+    "id": "general-082",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Dans quel pays sont nés les Jeux olympiques antiques ?",
+    "answer": "La Grèce",
+    "aliases": [
+      "Grèce"
+    ],
+    "explanation": "À Olympie, en 776 av. J.-C. selon la tradition."
+  },
+  {
+    "id": "general-083",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Quel pilote français a été quatre fois champion du monde de Formule 1 ?",
+    "answer": "Alain Prost",
+    "aliases": [
+      "Prost"
+    ]
+  },
+  {
+    "id": "general-084",
+    "game": "general",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Au golf, comment appelle-t-on un trou réussi en un seul coup ?",
+    "answer": "Un trou en un",
+    "aliases": [
+      "Hole in one",
+      "Trou en un"
+    ]
+  },
+  {
+    "id": "general-085",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 1,
+    "question": "De quelle région française vient la choucroute ?",
+    "answer": "L'Alsace",
+    "aliases": [
+      "Alsace"
+    ]
+  },
+  {
+    "id": "general-086",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "question": "Avec quel lait est fabriqué le roquefort ?",
+    "answer": "Le lait de brebis",
+    "aliases": [
+      "Brebis"
+    ]
+  },
+  {
+    "id": "general-087",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 1,
+    "question": "Quel est l'ingrédient principal du guacamole ?",
+    "answer": "L'avocat",
+    "aliases": [
+      "Avocat"
+    ]
+  },
+  {
+    "id": "general-088",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 1,
+    "question": "De quel pays vient la paella ?",
+    "answer": "L'Espagne",
+    "aliases": [
+      "Espagne"
+    ],
+    "explanation": "Plus précisément de la région de Valence."
+  },
+  {
+    "id": "general-089",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "question": "Quelle épice, la plus chère du monde, provient d'une fleur de crocus ?",
+    "answer": "Le safran",
+    "aliases": [
+      "Safran"
+    ]
+  },
+  {
+    "id": "general-090",
+    "game": "general",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "question": "Quel est l'ingrédient principal des falafels ?",
+    "answer": "Les pois chiches",
+    "aliases": [
+      "Pois chiche",
+      "Fèves"
+    ],
+    "explanation": "Selon les recettes, pois chiches ou fèves."
+  },
+  {
+    "id": "general-091",
+    "game": "general",
+    "theme": "jeux vidéo",
+    "difficulty": 2,
+    "question": "Comment s'appelle la princesse que Mario doit le plus souvent sauver ?",
+    "answer": "Peach",
+    "aliases": [
+      "Princesse Peach",
+      "Toadstool"
+    ]
+  },
+  {
+    "id": "general-092",
+    "game": "general",
+    "theme": "technologie",
+    "difficulty": 2,
+    "question": "Que signifie le « www » des adresses web ?",
+    "answer": "World Wide Web"
+  },
+  {
+    "id": "general-093",
+    "game": "general",
+    "theme": "technologie",
+    "difficulty": 1,
+    "question": "Qui a cofondé Apple avec Steve Wozniak ?",
+    "answer": "Steve Jobs",
+    "aliases": [
+      "Jobs"
+    ]
+  },
+  {
+    "id": "general-094",
+    "game": "general",
+    "theme": "jeux vidéo",
+    "difficulty": 1,
+    "question": "Dans quel jeu vidéo construit-on avec des blocs dans un monde en cubes ?",
+    "answer": "Minecraft"
+  },
+  {
+    "id": "general-095",
+    "game": "general",
+    "theme": "jeux vidéo",
+    "difficulty": 1,
+    "question": "Quelle entreprise a créé la console PlayStation ?",
+    "answer": "Sony"
+  },
+  {
+    "id": "general-096",
+    "game": "general",
+    "theme": "jeux vidéo",
+    "difficulty": 2,
+    "question": "Dans quel pays a été inventé le jeu Tetris ?",
+    "answer": "L'URSS",
+    "aliases": [
+      "URSS",
+      "Union soviétique",
+      "Russie"
+    ],
+    "explanation": "Créé en 1984 à Moscou par Alekseï Pajitnov."
+  },
+  {
+    "id": "general-097",
+    "game": "general",
+    "theme": "culture",
+    "difficulty": 2,
+    "question": "Comment appelle-t-on un polygone à 8 côtés ?",
+    "answer": "Un octogone",
+    "aliases": [
+      "Octogone"
+    ]
+  },
+  {
+    "id": "general-098",
+    "game": "general",
+    "theme": "culture",
+    "difficulty": 2,
+    "question": "Combien y a-t-il de minutes dans une journée ?",
+    "answer": "1 440",
+    "aliases": [
+      "1440"
+    ],
+    "explanation": "24 × 60 = 1 440."
+  },
+  {
+    "id": "general-099",
+    "game": "general",
+    "theme": "culture",
+    "difficulty": 2,
+    "question": "Quel chiffre romain vaut 50 ?",
+    "answer": "L"
+  },
+  {
+    "id": "general-100",
+    "game": "general",
+    "theme": "jeux",
+    "difficulty": 2,
+    "question": "Combien de cases compte une grille de sudoku classique ?",
+    "answer": "81",
+    "aliases": [
+      "quatre-vingt-un"
+    ],
+    "explanation": "9 × 9 = 81."
+  }
+]

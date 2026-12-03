@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "moreOrLess-001",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 1,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Tour Eiffel",
+      "value": 330,
+      "displayValue": "330 m"
+    },
+    "b": {
+      "label": "Tour Montparnasse",
+      "value": 210,
+      "displayValue": "210 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-002",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Mont Blanc",
+      "value": 4806,
+      "displayValue": "4 806 m"
+    },
+    "b": {
+      "label": "Kilimandjaro",
+      "value": 5895,
+      "displayValue": "5 895 m"
+    },
+    "unit": "m",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-003",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 1,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Burj Khalifa",
+      "value": 828,
+      "displayValue": "828 m"
+    },
+    "b": {
+      "label": "Tour Eiffel",
+      "value": 330,
+      "displayValue": "330 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-004",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Statue de la Liberté (avec socle)",
+      "value": 93,
+      "displayValue": "93 m"
+    },
+    "b": {
+      "label": "Christ Rédempteur de Rio (avec socle)",
+      "value": 38,
+      "displayValue": "38 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-005",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Pyramide de Khéops",
+      "value": 138,
+      "displayValue": "138 m"
+    },
+    "b": {
+      "label": "Arc de Triomphe",
+      "value": 50,
+      "displayValue": "50 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-006",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "K2",
+      "value": 8611,
+      "displayValue": "8 611 m"
+    },
+    "b": {
+      "label": "Everest",
+      "value": 8849,
+      "displayValue": "8 849 m"
+    },
+    "unit": "m",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-007",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Aconcagua",
+      "value": 6961,
+      "displayValue": "6 961 m"
+    },
+    "b": {
+      "label": "Denali",
+      "value": 6190,
+      "displayValue": "6 190 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-008",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Puy de Dôme",
+      "value": 1465,
+      "displayValue": "1 465 m"
+    },
+    "b": {
+      "label": "Mont Ventoux",
+      "value": 1910,
+      "displayValue": "1 910 m"
+    },
+    "unit": "m",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-009",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Pic du Midi de Bigorre",
+      "value": 2877,
+      "displayValue": "2 877 m"
+    },
+    "b": {
+      "label": "Mont Aigoual",
+      "value": 1567,
+      "displayValue": "1 567 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-010",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Big Ben (tour Elizabeth)",
+      "value": 96,
+      "displayValue": "96 m"
+    },
+    "b": {
+      "label": "Tour de Pise",
+      "value": 56,
+      "displayValue": "56 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-011",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Rhône",
+      "value": 812,
+      "displayValue": "812 km"
+    },
+    "b": {
+      "label": "Loire",
+      "value": 1006,
+      "displayValue": "1 006 km"
+    },
+    "unit": "km",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-012",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Seine",
+      "value": 777,
+      "displayValue": "777 km"
+    },
+    "b": {
+      "label": "Garonne",
+      "value": 529,
+      "displayValue": "529 km"
+    },
+    "unit": "km",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-013",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Rhin",
+      "value": 1233,
+      "displayValue": "1 233 km"
+    },
+    "b": {
+      "label": "Danube",
+      "value": 2850,
+      "displayValue": "2 850 km"
+    },
+    "unit": "km",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-014",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Mississippi",
+      "value": 3734,
+      "displayValue": "3 734 km"
+    },
+    "b": {
+      "label": "Volga",
+      "value": 3531,
+      "displayValue": "3 531 km"
+    },
+    "unit": "km",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-015",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 1,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Tunnel sous la Manche",
+      "value": 50,
+      "displayValue": "50 km"
+    },
+    "b": {
+      "label": "Tunnel du Mont-Blanc",
+      "value": 11.6,
+      "displayValue": "11,6 km"
+    },
+    "unit": "km",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-016",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Espagne",
+      "value": 505990,
+      "displayValue": "505 990 km²"
+    },
+    "b": {
+      "label": "France métropolitaine",
+      "value": 551695,
+      "displayValue": "551 695 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-017",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Canada",
+      "value": 9984670,
+      "displayValue": "9 984 670 km²"
+    },
+    "b": {
+      "label": "Chine",
+      "value": 9596961,
+      "displayValue": "9 596 961 km²"
+    },
+    "unit": "km²",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-018",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Australie",
+      "value": 7692024,
+      "displayValue": "7 692 024 km²"
+    },
+    "b": {
+      "label": "Brésil",
+      "value": 8515767,
+      "displayValue": "8 515 767 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-019",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Inde",
+      "value": 3287263,
+      "displayValue": "3 287 263 km²"
+    },
+    "b": {
+      "label": "Argentine",
+      "value": 2780400,
+      "displayValue": "2 780 400 km²"
+    },
+    "unit": "km²",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-020",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Royaume-Uni",
+      "value": 242495,
+      "displayValue": "242 495 km²"
+    },
+    "b": {
+      "label": "Italie",
+      "value": 302073,
+      "displayValue": "302 073 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-021",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Allemagne",
+      "value": 357592,
+      "displayValue": "357 592 km²"
+    },
+    "b": {
+      "label": "Japon",
+      "value": 377975,
+      "displayValue": "377 975 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-022",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Belgique",
+      "value": 30689,
+      "displayValue": "30 689 km²"
+    },
+    "b": {
+      "label": "Suisse",
+      "value": 41285,
+      "displayValue": "41 285 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-023",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Sardaigne",
+      "value": 24090,
+      "displayValue": "24 090 km²"
+    },
+    "b": {
+      "label": "Corse",
+      "value": 8680,
+      "displayValue": "8 680 km²"
+    },
+    "unit": "km²",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-024",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "France métropolitaine",
+      "value": 551695,
+      "displayValue": "551 695 km²"
+    },
+    "b": {
+      "label": "Madagascar",
+      "value": 587041,
+      "displayValue": "587 041 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-025",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Lac d'Annecy",
+      "value": 27,
+      "displayValue": "27 km²"
+    },
+    "b": {
+      "label": "Lac Léman",
+      "value": 580,
+      "displayValue": "580 km²"
+    },
+    "unit": "km²",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-026",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel a la plus grande superficie ?",
+    "a": {
+      "label": "Portugal",
+      "value": 92225,
+      "displayValue": "92 225 km²"
+    },
+    "b": {
+      "label": "Guyane",
+      "value": 83846,
+      "displayValue": "83 846 km²"
+    },
+    "unit": "km²",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-027",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Imprimerie de Gutenberg",
+      "value": 1450,
+      "displayValue": "1 450"
+    },
+    "b": {
+      "label": "Découverte de l'Amérique par Colomb",
+      "value": 1492,
+      "displayValue": "1 492"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-028",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Révolution française",
+      "value": 1789,
+      "displayValue": "1 789"
+    },
+    "b": {
+      "label": "Indépendance des États-Unis",
+      "value": 1776,
+      "displayValue": "1 776"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-029",
+    "game": "moreOrLess",
+    "theme": "monuments",
+    "difficulty": 3,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Statue de la Liberté",
+      "value": 1886,
+      "displayValue": "1 886"
+    },
+    "b": {
+      "label": "Tour Eiffel",
+      "value": 1889,
+      "displayValue": "1 889"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-030",
+    "game": "moreOrLess",
+    "theme": "technologie",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Premier iPhone",
+      "value": 2007,
+      "displayValue": "2 007"
+    },
+    "b": {
+      "label": "Création de Facebook",
+      "value": 2004,
+      "displayValue": "2 004"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-031",
+    "game": "moreOrLess",
+    "theme": "jeux vidéo",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Nintendo 64",
+      "value": 1996,
+      "displayValue": "1 996"
+    },
+    "b": {
+      "label": "Première PlayStation",
+      "value": 1994,
+      "displayValue": "1 994"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-032",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 3,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Naissance de Mozart",
+      "value": 1756,
+      "displayValue": "1 756"
+    },
+    "b": {
+      "label": "Naissance de Napoléon",
+      "value": 1769,
+      "displayValue": "1 769"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-033",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Premiers Jeux olympiques modernes",
+      "value": 1896,
+      "displayValue": "1 896"
+    },
+    "b": {
+      "label": "Premier Tour de France",
+      "value": 1903,
+      "displayValue": "1 903"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-034",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Création de l'ONU",
+      "value": 1945,
+      "displayValue": "1 945"
+    },
+    "b": {
+      "label": "Première Coupe du monde de football",
+      "value": 1930,
+      "displayValue": "1 930"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-035",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Création de l'OM",
+      "value": 1899,
+      "displayValue": "1 899"
+    },
+    "b": {
+      "label": "Création du PSG",
+      "value": 1970,
+      "displayValue": "1 970"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-036",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 3,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Ampoule électrique d'Edison",
+      "value": 1879,
+      "displayValue": "1 879"
+    },
+    "b": {
+      "label": "Téléphone de Bell",
+      "value": 1876,
+      "displayValue": "1 876"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-037",
+    "game": "moreOrLess",
+    "theme": "technologie",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Création d'Amazon",
+      "value": 1994,
+      "displayValue": "1 994"
+    },
+    "b": {
+      "label": "Création de Google",
+      "value": 1998,
+      "displayValue": "1 998"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-038",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Mort de Louis XIV",
+      "value": 1715,
+      "displayValue": "1 715"
+    },
+    "b": {
+      "label": "Mort de Jeanne d'Arc",
+      "value": 1431,
+      "displayValue": "1 431"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-039",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Bataille d'Alésia",
+      "value": -52,
+      "displayValue": "52 av. J.-C."
+    },
+    "b": {
+      "label": "Bataille de Waterloo",
+      "value": 1815,
+      "displayValue": "1 815"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-040",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Premier vol commercial du Concorde",
+      "value": 1976,
+      "displayValue": "1 976"
+    },
+    "b": {
+      "label": "Premier homme dans l'espace",
+      "value": 1961,
+      "displayValue": "1 961"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-041",
+    "game": "moreOrLess",
+    "theme": "jeux vidéo",
+    "difficulty": 3,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Tetris",
+      "value": 1984,
+      "displayValue": "1 984"
+    },
+    "b": {
+      "label": "Super Mario Bros.",
+      "value": 1985,
+      "displayValue": "1 985"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-042",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 1,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Arrivée des pièces en euros",
+      "value": 2002,
+      "displayValue": "2 002"
+    },
+    "b": {
+      "label": "Victoire de la France à la Coupe du monde",
+      "value": 1998,
+      "displayValue": "1 998"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-043",
+    "game": "moreOrLess",
+    "theme": "culture",
+    "difficulty": 1,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Premier film Star Wars",
+      "value": 1977,
+      "displayValue": "1 977"
+    },
+    "b": {
+      "label": "Premier livre Harry Potter",
+      "value": 1997,
+      "displayValue": "1 997"
+    },
+    "unit": "année",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-044",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Couronnement de Charlemagne",
+      "value": 800,
+      "displayValue": "800"
+    },
+    "b": {
+      "label": "Chute de l'Empire romain d'Occident",
+      "value": 476,
+      "displayValue": "476"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-045",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Lequel est le plus récent ?",
+    "a": {
+      "label": "Invention du cinéma",
+      "value": 1895,
+      "displayValue": "1 895"
+    },
+    "b": {
+      "label": "Première photographie",
+      "value": 1826,
+      "displayValue": "1 826"
+    },
+    "unit": "année",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-046",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Allemagne",
+      "value": 84000000,
+      "displayValue": "84 000 000 habitants"
+    },
+    "b": {
+      "label": "Japon",
+      "value": 124000000,
+      "displayValue": "124 000 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-047",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Nigeria",
+      "value": 225000000,
+      "displayValue": "225 000 000 habitants"
+    },
+    "b": {
+      "label": "Russie",
+      "value": 144000000,
+      "displayValue": "144 000 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-048",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Suisse",
+      "value": 9000000,
+      "displayValue": "9 000 000 habitants"
+    },
+    "b": {
+      "label": "Belgique",
+      "value": 11800000,
+      "displayValue": "11 800 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-049",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Lyon (ville)",
+      "value": 520000,
+      "displayValue": "520 000 habitants"
+    },
+    "b": {
+      "label": "Marseille (ville)",
+      "value": 870000,
+      "displayValue": "870 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-050",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Angers (ville)",
+      "value": 157000,
+      "displayValue": "157 000 habitants"
+    },
+    "b": {
+      "label": "Tours (ville)",
+      "value": 136000,
+      "displayValue": "136 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-051",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Toulouse (ville)",
+      "value": 500000,
+      "displayValue": "500 000 habitants"
+    },
+    "b": {
+      "label": "Nice (ville)",
+      "value": 345000,
+      "displayValue": "345 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-052",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Brésil",
+      "value": 212000000,
+      "displayValue": "212 000 000 habitants"
+    },
+    "b": {
+      "label": "Indonésie",
+      "value": 280000000,
+      "displayValue": "280 000 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-053",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel compte le plus d'habitants ? (environ)",
+    "a": {
+      "label": "Pays-Bas",
+      "value": 18000000,
+      "displayValue": "18 000 000 habitants"
+    },
+    "b": {
+      "label": "Australie",
+      "value": 27000000,
+      "displayValue": "27 000 000 habitants"
+    },
+    "unit": "habitants",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-054",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 1,
+    "question": "Lequel vit le plus longtemps ? (en moyenne)",
+    "a": {
+      "label": "Éléphant d'Afrique",
+      "value": 65,
+      "displayValue": "65 ans"
+    },
+    "b": {
+      "label": "Tortue géante des Galápagos",
+      "value": 100,
+      "displayValue": "100 ans"
+    },
+    "unit": "ans",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-055",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 1,
+    "question": "Lequel court le plus vite ?",
+    "a": {
+      "label": "Guépard",
+      "value": 110,
+      "displayValue": "110 km/h"
+    },
+    "b": {
+      "label": "Lion",
+      "value": 80,
+      "displayValue": "80 km/h"
+    },
+    "unit": "km/h",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-056",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 2,
+    "question": "Lequel est le plus rapide ?",
+    "a": {
+      "label": "Guépard en pleine course",
+      "value": 110,
+      "displayValue": "110 km/h"
+    },
+    "b": {
+      "label": "Faucon pèlerin en piqué",
+      "value": 390,
+      "displayValue": "390 km/h"
+    },
+    "unit": "km/h",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-057",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 1,
+    "question": "Lequel est le plus lourd ?",
+    "a": {
+      "label": "Hippopotame",
+      "value": 1500,
+      "displayValue": "1 500 kg"
+    },
+    "b": {
+      "label": "Éléphant d'Afrique",
+      "value": 6000,
+      "displayValue": "6 000 kg"
+    },
+    "unit": "kg",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-058",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 1,
+    "question": "Lequel est le plus long ?",
+    "a": {
+      "label": "Baleine bleue",
+      "value": 30,
+      "displayValue": "30 m"
+    },
+    "b": {
+      "label": "Requin-baleine",
+      "value": 12,
+      "displayValue": "12 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-059",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 2,
+    "question": "Lequel a la gestation la plus longue ?",
+    "a": {
+      "label": "Humain",
+      "value": 9,
+      "displayValue": "9 mois"
+    },
+    "b": {
+      "label": "Éléphant",
+      "value": 22,
+      "displayValue": "22 mois"
+    },
+    "unit": "mois",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-060",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 3,
+    "question": "Lequel a le plus de dents ?",
+    "a": {
+      "label": "Chien adulte",
+      "value": 42,
+      "displayValue": "42 dents"
+    },
+    "b": {
+      "label": "Humain adulte",
+      "value": 32,
+      "displayValue": "32 dents"
+    },
+    "unit": "dents",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-061",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 1,
+    "question": "Lequel est le plus grand ?",
+    "a": {
+      "label": "Éléphant d'Afrique",
+      "value": 3.5,
+      "displayValue": "3,5 m"
+    },
+    "b": {
+      "label": "Girafe",
+      "value": 5.5,
+      "displayValue": "5,5 m"
+    },
+    "unit": "m",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-062",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 2,
+    "question": "Lequel court le plus vite ?",
+    "a": {
+      "label": "Usain Bolt (vitesse de pointe)",
+      "value": 44.7,
+      "displayValue": "44,7 km/h"
+    },
+    "b": {
+      "label": "Autruche",
+      "value": 70,
+      "displayValue": "70 km/h"
+    },
+    "unit": "km/h",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-063",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel a le plus de joueurs sur le terrain par équipe ?",
+    "a": {
+      "label": "Football",
+      "value": 11,
+      "displayValue": "11 joueurs"
+    },
+    "b": {
+      "label": "Rugby à XV",
+      "value": 15,
+      "displayValue": "15 joueurs"
+    },
+    "unit": "joueurs",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-064",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel a le plus de joueurs sur le terrain par équipe ?",
+    "a": {
+      "label": "Handball",
+      "value": 7,
+      "displayValue": "7 joueurs"
+    },
+    "b": {
+      "label": "Volley-ball",
+      "value": 6,
+      "displayValue": "6 joueurs"
+    },
+    "unit": "joueurs",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-065",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel dure le plus longtemps (temps réglementaire) ?",
+    "a": {
+      "label": "Match de rugby",
+      "value": 80,
+      "displayValue": "80 min"
+    },
+    "b": {
+      "label": "Match de football",
+      "value": 90,
+      "displayValue": "90 min"
+    },
+    "unit": "min",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-066",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Panier de basket",
+      "value": 3.05,
+      "displayValue": "3,05 m"
+    },
+    "b": {
+      "label": "Barre transversale d'un but de foot",
+      "value": 2.44,
+      "displayValue": "2,44 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-067",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel a gagné le plus de Coupes du monde de football ?",
+    "a": {
+      "label": "Allemagne",
+      "value": 4,
+      "displayValue": "4 titres"
+    },
+    "b": {
+      "label": "Brésil",
+      "value": 5,
+      "displayValue": "5 titres"
+    },
+    "unit": "titres",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-068",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel a gagné le plus de Ballons d'or ?",
+    "a": {
+      "label": "Lionel Messi",
+      "value": 8,
+      "displayValue": "8 Ballons d'or"
+    },
+    "b": {
+      "label": "Cristiano Ronaldo",
+      "value": 5,
+      "displayValue": "5 Ballons d'or"
+    },
+    "unit": "Ballons d'or",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-069",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel a gagné le plus de tournois du Grand Chelem ?",
+    "a": {
+      "label": "Roger Federer",
+      "value": 20,
+      "displayValue": "20 titres"
+    },
+    "b": {
+      "label": "Rafael Nadal",
+      "value": 22,
+      "displayValue": "22 titres"
+    },
+    "unit": "titres",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-070",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel a gagné le plus de Tours de France ?",
+    "a": {
+      "label": "Bernard Hinault",
+      "value": 5,
+      "displayValue": "5 victoires"
+    },
+    "b": {
+      "label": "Chris Froome",
+      "value": 4,
+      "displayValue": "4 victoires"
+    },
+    "unit": "victoires",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-071",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 1,
+    "question": "Lequel est le plus haut ?",
+    "a": {
+      "label": "Filet de tennis (au centre)",
+      "value": 0.914,
+      "displayValue": "0,914 m"
+    },
+    "b": {
+      "label": "Filet de volley (hommes)",
+      "value": 2.43,
+      "displayValue": "2,43 m"
+    },
+    "unit": "m",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-072",
+    "game": "moreOrLess",
+    "theme": "jeux",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Cases d'un échiquier",
+      "value": 64,
+      "displayValue": "64"
+    },
+    "b": {
+      "label": "Cartes d'un jeu de tarot",
+      "value": 78,
+      "displayValue": "78"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-073",
+    "game": "moreOrLess",
+    "theme": "jeux",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Cases d'un damier (dames internationales)",
+      "value": 100,
+      "displayValue": "100"
+    },
+    "b": {
+      "label": "Cartes d'un jeu classique",
+      "value": 52,
+      "displayValue": "52"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-074",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 1,
+    "question": "Lequel est le plus chaud ?",
+    "a": {
+      "label": "Lave d'un volcan",
+      "value": 1200,
+      "displayValue": "1 200 °C"
+    },
+    "b": {
+      "label": "Surface du Soleil",
+      "value": 5500,
+      "displayValue": "5 500 °C"
+    },
+    "unit": "°C",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-075",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Lequel est le plus élevé ?",
+    "a": {
+      "label": "Température de fusion du plomb",
+      "value": 327,
+      "displayValue": "327 °C"
+    },
+    "b": {
+      "label": "Température d'ébullition de l'eau",
+      "value": 100,
+      "displayValue": "100 °C"
+    },
+    "unit": "°C",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-076",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Planètes du système solaire",
+      "value": 8,
+      "displayValue": "8"
+    },
+    "b": {
+      "label": "Couleurs de l'arc-en-ciel",
+      "value": 7,
+      "displayValue": "7"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-077",
+    "game": "moreOrLess",
+    "theme": "espace",
+    "difficulty": 2,
+    "question": "Lequel est le plus grand ?",
+    "a": {
+      "label": "Tour de la Terre (équateur)",
+      "value": 40075,
+      "displayValue": "40 075 km"
+    },
+    "b": {
+      "label": "Distance Terre-Lune",
+      "value": 384400,
+      "displayValue": "384 400 km"
+    },
+    "unit": "km",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-078",
+    "game": "moreOrLess",
+    "theme": "espace",
+    "difficulty": 2,
+    "question": "Laquelle a le plus grand diamètre ?",
+    "a": {
+      "label": "Saturne",
+      "value": 116460,
+      "displayValue": "116 460 km"
+    },
+    "b": {
+      "label": "Jupiter",
+      "value": 139820,
+      "displayValue": "139 820 km"
+    },
+    "unit": "km",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-079",
+    "game": "moreOrLess",
+    "theme": "espace",
+    "difficulty": 1,
+    "question": "Laquelle a l'année la plus longue ?",
+    "a": {
+      "label": "Mars",
+      "value": 687,
+      "displayValue": "687 jours"
+    },
+    "b": {
+      "label": "Terre",
+      "value": 365,
+      "displayValue": "365 jours"
+    },
+    "unit": "jours",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-080",
+    "game": "moreOrLess",
+    "theme": "animaux",
+    "difficulty": 2,
+    "question": "Lequel a la température corporelle la plus élevée ?",
+    "a": {
+      "label": "Humain",
+      "value": 37,
+      "displayValue": "37 °C"
+    },
+    "b": {
+      "label": "Chat",
+      "value": 38.5,
+      "displayValue": "38,5 °C"
+    },
+    "unit": "°C",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-081",
+    "game": "moreOrLess",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Dents de lait d'un enfant",
+      "value": 20,
+      "displayValue": "20"
+    },
+    "b": {
+      "label": "Vertèbres de la colonne humaine",
+      "value": 33,
+      "displayValue": "33"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-082",
+    "game": "moreOrLess",
+    "theme": "sciences",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Os du squelette adulte",
+      "value": 206,
+      "displayValue": "206"
+    },
+    "b": {
+      "label": "Éléments du tableau périodique",
+      "value": 118,
+      "displayValue": "118"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-083",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Pays de l'Union européenne",
+      "value": 27,
+      "displayValue": "27"
+    },
+    "b": {
+      "label": "Départements français",
+      "value": 101,
+      "displayValue": "101"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-084",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Pays d'Afrique",
+      "value": 54,
+      "displayValue": "54"
+    },
+    "b": {
+      "label": "Pays membres de l'ONU",
+      "value": 193,
+      "displayValue": "193"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-085",
+    "game": "moreOrLess",
+    "theme": "culture",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Jours de février (année bissextile)",
+      "value": 29,
+      "displayValue": "29"
+    },
+    "b": {
+      "label": "Lettres de l'alphabet",
+      "value": 26,
+      "displayValue": "26"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-086",
+    "game": "moreOrLess",
+    "theme": "musique",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Cordes d'une harpe de concert",
+      "value": 47,
+      "displayValue": "47"
+    },
+    "b": {
+      "label": "Touches d'un piano",
+      "value": 88,
+      "displayValue": "88"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-087",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "États des États-Unis",
+      "value": 50,
+      "displayValue": "50"
+    },
+    "b": {
+      "label": "Régions françaises (outre-mer compris)",
+      "value": 18,
+      "displayValue": "18"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-088",
+    "game": "moreOrLess",
+    "theme": "jeux",
+    "difficulty": 2,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Cases du jeu de l'oie",
+      "value": 63,
+      "displayValue": "63"
+    },
+    "b": {
+      "label": "Cases du Monopoly",
+      "value": 40,
+      "displayValue": "40"
+    },
+    "unit": "",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-089",
+    "game": "moreOrLess",
+    "theme": "musique",
+    "difficulty": 2,
+    "question": "Lequel a composé le plus de symphonies ?",
+    "a": {
+      "label": "Beethoven",
+      "value": 9,
+      "displayValue": "9 symphonies"
+    },
+    "b": {
+      "label": "Mozart",
+      "value": 41,
+      "displayValue": "41 symphonies"
+    },
+    "unit": "symphonies",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-090",
+    "game": "moreOrLess",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "question": "Laquelle compte le plus de films ?",
+    "a": {
+      "label": "Saga Harry Potter",
+      "value": 8,
+      "displayValue": "8 films"
+    },
+    "b": {
+      "label": "Saga Star Wars (épisodes I à IX)",
+      "value": 9,
+      "displayValue": "9 films"
+    },
+    "unit": "films",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-091",
+    "game": "moreOrLess",
+    "theme": "jeux",
+    "difficulty": 2,
+    "question": "Lequel a le plus de pions au départ (par joueur) ?",
+    "a": {
+      "label": "Dames (internationales)",
+      "value": 20,
+      "displayValue": "20 pièces"
+    },
+    "b": {
+      "label": "Échecs",
+      "value": 16,
+      "displayValue": "16 pièces"
+    },
+    "unit": "pièces",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-092",
+    "game": "moreOrLess",
+    "theme": "jeux",
+    "difficulty": 1,
+    "question": "Lequel en compte le plus ?",
+    "a": {
+      "label": "Faces d'un dé classique",
+      "value": 6,
+      "displayValue": "6"
+    },
+    "b": {
+      "label": "Petites faces colorées d'un Rubik's Cube",
+      "value": 54,
+      "displayValue": "54"
+    },
+    "unit": "",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-093",
+    "game": "moreOrLess",
+    "theme": "histoire",
+    "difficulty": 2,
+    "question": "Quel prénom ont porté le plus de rois de France ?",
+    "a": {
+      "label": "Charles",
+      "value": 10,
+      "displayValue": "10 rois"
+    },
+    "b": {
+      "label": "Louis",
+      "value": 18,
+      "displayValue": "18 rois"
+    },
+    "unit": "rois",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-094",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel traverse le plus de pays ?",
+    "a": {
+      "label": "Rhin",
+      "value": 6,
+      "displayValue": "6 pays"
+    },
+    "b": {
+      "label": "Danube",
+      "value": 10,
+      "displayValue": "10 pays"
+    },
+    "unit": "pays",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-095",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel a le plus de langues nationales ?",
+    "a": {
+      "label": "Suisse",
+      "value": 4,
+      "displayValue": "4 langues"
+    },
+    "b": {
+      "label": "Belgique",
+      "value": 3,
+      "displayValue": "3 langues"
+    },
+    "unit": "langues",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-096",
+    "game": "moreOrLess",
+    "theme": "culture",
+    "difficulty": 1,
+    "question": "Lequel a le plus d'étoiles ?",
+    "a": {
+      "label": "Drapeau des États-Unis",
+      "value": 50,
+      "displayValue": "50 étoiles"
+    },
+    "b": {
+      "label": "Drapeau européen",
+      "value": 12,
+      "displayValue": "12 étoiles"
+    },
+    "unit": "étoiles",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-097",
+    "game": "moreOrLess",
+    "theme": "musique",
+    "difficulty": 1,
+    "question": "Lequel a le plus de cordes ?",
+    "a": {
+      "label": "Violon",
+      "value": 4,
+      "displayValue": "4 cordes"
+    },
+    "b": {
+      "label": "Guitare classique",
+      "value": 6,
+      "displayValue": "6 cordes"
+    },
+    "unit": "cordes",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-098",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 2,
+    "question": "Lequel est le plus éloigné de Paris (à vol d'oiseau) ?",
+    "a": {
+      "label": "Londres",
+      "value": 344,
+      "displayValue": "344 km"
+    },
+    "b": {
+      "label": "Marseille",
+      "value": 661,
+      "displayValue": "661 km"
+    },
+    "unit": "km",
+    "answer": "b"
+  },
+  {
+    "id": "moreOrLess-099",
+    "game": "moreOrLess",
+    "theme": "sport",
+    "difficulty": 2,
+    "question": "Lequel a la plus grande capacité ?",
+    "a": {
+      "label": "Stade de France",
+      "value": 80000,
+      "displayValue": "80 000 places"
+    },
+    "b": {
+      "label": "Orange Vélodrome",
+      "value": 67000,
+      "displayValue": "67 000 places"
+    },
+    "unit": "places",
+    "answer": "a"
+  },
+  {
+    "id": "moreOrLess-100",
+    "game": "moreOrLess",
+    "theme": "géographie",
+    "difficulty": 3,
+    "question": "Lequel est le plus grand ?",
+    "a": {
+      "label": "Profondeur de la fosse des Mariannes",
+      "value": 10935,
+      "displayValue": "10 935 m"
+    },
+    "b": {
+      "label": "Altitude de l'Everest",
+      "value": 8849,
+      "displayValue": "8 849 m"
+    },
+    "unit": "m",
+    "answer": "a"
+  }
+]

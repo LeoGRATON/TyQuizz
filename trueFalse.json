@@ -1,0 +1,902 @@
+[
+  {
+    "id": "trueFalse-001",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les pieuvres ont trois cœurs.",
+    "answer": true,
+    "explanation": "Deux cœurs pompent le sang vers les branchies, le troisième l'envoie dans le reste du corps."
+  },
+  {
+    "id": "trueFalse-002",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 1,
+    "statement": "La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",
+    "answer": false,
+    "explanation": "C'est un mythe : elle est bien trop étroite. Même depuis l'orbite basse, elle est très difficile à distinguer."
+  },
+  {
+    "id": "trueFalse-003",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 1,
+    "statement": "Le miel ne se périme pratiquement jamais.",
+    "answer": true,
+    "explanation": "Pauvre en eau et très acide, il empêche les bactéries de se développer. On en a retrouvé de comestible dans des tombes égyptiennes."
+  },
+  {
+    "id": "trueFalse-004",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "Napoléon était particulièrement petit pour son époque.",
+    "answer": false,
+    "explanation": "Il mesurait environ 1,69 m, dans la moyenne de son temps. La confusion vient de la différence entre pouces français et anglais, et de la caricature britannique."
+  },
+  {
+    "id": "trueFalse-005",
+    "game": "trueFalse",
+    "theme": "nature",
+    "difficulty": 2,
+    "statement": "Au sens botanique, la banane est une baie.",
+    "answer": true,
+    "explanation": "Une baie est un fruit charnu issu d'un seul ovaire, avec des graines à l'intérieur : c'est le cas de la banane."
+  },
+  {
+    "id": "trueFalse-006",
+    "game": "trueFalse",
+    "theme": "nature",
+    "difficulty": 2,
+    "statement": "Au sens botanique, la fraise est une baie.",
+    "answer": false,
+    "explanation": "C'est un « faux fruit » : la partie rouge est le réceptacle de la fleur. Les vrais fruits sont les petits grains (akènes) à sa surface."
+  },
+  {
+    "id": "trueFalse-007",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 1,
+    "statement": "La foudre ne frappe jamais deux fois au même endroit.",
+    "answer": false,
+    "explanation": "Elle frappe souvent les points élevés : l'Empire State Building est touché une vingtaine de fois par an."
+  },
+  {
+    "id": "trueFalse-008",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 3,
+    "statement": "L'Australie est plus large que la Lune.",
+    "answer": true,
+    "explanation": "L'Australie fait environ 4 000 km d'est en ouest, la Lune environ 3 475 km de diamètre."
+  },
+  {
+    "id": "trueFalse-009",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les poissons rouges ont une mémoire de seulement 3 secondes.",
+    "answer": false,
+    "explanation": "Des expériences montrent qu'ils peuvent retenir des informations pendant plusieurs mois."
+  },
+  {
+    "id": "trueFalse-010",
+    "game": "trueFalse",
+    "theme": "monuments",
+    "difficulty": 2,
+    "statement": "La tour Eiffel peut grandir de plus de 10 cm en été.",
+    "answer": true,
+    "explanation": "Le fer se dilate avec la chaleur : son sommet peut s'élever d'environ 15 cm."
+  },
+  {
+    "id": "trueFalse-011",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 3,
+    "statement": "Le cœur de la crevette se trouve dans sa tête.",
+    "answer": true,
+    "explanation": "Il est situé dans le céphalothorax, la partie avant du corps qui réunit la tête et le thorax."
+  },
+  {
+    "id": "trueFalse-012",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 2,
+    "statement": "Vénus tourne sur elle-même dans le sens inverse de la plupart des planètes du système solaire.",
+    "answer": true,
+    "explanation": "Sa rotation est dite rétrograde : sur Vénus, le Soleil se lève à l'ouest."
+  },
+  {
+    "id": "trueFalse-013",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 3,
+    "statement": "Sur Vénus, un jour dure plus longtemps qu'une année.",
+    "answer": true,
+    "explanation": "Vénus met environ 243 jours terrestres à tourner sur elle-même, mais 225 jours à faire le tour du Soleil."
+  },
+  {
+    "id": "trueFalse-014",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les chauves-souris sont aveugles.",
+    "answer": false,
+    "explanation": "Elles voient, et certaines très bien. Beaucoup utilisent en plus l'écholocation pour chasser dans le noir."
+  },
+  {
+    "id": "trueFalse-015",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 1,
+    "statement": "Le sang est bleu dans les veines avant d'être en contact avec l'air.",
+    "answer": false,
+    "explanation": "Il est toujours rouge, plus foncé quand il est pauvre en oxygène. Les veines paraissent bleues à cause de la façon dont la peau filtre la lumière."
+  },
+  {
+    "id": "trueFalse-016",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 3,
+    "statement": "Cléopâtre a vécu plus près de notre époque que de la construction de la pyramide de Khéops.",
+    "answer": true,
+    "explanation": "La pyramide date d'environ 2560 av. J.-C., Cléopâtre est morte en 30 av. J.-C. : environ 2 500 ans d'écart, contre un peu plus de 2 050 ans jusqu'à nous."
+  },
+  {
+    "id": "trueFalse-017",
+    "game": "trueFalse",
+    "theme": "langue française",
+    "difficulty": 2,
+    "statement": "Le français est langue officielle dans plus de 25 pays.",
+    "answer": true,
+    "explanation": "Il est langue officielle dans 29 pays, ce qui en fait l'une des langues officielles les plus répandues au monde."
+  },
+  {
+    "id": "trueFalse-018",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "L'autruche enfouit sa tête dans le sable quand elle a peur.",
+    "answer": false,
+    "explanation": "C'est un mythe : elle s'aplatit au sol ou s'enfuit en courant. Elle met aussi la tête dans son nid creusé pour retourner ses œufs."
+  },
+  {
+    "id": "trueFalse-019",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "Au sommet du mont Blanc, l'eau bout à 100 °C.",
+    "answer": false,
+    "explanation": "La pression de l'air y est plus faible : l'eau bout vers 85 °C."
+  },
+  {
+    "id": "trueFalse-020",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Les flamants roses naissent roses.",
+    "answer": false,
+    "explanation": "Ils naissent gris-blanc. Leur couleur vient des pigments (caroténoïdes) des crevettes et algues qu'ils mangent."
+  },
+  {
+    "id": "trueFalse-021",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "statement": "Le squelette d'un adulte compte 206 os.",
+    "answer": true,
+    "explanation": "Un bébé en a environ 300 à la naissance : certains se soudent en grandissant."
+  },
+  {
+    "id": "trueFalse-022",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Albert Einstein était nul en maths à l'école.",
+    "answer": false,
+    "explanation": "C'est une légende : il excellait en mathématiques et maîtrisait le calcul différentiel avant 15 ans."
+  },
+  {
+    "id": "trueFalse-023",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 3,
+    "statement": "La France est le pays qui compte le plus de fuseaux horaires.",
+    "answer": true,
+    "explanation": "Grâce à ses territoires d'outre-mer, elle en compte 12, devant la Russie (11) et les États-Unis."
+  },
+  {
+    "id": "trueFalse-024",
+    "game": "trueFalse",
+    "theme": "sport",
+    "difficulty": 1,
+    "statement": "Le rugby a été inventé en France.",
+    "answer": false,
+    "explanation": "Il est né en Angleterre au XIXᵉ siècle, et tire son nom de l'école de Rugby."
+  },
+  {
+    "id": "trueFalse-025",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 1,
+    "statement": "On n'utilise que 10 % de notre cerveau.",
+    "answer": false,
+    "explanation": "C'est un mythe : l'imagerie cérébrale montre que toutes les zones du cerveau sont actives au cours d'une journée."
+  },
+  {
+    "id": "trueFalse-026",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Le koala peut dormir jusqu'à 20 heures par jour.",
+    "answer": true,
+    "explanation": "Les feuilles d'eucalyptus lui apportent très peu d'énergie : il dort entre 18 et 22 heures par jour."
+  },
+  {
+    "id": "trueFalse-027",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Le Sahara est le plus grand désert du monde.",
+    "answer": false,
+    "explanation": "Le plus grand désert est l'Antarctique (un désert se définit par le manque de précipitations). Le Sahara est le plus grand désert chaud."
+  },
+  {
+    "id": "trueFalse-028",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 1,
+    "statement": "Une année-lumière est une unité de temps.",
+    "answer": false,
+    "explanation": "C'est une distance : celle parcourue par la lumière en un an, environ 9 460 milliards de km."
+  },
+  {
+    "id": "trueFalse-029",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "Le diamant et la mine de crayon (graphite) sont faits du même élément chimique.",
+    "answer": true,
+    "explanation": "Les deux sont du carbone pur : seule l'organisation des atomes change."
+  },
+  {
+    "id": "trueFalse-030",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Les escargots ont des dents.",
+    "answer": true,
+    "explanation": "Leur langue râpeuse (la radula) porte des milliers de dents minuscules."
+  },
+  {
+    "id": "trueFalse-031",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 1,
+    "statement": "Monaco est le plus petit pays du monde.",
+    "answer": false,
+    "explanation": "C'est le Vatican (0,44 km²). Monaco, avec environ 2 km², est le deuxième."
+  },
+  {
+    "id": "trueFalse-032",
+    "game": "trueFalse",
+    "theme": "monuments",
+    "difficulty": 2,
+    "statement": "La tour de Pise a commencé à pencher pendant sa construction.",
+    "answer": true,
+    "explanation": "Le sol meuble s'est affaissé dès la construction des premiers étages, à la fin du XIIᵉ siècle."
+  },
+  {
+    "id": "trueFalse-033",
+    "game": "trueFalse",
+    "theme": "langue française",
+    "difficulty": 2,
+    "statement": "Le mot « OK » vient du français.",
+    "answer": false,
+    "explanation": "Il apparaît aux États-Unis vers 1839, abréviation humoristique de « oll korrect » (« all correct » mal orthographié)."
+  },
+  {
+    "id": "trueFalse-034",
+    "game": "trueFalse",
+    "theme": "nature",
+    "difficulty": 1,
+    "statement": "Au sens botanique, la tomate est un fruit.",
+    "answer": true,
+    "explanation": "Elle provient de la fleur et contient les graines : c'est un fruit, même si on la cuisine comme un légume."
+  },
+  {
+    "id": "trueFalse-035",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Le Titanic a coulé lors de sa deuxième traversée de l'Atlantique.",
+    "answer": false,
+    "explanation": "Il a coulé lors de son tout premier voyage, dans la nuit du 14 au 15 avril 1912."
+  },
+  {
+    "id": "trueFalse-036",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les requins sont des mammifères.",
+    "answer": false,
+    "explanation": "Ce sont des poissons cartilagineux. Ce sont les dauphins et les baleines qui sont des mammifères."
+  },
+  {
+    "id": "trueFalse-037",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Les dauphins dorment avec une moitié du cerveau éveillée.",
+    "answer": true,
+    "explanation": "Une moitié du cerveau se repose pendant que l'autre reste active pour respirer et surveiller les dangers."
+  },
+  {
+    "id": "trueFalse-038",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "La Marseillaise a été écrite à Marseille.",
+    "answer": false,
+    "explanation": "Rouget de Lisle l'a écrite à Strasbourg en 1792. Elle doit son nom aux soldats marseillais qui la chantaient en arrivant à Paris."
+  },
+  {
+    "id": "trueFalse-039",
+    "game": "trueFalse",
+    "theme": "sport",
+    "difficulty": 1,
+    "statement": "Les Jeux olympiques modernes ont été relancés par un Français.",
+    "answer": true,
+    "explanation": "Pierre de Coubertin est à l'origine des premiers Jeux modernes, à Athènes en 1896."
+  },
+  {
+    "id": "trueFalse-040",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Le Brésil est le seul pays d'Amérique du Sud dont la langue officielle est le portugais.",
+    "answer": true,
+    "explanation": "C'est une ancienne colonie portugaise. Ses voisins parlent surtout espagnol, et le Guyana et le Suriname anglais et néerlandais."
+  },
+  {
+    "id": "trueFalse-041",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 3,
+    "statement": "Mesuré de sa base à son sommet, l'Everest est la plus haute montagne du monde.",
+    "answer": false,
+    "explanation": "C'est le Mauna Kea, à Hawaï : plus de 10 000 m depuis sa base au fond de l'océan. L'Everest reste le plus haut au-dessus du niveau de la mer."
+  },
+  {
+    "id": "trueFalse-042",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 3,
+    "statement": "Le verre est un liquide qui coule très lentement, c'est pour ça que les vieux vitraux sont plus épais en bas.",
+    "answer": false,
+    "explanation": "Le verre est un solide. Les vitraux sont irréguliers à cause des techniques de fabrication de l'époque."
+  },
+  {
+    "id": "trueFalse-043",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 3,
+    "statement": "Le cerveau lui-même ne ressent pas la douleur.",
+    "answer": true,
+    "explanation": "Il n'a pas de récepteurs de la douleur, ce qui permet certaines opérations sur un patient éveillé. Les maux de tête viennent des tissus qui l'entourent."
+  },
+  {
+    "id": "trueFalse-044",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "statement": "Les ongles et les cheveux continuent de pousser après la mort.",
+    "answer": false,
+    "explanation": "C'est une illusion : la peau se déshydrate et se rétracte, ce qui les fait paraître plus longs."
+  },
+  {
+    "id": "trueFalse-045",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les manchots vivent au pôle Nord.",
+    "answer": false,
+    "explanation": "Ils vivent uniquement dans l'hémisphère Sud, surtout en Antarctique. Les ours polaires et les manchots ne se croisent jamais."
+  },
+  {
+    "id": "trueFalse-046",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "L'ours polaire a la peau noire.",
+    "answer": true,
+    "explanation": "Sa peau noire absorbe la chaleur. Ses poils sont en réalité transparents et paraissent blancs."
+  },
+  {
+    "id": "trueFalse-047",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 1,
+    "statement": "La Seine est le plus long fleuve de France.",
+    "answer": false,
+    "explanation": "C'est la Loire, avec environ 1 000 km. La Seine en fait environ 775."
+  },
+  {
+    "id": "trueFalse-048",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Paris est la capitale la plus peuplée d'Europe.",
+    "answer": false,
+    "explanation": "Avec environ 2,1 millions d'habitants intra-muros, Paris est loin derrière Moscou ou Londres."
+  },
+  {
+    "id": "trueFalse-049",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Le chocolat est toxique pour les chiens.",
+    "answer": true,
+    "explanation": "Il contient de la théobromine, que les chiens éliminent très mal. Le chocolat noir est le plus dangereux."
+  },
+  {
+    "id": "trueFalse-050",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 2,
+    "statement": "Le cœur humain bat environ 10 000 fois par jour.",
+    "answer": false,
+    "explanation": "Il bat environ 100 000 fois par jour, soit plus de 2,5 milliards de fois dans une vie."
+  },
+  {
+    "id": "trueFalse-051",
+    "game": "trueFalse",
+    "theme": "corps humain",
+    "difficulty": 3,
+    "statement": "Les blonds ont en moyenne plus de cheveux que les bruns.",
+    "answer": true,
+    "explanation": "Environ 150 000 cheveux pour un blond, contre 100 000 pour un brun : les cheveux blonds sont plus fins."
+  },
+  {
+    "id": "trueFalse-052",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 1,
+    "statement": "Buzz Aldrin a été le premier homme à marcher sur la Lune.",
+    "answer": false,
+    "explanation": "C'est Neil Armstrong, le 21 juillet 1969. Buzz Aldrin l'a suivi une vingtaine de minutes plus tard."
+  },
+  {
+    "id": "trueFalse-053",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Le mur de Berlin est tombé en 1991.",
+    "answer": false,
+    "explanation": "Il est tombé le 9 novembre 1989. C'est l'URSS qui a disparu en 1991."
+  },
+  {
+    "id": "trueFalse-054",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 3,
+    "statement": "Le Japon compte plus de 6 000 îles.",
+    "answer": true,
+    "explanation": "Un recensement de 2023 en a même compté plus de 14 000, dont environ 400 sont habitées."
+  },
+  {
+    "id": "trueFalse-055",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "La Corse est la plus grande île de la Méditerranée.",
+    "answer": false,
+    "explanation": "Elle n'est que quatrième, derrière la Sicile, la Sardaigne et Chypre."
+  },
+  {
+    "id": "trueFalse-056",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Les araignées sont des insectes.",
+    "answer": false,
+    "explanation": "Ce sont des arachnides : elles ont 8 pattes, alors que les insectes en ont 6."
+  },
+  {
+    "id": "trueFalse-057",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "Le son se déplace plus vite dans l'eau que dans l'air.",
+    "answer": true,
+    "explanation": "Environ 1 500 m/s dans l'eau contre 340 m/s dans l'air, soit plus de quatre fois plus vite."
+  },
+  {
+    "id": "trueFalse-058",
+    "game": "trueFalse",
+    "theme": "musique",
+    "difficulty": 2,
+    "statement": "Mozart a composé ses premiers morceaux vers l'âge de 5 ans.",
+    "answer": true,
+    "explanation": "Ses premières petites pièces pour clavier datent de 1761, quand il avait 5 ans."
+  },
+  {
+    "id": "trueFalse-059",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 3,
+    "statement": "La girafe a autant de vertèbres dans le cou que l'être humain.",
+    "answer": true,
+    "explanation": "Toutes les deux en ont 7, mais chaque vertèbre de girafe peut mesurer plus de 25 cm."
+  },
+  {
+    "id": "trueFalse-060",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 1,
+    "statement": "Un kilo de plumes est plus léger qu'un kilo de plomb.",
+    "answer": false,
+    "explanation": "Un kilo reste un kilo ! Les plumes prennent simplement beaucoup plus de place."
+  },
+  {
+    "id": "trueFalse-061",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Le massif du Mont-Blanc se trouve entièrement en France.",
+    "answer": false,
+    "explanation": "Il est partagé entre la France, l'Italie et la Suisse, et le tracé de la frontière au sommet est encore discuté entre la France et l'Italie."
+  },
+  {
+    "id": "trueFalse-062",
+    "game": "trueFalse",
+    "theme": "cinéma",
+    "difficulty": 2,
+    "statement": "Les frères Lumière ont organisé la première projection publique payante de cinéma.",
+    "answer": true,
+    "explanation": "Elle a eu lieu le 28 décembre 1895, au Grand Café, à Paris."
+  },
+  {
+    "id": "trueFalse-063",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Christophe Colomb pensait être arrivé en Asie en atteignant l'Amérique.",
+    "answer": true,
+    "explanation": "Il croyait avoir atteint les Indes : c'est pour ça que les peuples d'Amérique ont été appelés « Indiens »."
+  },
+  {
+    "id": "trueFalse-064",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "Au Moyen Âge, les savants pensaient que la Terre était plate.",
+    "answer": false,
+    "explanation": "La rondeur de la Terre était connue depuis les Grecs : Ératosthène avait même estimé sa circonférence au IIIᵉ siècle av. J.-C."
+  },
+  {
+    "id": "trueFalse-065",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "statement": "Le Coca-Cola a d'abord été vendu comme un remède en pharmacie.",
+    "answer": true,
+    "explanation": "Inventé en 1886 par un pharmacien d'Atlanta, John Pemberton, il était présenté comme un tonique."
+  },
+  {
+    "id": "trueFalse-066",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 1,
+    "statement": "La pomme de terre est originaire d'Irlande.",
+    "answer": false,
+    "explanation": "Elle vient de la cordillère des Andes, en Amérique du Sud. Elle est arrivée en Europe au XVIᵉ siècle."
+  },
+  {
+    "id": "trueFalse-067",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 3,
+    "statement": "La Nouvelle-Zélande a été le premier pays à accorder le droit de vote aux femmes.",
+    "answer": true,
+    "explanation": "Elle l'a fait en 1893, plus de 50 ans avant la France."
+  },
+  {
+    "id": "trueFalse-068",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "Les Françaises ont voté pour la première fois juste après la Première Guerre mondiale.",
+    "answer": false,
+    "explanation": "Le droit de vote leur a été accordé en 1944 et elles ont voté pour la première fois en 1945, après la Seconde Guerre mondiale."
+  },
+  {
+    "id": "trueFalse-069",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "statement": "Un œuf frais flotte dans l'eau.",
+    "answer": false,
+    "explanation": "Un œuf frais coule. En vieillissant, sa poche d'air grossit : s'il flotte, il est vieux."
+  },
+  {
+    "id": "trueFalse-070",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Seules les femelles moustiques piquent.",
+    "answer": true,
+    "explanation": "Elles ont besoin des protéines du sang pour produire leurs œufs. Les mâles se nourrissent de nectar."
+  },
+  {
+    "id": "trueFalse-071",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 1,
+    "statement": "Mars est surnommée la planète bleue.",
+    "answer": false,
+    "explanation": "Mars est la planète rouge, à cause de l'oxyde de fer de son sol. La planète bleue, c'est la Terre."
+  },
+  {
+    "id": "trueFalse-072",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 3,
+    "statement": "Saturne pourrait flotter sur l'eau, si on trouvait une baignoire assez grande.",
+    "answer": true,
+    "explanation": "Sa densité moyenne est inférieure à celle de l'eau : c'est la seule planète du système solaire dans ce cas."
+  },
+  {
+    "id": "trueFalse-073",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "Les Vikings portaient des casques à cornes.",
+    "answer": false,
+    "explanation": "Aucun casque à cornes viking n'a été retrouvé : l'image vient des costumes d'opéra du XIXᵉ siècle."
+  },
+  {
+    "id": "trueFalse-074",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "statement": "Le croissant est une invention française.",
+    "answer": false,
+    "explanation": "Il vient du kipferl autrichien. La version feuilletée au beurre a été perfectionnée en France au XIXᵉ siècle."
+  },
+  {
+    "id": "trueFalse-075",
+    "game": "trueFalse",
+    "theme": "langue française",
+    "difficulty": 3,
+    "statement": "Après 1066, le français a été pendant environ trois siècles la langue de la cour d'Angleterre.",
+    "answer": true,
+    "explanation": "Après la conquête de Guillaume le Conquérant, l'élite parlait anglo-normand. L'anglais n'a repris sa place qu'au XIVᵉ siècle."
+  },
+  {
+    "id": "trueFalse-076",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Le lion est le plus grand des félins.",
+    "answer": false,
+    "explanation": "C'est le tigre, et en particulier le tigre de Sibérie, qui peut dépasser 3 m de long."
+  },
+  {
+    "id": "trueFalse-077",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Les premiers humains ont côtoyé les dinosaures.",
+    "answer": false,
+    "explanation": "Les dinosaures (hors oiseaux) ont disparu il y a 66 millions d'années, bien avant l'apparition de l'homme."
+  },
+  {
+    "id": "trueFalse-078",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 3,
+    "statement": "Le T. rex a vécu plus près de notre époque que de celle du stégosaure.",
+    "answer": true,
+    "explanation": "Le stégosaure vivait il y a environ 150 millions d'années, le T. rex il y a environ 68 à 66 millions d'années."
+  },
+  {
+    "id": "trueFalse-079",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 1,
+    "statement": "L'Atlantique est le plus grand océan du monde.",
+    "answer": false,
+    "explanation": "C'est le Pacifique, qui couvre à lui seul près d'un tiers de la surface de la Terre."
+  },
+  {
+    "id": "trueFalse-080",
+    "game": "trueFalse",
+    "theme": "sport",
+    "difficulty": 1,
+    "statement": "Le football est le sport qui compte le plus de licenciés en France.",
+    "answer": true,
+    "explanation": "La Fédération française de football compte plus de 2 millions de licenciés, loin devant le tennis."
+  },
+  {
+    "id": "trueFalse-081",
+    "game": "trueFalse",
+    "theme": "sport",
+    "difficulty": 2,
+    "statement": "Le Tour de France a été créé après la Seconde Guerre mondiale.",
+    "answer": false,
+    "explanation": "La première édition date de 1903, organisée par le journal L'Auto."
+  },
+  {
+    "id": "trueFalse-082",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Certains pays n'ont pas d'armée.",
+    "answer": true,
+    "explanation": "C'est le cas du Costa Rica, qui a aboli la sienne en 1948, ou de l'Islande."
+  },
+  {
+    "id": "trueFalse-083",
+    "game": "trueFalse",
+    "theme": "cuisine",
+    "difficulty": 2,
+    "statement": "Manger des carottes permet de mieux voir la nuit.",
+    "answer": false,
+    "explanation": "C'est une rumeur lancée par les Britanniques pendant la Seconde Guerre mondiale pour cacher leur utilisation du radar."
+  },
+  {
+    "id": "trueFalse-084",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "Le mercure est le seul métal liquide à température ambiante.",
+    "answer": true,
+    "explanation": "Il ne se solidifie qu'à -39 °C. C'est pour ça qu'on l'utilisait dans les thermomètres."
+  },
+  {
+    "id": "trueFalse-085",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "L'eau de mer gèle à 0 °C.",
+    "answer": false,
+    "explanation": "Le sel abaisse son point de congélation : elle gèle vers -2 °C."
+  },
+  {
+    "id": "trueFalse-086",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 3,
+    "statement": "La Belgique est déjà restée plus d'un an sans gouvernement.",
+    "answer": true,
+    "explanation": "En 2010-2011, elle est restée 541 jours sans gouvernement de plein exercice, un record à l'époque."
+  },
+  {
+    "id": "trueFalse-087",
+    "game": "trueFalse",
+    "theme": "langue française",
+    "difficulty": 3,
+    "statement": "Le mot « robot » vient du tchèque.",
+    "answer": true,
+    "explanation": "Il apparaît en 1920 dans une pièce de Karel Čapek, à partir de « robota », qui signifie travail forcé."
+  },
+  {
+    "id": "trueFalse-088",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 2,
+    "statement": "Les pyramides de Gizeh ont été construites par des esclaves.",
+    "answer": false,
+    "explanation": "Les fouilles montrent qu'elles ont été bâties par des ouvriers nourris et logés, dont les tombes ont été retrouvées à côté."
+  },
+  {
+    "id": "trueFalse-089",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Le Canada est le pays qui a le plus long littoral du monde.",
+    "answer": true,
+    "explanation": "Avec ses milliers d'îles, son littoral dépasse 200 000 km."
+  },
+  {
+    "id": "trueFalse-090",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 1,
+    "statement": "La Russie s'étend sur deux continents.",
+    "answer": true,
+    "explanation": "Elle s'étend sur l'Europe et l'Asie, séparées par les monts Oural."
+  },
+  {
+    "id": "trueFalse-091",
+    "game": "trueFalse",
+    "theme": "géographie",
+    "difficulty": 2,
+    "statement": "Le Groenland est la plus grande île du monde.",
+    "answer": true,
+    "explanation": "Avec plus de 2 millions de km², c'est la plus grande île : l'Australie est considérée comme un continent."
+  },
+  {
+    "id": "trueFalse-092",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 3,
+    "statement": "Les chats ne perçoivent pas le goût sucré.",
+    "answer": true,
+    "explanation": "Ils n'ont pas de récepteur fonctionnel pour le sucré, ce qui s'explique par leur régime de carnivores."
+  },
+  {
+    "id": "trueFalse-093",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 1,
+    "statement": "Le chameau stocke de l'eau dans ses bosses.",
+    "answer": false,
+    "explanation": "Ses bosses contiennent de la graisse, qui lui sert de réserve d'énergie."
+  },
+  {
+    "id": "trueFalse-094",
+    "game": "trueFalse",
+    "theme": "histoire",
+    "difficulty": 1,
+    "statement": "Charlemagne a inventé l'école.",
+    "answer": false,
+    "explanation": "Les écoles existaient déjà dans l'Antiquité. Charlemagne a surtout encouragé leur création dans les monastères et les églises."
+  },
+  {
+    "id": "trueFalse-095",
+    "game": "trueFalse",
+    "theme": "sciences",
+    "difficulty": 2,
+    "statement": "Un TGV a déjà roulé à plus de 570 km/h.",
+    "answer": true,
+    "explanation": "Le 3 avril 2007, une rame d'essai a atteint 574,8 km/h, record du monde sur rail classique."
+  },
+  {
+    "id": "trueFalse-096",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Une abeille domestique meurt généralement après avoir piqué un humain.",
+    "answer": true,
+    "explanation": "Son dard crochu reste planté dans la peau et s'arrache avec une partie de son abdomen."
+  },
+  {
+    "id": "trueFalse-097",
+    "game": "trueFalse",
+    "theme": "animaux",
+    "difficulty": 2,
+    "statement": "Le cheval peut dormir debout.",
+    "answer": true,
+    "explanation": "Il somnole debout grâce à un système qui bloque ses articulations, mais doit se coucher pour le sommeil profond."
+  },
+  {
+    "id": "trueFalse-098",
+    "game": "trueFalse",
+    "theme": "monuments",
+    "difficulty": 1,
+    "statement": "La statue de la Liberté a été offerte aux États-Unis par le Royaume-Uni.",
+    "answer": false,
+    "explanation": "Elle a été offerte par la France et inaugurée en 1886. Sa structure interne a été conçue par Gustave Eiffel."
+  },
+  {
+    "id": "trueFalse-099",
+    "game": "trueFalse",
+    "theme": "monuments",
+    "difficulty": 2,
+    "statement": "Le Louvre a d'abord été un château fort.",
+    "answer": true,
+    "explanation": "C'était une forteresse construite par Philippe Auguste à la fin du XIIᵉ siècle pour protéger Paris."
+  },
+  {
+    "id": "trueFalse-100",
+    "game": "trueFalse",
+    "theme": "espace",
+    "difficulty": 1,
+    "statement": "Pluton est toujours considérée comme une planète.",
+    "answer": false,
+    "explanation": "Depuis 2006, elle est classée comme planète naine."
+  }
+]

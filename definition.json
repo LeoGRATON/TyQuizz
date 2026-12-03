@@ -1,0 +1,106 @@
+[
+  {
+    "id": "definition-001",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Pérenne",
+    "definition": "Qui dure dans le temps",
+    "distractors": [
+      "Qui survient chaque matin",
+      "Qui change de couleur",
+      "Qui se déplace lentement"
+    ]
+  },
+  {
+    "id": "definition-002",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Taciturne",
+    "definition": "Qui parle peu",
+    "distractors": [
+      "Qui parle très vite",
+      "Qui rit facilement",
+      "Qui agit avec hâte"
+    ]
+  },
+  {
+    "id": "definition-003",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Éphémère",
+    "definition": "Qui ne dure que peu de temps",
+    "distractors": [
+      "Qui existe depuis toujours",
+      "Qui apparaît chaque hiver",
+      "Qui se produit en secret"
+    ]
+  },
+  {
+    "id": "definition-004",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Insulaire",
+    "definition": "Qui se rapporte à une île",
+    "distractors": [
+      "Qui se situe sous terre",
+      "Qui étudie les étoiles",
+      "Qui borde un fleuve"
+    ]
+  },
+  {
+    "id": "definition-005",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Bilingue",
+    "definition": "Qui parle deux langues",
+    "distractors": [
+      "Qui écrit à deux mains",
+      "Qui chante à deux voix",
+      "Qui enseigne la grammaire"
+    ]
+  },
+  {
+    "id": "definition-006",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Inédit",
+    "definition": "Qui n’a pas encore été publié",
+    "distractors": [
+      "Qui ne peut pas être traduit",
+      "Qui est signé d’un pseudonyme",
+      "Qui est imprimé à la main"
+    ]
+  },
+  {
+    "id": "definition-007",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Noctambule",
+    "definition": "Personne qui sort ou veille la nuit",
+    "distractors": [
+      "Personne qui se lève à l’aube",
+      "Personne qui étudie le sommeil",
+      "Personne qui marche en dormant"
+    ]
+  },
+  {
+    "id": "definition-008",
+    "game": "definition",
+    "theme": "langue française",
+    "difficulty": 2,
+    "word": "Synonyme",
+    "definition": "Mot de sens identique ou proche",
+    "distractors": [
+      "Mot de sens opposé",
+      "Mot qui se prononce à l’identique",
+      "Mot issu d’une autre langue"
+    ]
+  }
+]

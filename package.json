@@ -1,0 +1,37 @@
+{
+  "name": "quiz-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:setup": "tsx scripts/seed.ts",
+    "api": "tsx apps/api/server.ts",
+    "dev": "vite --host 127.0.0.1",
+    "play:lan": "vite preview --host 0.0.0.0 --port 4173 --strictPort",
+    "test": "tsx --test tests/rooms.test.ts",
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@fontsource-variable/work-sans": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "drizzle-orm": "^0.45.0",
+    "fastify": "^5.0.0",
+    "firebase": "12.7.0",
+    "firebase-admin": "^14.5.1",
+    "pg": "^8.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.1.0"
+  },
+  "overrides": {
+    "@firebase/app": "0.14.6"
+  }
+}

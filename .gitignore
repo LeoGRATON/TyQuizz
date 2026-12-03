@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.quiz-db/
+.env
+.npm-cache/
+*.log
+prompt/
+inspirations/
+.chrome-cdp/

@@ -1,0 +1,1777 @@
+[
+  {
+    "id": "whoAmI-001",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né sur une île méditerranéenne en 1769.",
+      "J'ai créé le Code civil.",
+      "J'ai été exilé sur l'île d'Elbe, puis à Sainte-Hélène.",
+      "J'ai perdu la bataille de Waterloo en 1815.",
+      "Je me suis sacré empereur des Français en 1804."
+    ],
+    "answer": "Napoléon Bonaparte",
+    "aliases": [
+      "Napoléon",
+      "Bonaparte",
+      "Napoléon Iᵉʳ"
+    ]
+  },
+  {
+    "id": "whoAmI-002",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis née en Lorraine vers 1412.",
+      "Des voix m'auraient demandé de sauver le royaume de France.",
+      "J'ai fait sacrer Charles VII à Reims.",
+      "J'ai été brûlée vive à Rouen en 1431.",
+      "On m'appelle la Pucelle d'Orléans."
+    ],
+    "answer": "Jeanne d'Arc"
+  },
+  {
+    "id": "whoAmI-003",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "J'appartiens à la dynastie des Ptolémées.",
+      "J'ai été l'alliée et la compagne de Marc Antoine.",
+      "J'ai eu un fils avec Jules César.",
+      "Selon la légende, je me suis donné la mort avec un serpent.",
+      "J'ai été la dernière reine de l'Égypte antique."
+    ],
+    "answer": "Cléopâtre",
+    "aliases": [
+      "Cléopâtre VII"
+    ]
+  },
+  {
+    "id": "whoAmI-004",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "J'ai écrit « La Guerre des Gaules ».",
+      "J'ai franchi le Rubicon avec mon armée.",
+      "J'ai vaincu Vercingétorix à Alésia.",
+      "J'ai été assassiné aux ides de mars, en 44 av. J.-C.",
+      "Le mois de juillet porte mon nom."
+    ],
+    "answer": "Jules César",
+    "aliases": [
+      "César"
+    ]
+  },
+  {
+    "id": "whoAmI-005",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Paris en 1622.",
+      "J'ai fondé l'Illustre Théâtre.",
+      "Fils d'un tapissier du roi, j'ai pris un nom de scène.",
+      "J'ai écrit « L'Avare » et « Le Malade imaginaire ».",
+      "On dit que le français est « la langue de » mon nom."
+    ],
+    "answer": "Molière",
+    "aliases": [
+      "Jean-Baptiste Poquelin"
+    ]
+  },
+  {
+    "id": "whoAmI-006",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Château-Thierry en 1621.",
+      "J'ai été élu à l'Académie française.",
+      "Je me suis beaucoup inspiré du Grec Ésope.",
+      "J'ai écrit « Le Corbeau et le Renard ».",
+      "Je suis l'auteur des fables les plus célèbres de France."
+    ],
+    "answer": "Jean de La Fontaine",
+    "aliases": [
+      "La Fontaine"
+    ]
+  },
+  {
+    "id": "whoAmI-007",
+    "game": "whoAmI",
+    "theme": "mode",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis née à Saumur en 1883.",
+      "J'ai grandi dans un orphelinat.",
+      "J'ai popularisé la petite robe noire.",
+      "Mon parfum « N° 5 » est mondialement connu.",
+      "Mon nom est devenu une grande maison de mode française."
+    ],
+    "answer": "Coco Chanel",
+    "aliases": [
+      "Gabrielle Chanel",
+      "Chanel"
+    ]
+  },
+  {
+    "id": "whoAmI-008",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Dijon en 1832.",
+      "J'ai construit le viaduc de Garabit.",
+      "J'ai conçu la structure interne de la statue de la Liberté.",
+      "J'ai été éclaboussé par le scandale de Panama.",
+      "Ma tour a été construite pour l'Exposition universelle de 1889."
+    ],
+    "answer": "Gustave Eiffel",
+    "aliases": [
+      "Eiffel"
+    ]
+  },
+  {
+    "id": "whoAmI-009",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis née à Nice en 1927.",
+      "J'ai survécu à la déportation à Auschwitz.",
+      "J'ai été la première présidente du Parlement européen élu au suffrage universel.",
+      "Ministre de la Santé, j'ai porté la loi de 1975 sur l'IVG.",
+      "Je repose au Panthéon depuis 2018."
+    ],
+    "answer": "Simone Veil",
+    "aliases": [
+      "Veil"
+    ]
+  },
+  {
+    "id": "whoAmI-010",
+    "game": "whoAmI",
+    "theme": "espace",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Rouen en 1978.",
+      "J'ai été pilote de ligne chez Air France.",
+      "J'ai été le dixième Français à aller dans l'espace.",
+      "J'ai commandé la Station spatiale internationale en 2021.",
+      "Astronaute de l'ESA, mes photos de la Terre ont fait le tour des réseaux."
+    ],
+    "answer": "Thomas Pesquet",
+    "aliases": [
+      "Pesquet"
+    ]
+  },
+  {
+    "id": "whoAmI-011",
+    "game": "whoAmI",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Londres en 1889.",
+      "J'ai cofondé le studio United Artists.",
+      "J'ai réalisé et joué « Le Dictateur ».",
+      "Je suis une star du cinéma muet.",
+      "Mon personnage de vagabond porte un chapeau melon, une canne et une petite moustache."
+    ],
+    "answer": "Charlie Chaplin",
+    "aliases": [
+      "Chaplin",
+      "Charlot"
+    ]
+  },
+  {
+    "id": "whoAmI-012",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Tupelo, dans le Mississippi, en 1935.",
+      "J'ai fait mon service militaire en Allemagne.",
+      "Ma maison s'appelle Graceland.",
+      "J'ai chanté « Love Me Tender ».",
+      "On m'appelle le King du rock'n'roll."
+    ],
+    "answer": "Elvis Presley",
+    "aliases": [
+      "Elvis"
+    ]
+  },
+  {
+    "id": "whoAmI-013",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "J'ai commencé enfant, dans un groupe avec mes frères.",
+      "Mon ranch s'appelait Neverland.",
+      "« Thriller » est l'album le plus vendu de l'histoire.",
+      "J'ai popularisé le moonwalk.",
+      "On m'appelle le roi de la pop."
+    ],
+    "answer": "Michael Jackson",
+    "aliases": [
+      "Jackson",
+      "MJ"
+    ]
+  },
+  {
+    "id": "whoAmI-014",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Zanzibar en 1946.",
+      "Mon vrai nom est Farrokh Bulsara.",
+      "Mon concert au Live Aid de 1985 est resté légendaire.",
+      "J'ai chanté « We Are the Champions ».",
+      "J'étais le chanteur moustachu du groupe Queen."
+    ],
+    "answer": "Freddie Mercury",
+    "aliases": [
+      "Mercury"
+    ]
+  },
+  {
+    "id": "whoAmI-015",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en 1918 dans le village de Mvezo.",
+      "J'étais avocat.",
+      "J'ai passé 27 ans en prison.",
+      "J'ai reçu le prix Nobel de la paix en 1993.",
+      "J'ai été le premier président noir de l'Afrique du Sud."
+    ],
+    "answer": "Nelson Mandela",
+    "aliases": [
+      "Mandela",
+      "Madiba"
+    ]
+  },
+  {
+    "id": "whoAmI-016",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en 1869 à Porbandar.",
+      "J'ai été avocat en Afrique du Sud.",
+      "J'ai mené la marche du sel en 1930.",
+      "Je prônais la non-violence.",
+      "On m'appelle la « Grande Âme », père de l'indépendance de l'Inde."
+    ],
+    "answer": "Gandhi",
+    "aliases": [
+      "Mahatma Gandhi",
+      "Mohandas Gandhi"
+    ]
+  },
+  {
+    "id": "whoAmI-017",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Atlanta en 1929.",
+      "J'étais pasteur.",
+      "J'ai mené le boycott des bus de Montgomery.",
+      "J'ai reçu le prix Nobel de la paix en 1964.",
+      "Mon discours « I have a dream » est entré dans l'histoire."
+    ],
+    "answer": "Martin Luther King",
+    "aliases": [
+      "MLK",
+      "Martin Luther King Jr."
+    ]
+  },
+  {
+    "id": "whoAmI-018",
+    "game": "whoAmI",
+    "theme": "sport",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Marseille en 1972.",
+      "J'ai joué à la Juventus de Turin.",
+      "Entraîneur, j'ai gagné trois Ligues des champions d'affilée avec le Real Madrid.",
+      "En finale du Mondial 2006, j'ai donné un coup de tête.",
+      "J'ai marqué deux buts de la tête en finale de la Coupe du monde 1998."
+    ],
+    "answer": "Zinédine Zidane",
+    "aliases": [
+      "Zidane",
+      "Zizou"
+    ]
+  },
+  {
+    "id": "whoAmI-019",
+    "game": "whoAmI",
+    "theme": "sport",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en 1998, l'année du premier titre mondial des Bleus.",
+      "J'ai débuté chez les professionnels à Monaco.",
+      "J'ai rejoint le Real Madrid en 2024.",
+      "Je suis le meilleur buteur de l'histoire du PSG.",
+      "J'ai marqué un triplé en finale de la Coupe du monde 2022."
+    ],
+    "answer": "Kylian Mbappé",
+    "aliases": [
+      "Mbappé"
+    ]
+  },
+  {
+    "id": "whoAmI-020",
+    "game": "whoAmI",
+    "theme": "sport",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en Guadeloupe en 1989.",
+      "Je mesure plus de 2 mètres.",
+      "J'ai été champion du monde plus de dix fois.",
+      "J'ai remporté l'or olympique individuel à Londres, Rio et Paris.",
+      "Je suis le judoka français le plus titré."
+    ],
+    "answer": "Teddy Riner",
+    "aliases": [
+      "Riner"
+    ]
+  },
+  {
+    "id": "whoAmI-021",
+    "game": "whoAmI",
+    "theme": "sport",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Bruges, en Belgique, en 1982.",
+      "J'ai été élu meilleur joueur des finales NBA en 2007.",
+      "J'ai été champion d'Europe avec l'équipe de France en 2013.",
+      "J'ai gagné quatre titres NBA.",
+      "J'ai joué presque toute ma carrière aux San Antonio Spurs."
+    ],
+    "answer": "Tony Parker",
+    "aliases": [
+      "Parker",
+      "TP"
+    ]
+  },
+  {
+    "id": "whoAmI-022",
+    "game": "whoAmI",
+    "theme": "cinéma",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Chicago en 1901.",
+      "J'ai créé Oswald le lapin chanceux.",
+      "Mon premier long-métrage d'animation est « Blanche-Neige », en 1937.",
+      "J'ai ouvert un parc d'attractions en Californie en 1955.",
+      "J'ai créé Mickey Mouse."
+    ],
+    "answer": "Walt Disney",
+    "aliases": [
+      "Disney"
+    ]
+  },
+  {
+    "id": "whoAmI-023",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né vers 1254.",
+      "J'ai voyagé avec mon père et mon oncle, des marchands.",
+      "J'ai servi l'empereur mongol Kubilaï Khan.",
+      "J'ai raconté mes voyages dans « Le Livre des merveilles ».",
+      "Marchand vénitien, je suis célèbre pour avoir voyagé jusqu'en Chine."
+    ],
+    "answer": "Marco Polo",
+    "aliases": [
+      "Polo"
+    ]
+  },
+  {
+    "id": "whoAmI-024",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Bruxelles en 1985.",
+      "Mon nom de scène est un mot en verlan.",
+      "Mon deuxième album s'appelle « Racine carrée ».",
+      "J'ai chanté « Papaoutai ».",
+      "Mon premier tube s'appelle « Alors on danse »."
+    ],
+    "answer": "Stromae",
+    "aliases": [
+      "Paul Van Haver"
+    ]
+  },
+  {
+    "id": "whoAmI-025",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 1,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Salzbourg en 1756.",
+      "Enfant, mon père Leopold m'a fait jouer dans toute l'Europe.",
+      "Je suis mort à 35 ans en laissant un Requiem inachevé.",
+      "J'ai composé l'opéra « La Flûte enchantée ».",
+      "J'ai composé « Une petite musique de nuit »."
+    ],
+    "answer": "Wolfgang Amadeus Mozart",
+    "aliases": [
+      "Mozart"
+    ]
+  },
+  {
+    "id": "whoAmI-026",
+    "game": "whoAmI",
+    "theme": "histoire",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Gênes.",
+      "Les Rois catholiques d'Espagne ont financé mon expédition.",
+      "Mes navires s'appelaient la Niña, la Pinta et la Santa María.",
+      "Je pensais avoir atteint les Indes.",
+      "En 1492, j'ai atteint l'Amérique."
+    ],
+    "answer": "Christophe Colomb",
+    "aliases": [
+      "Colomb"
+    ]
+  },
+  {
+    "id": "whoAmI-027",
+    "game": "whoAmI",
+    "theme": "art",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis née à Coyoacán en 1907.",
+      "Un accident de bus m'a gravement blessée à 18 ans.",
+      "J'ai épousé le peintre Diego Rivera.",
+      "J'ai peint de très nombreux autoportraits.",
+      "Peintre mexicaine, on me reconnaît à mes sourcils qui se rejoignent."
+    ],
+    "answer": "Frida Kahlo",
+    "aliases": [
+      "Kahlo",
+      "Frida"
+    ]
+  },
+  {
+    "id": "whoAmI-028",
+    "game": "whoAmI",
+    "theme": "sciences",
+    "difficulty": 2,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né à Pise en 1564.",
+      "J'ai découvert quatre lunes de Jupiter.",
+      "J'ai perfectionné la lunette astronomique.",
+      "J'ai été condamné par l'Église pour avoir défendu que la Terre tourne autour du Soleil.",
+      "On m'attribue la phrase « Et pourtant elle tourne »."
+    ],
+    "answer": "Galilée",
+    "aliases": [
+      "Galileo Galilei"
+    ]
+  },
+  {
+    "id": "whoAmI-029",
+    "game": "whoAmI",
+    "theme": "sciences",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en 1856 dans l'actuelle Croatie.",
+      "J'ai travaillé un temps pour Thomas Edison.",
+      "J'ai défendu le courant alternatif.",
+      "L'unité de mesure du champ magnétique porte mon nom.",
+      "Une célèbre marque de voitures électriques porte mon nom."
+    ],
+    "answer": "Nikola Tesla",
+    "aliases": [
+      "Tesla"
+    ]
+  },
+  {
+    "id": "whoAmI-030",
+    "game": "whoAmI",
+    "theme": "sciences",
+    "difficulty": 3,
+    "category": "personnalité",
+    "clues": [
+      "Je suis né en Gironde en 1910.",
+      "J'étais officier de marine.",
+      "J'ai co-inventé le scaphandre autonome.",
+      "Mon navire s'appelait la Calypso.",
+      "Avec mon bonnet rouge, j'ai fait découvrir « Le Monde du silence »."
+    ],
+    "answer": "Jacques-Yves Cousteau",
+    "aliases": [
+      "Cousteau",
+      "Commandant Cousteau"
+    ]
+  },
+  {
+    "id": "whoAmI-031",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "Deux États indépendants sont enclavés dans mon territoire.",
+      "Je partage le mont Blanc avec la France.",
+      "J'ai remporté quatre Coupes du monde de football.",
+      "Je suis la patrie de la pizza et des pâtes.",
+      "J'ai la forme d'une botte."
+    ],
+    "answer": "L'Italie",
+    "aliases": [
+      "Italie"
+    ]
+  },
+  {
+    "id": "whoAmI-032",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "Je compte des milliers d'îles.",
+      "Ma capitale a accueilli les Jeux olympiques de 2020, disputés en 2021.",
+      "Le mont Fuji est mon point culminant.",
+      "Mon drapeau est blanc avec un disque rouge.",
+      "Je suis le pays des sushis et des mangas."
+    ],
+    "answer": "Le Japon",
+    "aliases": [
+      "Japon"
+    ]
+  },
+  {
+    "id": "whoAmI-033",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "Je suis traversée par le canal de Suez.",
+      "La quasi-totalité de ma population vit le long d'un seul fleuve.",
+      "Alexandrie est ma deuxième ville.",
+      "Les pharaons ont régné sur mon territoire.",
+      "Je suis le pays des pyramides de Gizeh."
+    ],
+    "answer": "L'Égypte",
+    "aliases": [
+      "Égypte"
+    ]
+  },
+  {
+    "id": "whoAmI-034",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "pays",
+    "clues": [
+      "Mon nom vient du mot latin qui désigne le métal argent.",
+      "La Terre de Feu se trouve tout au sud de mon territoire.",
+      "J'ai remporté la Coupe du monde en 1978, 1986 et 2022.",
+      "Le tango est né chez moi.",
+      "Ma capitale est Buenos Aires."
+    ],
+    "answer": "L'Argentine",
+    "aliases": [
+      "Argentine"
+    ]
+  },
+  {
+    "id": "whoAmI-035",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "J'ai la plus longue côte du monde.",
+      "Je suis le deuxième plus grand pays du monde.",
+      "Ma capitale est Ottawa.",
+      "Mes deux langues officielles sont l'anglais et le français.",
+      "Une feuille d'érable figure sur mon drapeau."
+    ],
+    "answer": "Le Canada",
+    "aliases": [
+      "Canada"
+    ]
+  },
+  {
+    "id": "whoAmI-036",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "Une grande partie de mon centre est désertique : on l'appelle l'Outback.",
+      "Ma capitale est Canberra.",
+      "Je suis le seul pays à occuper tout un continent.",
+      "Le koala et le kangourou vivent chez moi.",
+      "L'opéra de Sydney est mon monument le plus célèbre."
+    ],
+    "answer": "L'Australie",
+    "aliases": [
+      "Australie"
+    ]
+  },
+  {
+    "id": "whoAmI-037",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "pays",
+    "clues": [
+      "Je reconnais 22 langues officielles.",
+      "Ma capitale est New Delhi.",
+      "Le Gange est mon fleuve sacré.",
+      "Je suis le pays le plus peuplé du monde depuis 2023.",
+      "Le Taj Mahal se trouve chez moi."
+    ],
+    "answer": "L'Inde",
+    "aliases": [
+      "Inde"
+    ]
+  },
+  {
+    "id": "whoAmI-038",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "pays",
+    "clues": [
+      "Je n'ai pas d'accès à la mer.",
+      "J'ai quatre langues nationales.",
+      "Ma capitale fédérale est Berne.",
+      "Je suis célèbre pour ma neutralité et mes banques.",
+      "Je suis le pays du chocolat, des montres et du Cervin."
+    ],
+    "answer": "La Suisse",
+    "aliases": [
+      "Suisse"
+    ]
+  },
+  {
+    "id": "whoAmI-039",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 3,
+    "category": "pays",
+    "clues": [
+      "Je me trouve sur la dorsale médio-atlantique.",
+      "Je n'ai pas d'armée.",
+      "Ma capitale est la plus au nord de tous les États souverains.",
+      "Je suis connue pour mes geysers et mes volcans.",
+      "Mon nom signifie « terre de glace »."
+    ],
+    "answer": "L'Islande",
+    "aliases": [
+      "Islande"
+    ]
+  },
+  {
+    "id": "whoAmI-040",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "pays",
+    "clues": [
+      "Ma capitale est construite sur un ancien lac.",
+      "J'ai accueilli la Coupe du monde de football en 1970 et 1986.",
+      "La civilisation aztèque s'est développée sur mon territoire.",
+      "Je suis le pays des tacos et de la tequila.",
+      "Je suis le voisin du sud des États-Unis."
+    ],
+    "answer": "Le Mexique",
+    "aliases": [
+      "Mexique"
+    ]
+  },
+  {
+    "id": "whoAmI-041",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "pays",
+    "clues": [
+      "Je suis le pays le plus à l'ouest de l'Europe continentale.",
+      "Les archipels des Açores et de Madère m'appartiennent.",
+      "Vasco de Gama est mon plus célèbre navigateur.",
+      "Je suis le pays du fado et des pastéis de nata.",
+      "Lisbonne est ma capitale."
+    ],
+    "answer": "Le Portugal",
+    "aliases": [
+      "Portugal"
+    ]
+  },
+  {
+    "id": "whoAmI-042",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "ville",
+    "clues": [
+      "Je suis construite sur plus de 100 petites îles.",
+      "Mon carnaval est célèbre pour ses masques.",
+      "Mon pont le plus célèbre est le Rialto.",
+      "On s'y déplace en vaporetto.",
+      "Je suis la ville italienne des gondoles."
+    ],
+    "answer": "Venise"
+  },
+  {
+    "id": "whoAmI-043",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "ville",
+    "clues": [
+      "Je me suis d'abord appelée la Nouvelle-Amsterdam.",
+      "Je compte cinq arrondissements, dont Brooklyn et Manhattan.",
+      "Central Park est mon grand parc.",
+      "La statue de la Liberté est chez moi.",
+      "On me surnomme la Grosse Pomme."
+    ],
+    "answer": "New York",
+    "aliases": [
+      "NYC"
+    ]
+  },
+  {
+    "id": "whoAmI-044",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "ville",
+    "clues": [
+      "J'ai été fondée par des Grecs vers 600 av. J.-C.",
+      "Mon port est le plus grand de France.",
+      "La « Bonne Mère » veille sur moi.",
+      "Je suis la deuxième ville de France.",
+      "Mon club de foot joue au Vélodrome."
+    ],
+    "answer": "Marseille"
+  },
+  {
+    "id": "whoAmI-045",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "ville",
+    "clues": [
+      "Un grand incendie m'a ravagée en 1666.",
+      "J'ai accueilli les Jeux olympiques à trois reprises.",
+      "La Tamise me traverse.",
+      "Big Ben et Buckingham Palace sont chez moi.",
+      "Je suis la capitale du Royaume-Uni."
+    ],
+    "answer": "Londres",
+    "aliases": [
+      "London"
+    ]
+  },
+  {
+    "id": "whoAmI-046",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 1,
+    "category": "ville",
+    "clues": [
+      "Je suis bâtie sur sept collines.",
+      "Selon la légende, j'ai été fondée par des jumeaux élevés par une louve.",
+      "On jette une pièce dans ma fontaine de Trevi.",
+      "On me surnomme la Ville éternelle.",
+      "Je suis la capitale de l'Italie."
+    ],
+    "answer": "Rome"
+  },
+  {
+    "id": "whoAmI-047",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 3,
+    "category": "ville",
+    "clues": [
+      "J'ai accueilli le gouvernement français pendant trois guerres.",
+      "Mon miroir d'eau est très photographié.",
+      "La Garonne me traverse.",
+      "Mon nom désigne aussi une couleur rouge foncé.",
+      "Je suis célèbre dans le monde entier pour mon vin."
+    ],
+    "answer": "Bordeaux"
+  },
+  {
+    "id": "whoAmI-048",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 3,
+    "category": "ville",
+    "clues": [
+      "Je suis traversée par l'Ill.",
+      "Ma cathédrale a été le plus haut bâtiment du monde pendant plus de deux siècles.",
+      "J'accueille le Parlement européen.",
+      "Mon marché de Noël est l'un des plus anciens de France.",
+      "Je suis la plus grande ville d'Alsace."
+    ],
+    "answer": "Strasbourg"
+  },
+  {
+    "id": "whoAmI-049",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "ville",
+    "clues": [
+      "Une grande partie de mes bâtiments repose sur des pilotis.",
+      "On peut y visiter la maison d'Anne Frank.",
+      "Le musée Van Gogh se trouve chez moi.",
+      "On y circule beaucoup à vélo le long des canaux.",
+      "Je suis la capitale des Pays-Bas."
+    ],
+    "answer": "Amsterdam"
+  },
+  {
+    "id": "whoAmI-050",
+    "game": "whoAmI",
+    "theme": "géographie",
+    "difficulty": 2,
+    "category": "ville",
+    "clues": [
+      "Mes traboules sont des passages secrets entre les immeubles.",
+      "Ma fête des Lumières a lieu chaque 8 décembre.",
+      "La basilique de Fourvière me domine.",
+      "Je suis au confluent du Rhône et de la Saône.",
+      "On m'appelle la capitale de la gastronomie, avec mes bouchons."
+    ],
+    "answer": "Lyon"
+  },
+  {
+    "id": "whoAmI-051",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je suis classé parmi les carnivores, mais je mange presque uniquement des végétaux.",
+      "J'ai une sorte de sixième doigt pour attraper les tiges.",
+      "Je vis dans les montagnes du centre de la Chine.",
+      "Je mange du bambou presque toute la journée.",
+      "Noir et blanc, je suis l'emblème du WWF."
+    ],
+    "answer": "Le panda géant",
+    "aliases": [
+      "Panda"
+    ]
+  },
+  {
+    "id": "whoAmI-052",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "À la naissance, mon petit mesure à peine 2 cm.",
+      "Je peux faire des bonds de plus de 8 mètres.",
+      "Je m'appuie sur ma queue pour me tenir.",
+      "Je suis l'un des symboles de l'Australie.",
+      "Je porte mon petit dans une poche."
+    ],
+    "answer": "Le kangourou",
+    "aliases": [
+      "Kangourou"
+    ]
+  },
+  {
+    "id": "whoAmI-053",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Mes yeux bougent indépendamment l'un de l'autre.",
+      "Ma langue peut être plus longue que mon corps.",
+      "Beaucoup de mes espèces vivent à Madagascar.",
+      "Je suis un lézard.",
+      "Je change de couleur."
+    ],
+    "answer": "Le caméléon",
+    "aliases": [
+      "Caméléon"
+    ]
+  },
+  {
+    "id": "whoAmI-054",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 3,
+    "category": "animal",
+    "clues": [
+      "Une partie du cerveau humain porte mon nom.",
+      "Je suis un poisson, même si je n'en ai pas l'air.",
+      "C'est le mâle qui porte les œufs.",
+      "Je m'accroche aux algues avec ma queue.",
+      "Ma tête rappelle celle d'un poney."
+    ],
+    "answer": "L'hippocampe",
+    "aliases": [
+      "Hippocampe",
+      "Cheval de mer"
+    ]
+  },
+  {
+    "id": "whoAmI-055",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 2,
+    "category": "animal",
+    "clues": [
+      "Je peux plonger à plus de 500 mètres de profondeur.",
+      "Le mâle couve l'œuf sur ses pattes pendant tout l'hiver.",
+      "Je ne sais pas voler.",
+      "Je vis en Antarctique.",
+      "Je suis le plus grand oiseau de ma famille, en habit noir et blanc."
+    ],
+    "answer": "Le manchot empereur",
+    "aliases": [
+      "Manchot"
+    ]
+  },
+  {
+    "id": "whoAmI-056",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 2,
+    "category": "animal",
+    "clues": [
+      "Des algues poussent dans mon pelage.",
+      "Je ne descends de mon arbre qu'environ une fois par semaine.",
+      "Je vis dans les forêts d'Amérique centrale et du Sud.",
+      "Je passe ma vie suspendu, la tête en bas.",
+      "Mon nom évoque mon extrême lenteur."
+    ],
+    "answer": "Le paresseux",
+    "aliases": [
+      "Paresseux"
+    ]
+  },
+  {
+    "id": "whoAmI-057",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 3,
+    "category": "animal",
+    "clues": [
+      "Le mâle possède un ergot venimeux sur les pattes arrière.",
+      "Je suis un mammifère, mais je ponds des œufs.",
+      "Je vis en Australie.",
+      "J'ai des pattes palmées et une queue de castor.",
+      "J'ai un bec de canard."
+    ],
+    "answer": "L'ornithorynque",
+    "aliases": [
+      "Ornithorynque"
+    ]
+  },
+  {
+    "id": "whoAmI-058",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je communique avec mes semblables en dansant.",
+      "Je vis dans une colonie dirigée par une reine.",
+      "Je joue un rôle essentiel dans la pollinisation.",
+      "Je fabrique de la cire.",
+      "Je produis du miel."
+    ],
+    "answer": "L'abeille",
+    "aliases": [
+      "Abeille"
+    ]
+  },
+  {
+    "id": "whoAmI-059",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je respire par un évent situé sur le dessus de ma tête.",
+      "Je me repère grâce à l'écholocation.",
+      "Je suis un mammifère marin réputé très intelligent.",
+      "Flipper était l'un des miens.",
+      "J'aime nager à l'avant des bateaux et faire des sauts."
+    ],
+    "answer": "Le dauphin",
+    "aliases": [
+      "Dauphin"
+    ]
+  },
+  {
+    "id": "whoAmI-060",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 2,
+    "category": "animal",
+    "clues": [
+      "Je vis en meute autour d'un couple dominant.",
+      "Je suis revenu naturellement en France par les Alpes au début des années 1990.",
+      "Le chien descend de moi.",
+      "On dit que je hurle à la lune.",
+      "Je suis le grand méchant des « Trois Petits Cochons »."
+    ],
+    "answer": "Le loup",
+    "aliases": [
+      "Loup"
+    ]
+  },
+  {
+    "id": "whoAmI-061",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 2,
+    "category": "animal",
+    "clues": [
+      "Ce sont surtout les femelles qui chassent.",
+      "Mon rugissement s'entend à plusieurs kilomètres.",
+      "Je vis en groupe, appelé une troupe.",
+      "Je vis surtout dans la savane africaine.",
+      "On m'appelle le roi des animaux, à cause de ma crinière."
+    ],
+    "answer": "Le lion",
+    "aliases": [
+      "Lion"
+    ]
+  },
+  {
+    "id": "whoAmI-062",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 2,
+    "category": "animal",
+    "clues": [
+      "Je partage environ 98 % de mon ADN avec l'homme.",
+      "Le mâle dominant a le dos argenté.",
+      "Je vis dans les forêts d'Afrique centrale.",
+      "Je suis le plus grand des primates.",
+      "King Kong est mon cousin de cinéma."
+    ],
+    "answer": "Le gorille",
+    "aliases": [
+      "Gorille"
+    ]
+  },
+  {
+    "id": "whoAmI-063",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je peux porter plusieurs fois mon propre poids.",
+      "Certaines de mes espèces cultivent des champignons.",
+      "Je vis dans une colonie avec une reine.",
+      "Je suis un insecte.",
+      "Dans la fable, je ne suis pas prêteuse avec la cigale."
+    ],
+    "answer": "La fourmi",
+    "aliases": [
+      "Fourmi"
+    ]
+  },
+  {
+    "id": "whoAmI-064",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je peux détecter une goutte de sang à grande distance.",
+      "Je dois nager en permanence pour bien respirer.",
+      "Mes dents se renouvellent toute ma vie.",
+      "Je suis le plus gros poisson prédateur des océans.",
+      "Je suis la star du film « Les Dents de la mer »."
+    ],
+    "answer": "Le requin blanc",
+    "aliases": [
+      "Grand requin blanc",
+      "Requin"
+    ]
+  },
+  {
+    "id": "whoAmI-065",
+    "game": "whoAmI",
+    "theme": "animaux",
+    "difficulty": 1,
+    "category": "animal",
+    "clues": [
+      "Je goûte avec mes pattes.",
+      "Je passe par le stade de chrysalide.",
+      "Certains d'entre nous, comme le monarque, migrent sur des milliers de kilomètres.",
+      "Je suis d'abord une chenille.",
+      "J'ai de grandes ailes souvent très colorées."
+    ],
+    "answer": "Le papillon",
+    "aliases": [
+      "Papillon"
+    ]
+  },
+  {
+    "id": "whoAmI-066",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Une grande partie de ma production française se fait à Aurillac.",
+      "Je peux être pliant ou en forme de canne.",
+      "Mon cousin protège du soleil.",
+      "Mary Poppins s'envole grâce à moi.",
+      "Je vous protège quand il pleut."
+    ],
+    "answer": "Le parapluie",
+    "aliases": [
+      "Parapluie"
+    ]
+  },
+  {
+    "id": "whoAmI-067",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "J'ai été inventée en Chine.",
+      "Je fonctionne grâce au champ magnétique terrestre.",
+      "Mon aiguille est aimantée.",
+      "Je suis indispensable en course d'orientation.",
+      "Je montre toujours le nord."
+    ],
+    "answer": "La boussole",
+    "aliases": [
+      "Boussole"
+    ]
+  },
+  {
+    "id": "whoAmI-068",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Mon ancêtre, la draisienne, n'avait pas de pédales.",
+      "Je peux avoir des pignons et un dérailleur.",
+      "J'ai deux roues et un guidon.",
+      "Je suis la star du Tour de France.",
+      "On m'utilise en pédalant."
+    ],
+    "answer": "Le vélo",
+    "aliases": [
+      "Vélo",
+      "Bicyclette"
+    ]
+  },
+  {
+    "id": "whoAmI-069",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Les premières versions modernes utilisaient des poils de porc.",
+      "Il faut me changer environ tous les trois mois.",
+      "Je peux être électrique.",
+      "On m'utilise avec du dentifrice.",
+      "On m'utilise matin et soir, après les repas."
+    ],
+    "answer": "La brosse à dents",
+    "aliases": [
+      "Brosse à dents"
+    ]
+  },
+  {
+    "id": "whoAmI-070",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "Mes ancêtres se portaient en pendentif ou dans la poche.",
+      "La Suisse est célèbre pour me fabriquer.",
+      "Je peux être à quartz ou automatique.",
+      "J'ai des aiguilles et un cadran.",
+      "Je me porte au poignet pour lire l'heure."
+    ],
+    "answer": "La montre",
+    "aliases": [
+      "Montre"
+    ]
+  },
+  {
+    "id": "whoAmI-071",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Je peux être à incandescence, halogène ou LED.",
+      "Thomas Edison m'a rendue célèbre.",
+      "Je me visse ou me clipse dans une douille.",
+      "Dans les dessins, je symbolise une bonne idée.",
+      "Je m'allume pour éclairer une pièce."
+    ],
+    "answer": "L'ampoule",
+    "aliases": [
+      "Ampoule"
+    ]
+  },
+  {
+    "id": "whoAmI-072",
+    "game": "whoAmI",
+    "theme": "jeux",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "J'ai été inventé en 1974 par un architecte hongrois.",
+      "Je compte plus de 43 milliards de milliards de combinaisons.",
+      "Les meilleurs me résolvent en moins de 4 secondes.",
+      "J'ai six faces de couleurs différentes.",
+      "Je suis un casse-tête qu'on tourne dans tous les sens."
+    ],
+    "answer": "Le Rubik's Cube",
+    "aliases": [
+      "Rubik's Cube",
+      "Rubik"
+    ]
+  },
+  {
+    "id": "whoAmI-073",
+    "game": "whoAmI",
+    "theme": "technologie",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Mes ancêtres pesaient près d'un kilo dans les années 1980.",
+      "J'ai un écran tactile.",
+      "Le premier iPhone m'a popularisé en 2007.",
+      "On télécharge des applis sur moi.",
+      "Je sers à appeler, envoyer des messages et prendre des photos."
+    ],
+    "answer": "Le smartphone",
+    "aliases": [
+      "Smartphone",
+      "Téléphone portable",
+      "Portable"
+    ]
+  },
+  {
+    "id": "whoAmI-074",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "Mon ancêtre s'appelait la chambre noire.",
+      "J'ai un objectif et un obturateur.",
+      "Kodak m'a rendu populaire.",
+      "Je peux être reflex ou compact.",
+      "Je sers à immortaliser des souvenirs en images."
+    ],
+    "answer": "L'appareil photo",
+    "aliases": [
+      "Appareil photo"
+    ]
+  },
+  {
+    "id": "whoAmI-075",
+    "game": "whoAmI",
+    "theme": "musique",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Je peux être classique, folk ou électrique.",
+      "Jimi Hendrix, gaucher, me jouait à l'envers.",
+      "J'ai généralement six cordes.",
+      "On me joue avec un médiator ou avec les doigts.",
+      "Je suis l'instrument star du rock."
+    ],
+    "answer": "La guitare",
+    "aliases": [
+      "Guitare"
+    ]
+  },
+  {
+    "id": "whoAmI-076",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 3,
+    "category": "objet",
+    "clues": [
+      "Mon usage se serait répandu en France à la cour d'Henri III.",
+      "J'ai généralement quatre dents.",
+      "On me place à gauche de l'assiette.",
+      "Je vais avec le couteau.",
+      "Je sers à piquer les aliments."
+    ],
+    "answer": "La fourchette",
+    "aliases": [
+      "Fourchette"
+    ]
+  },
+  {
+    "id": "whoAmI-077",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "Nous avons été inventées en Italie au XIIIᵉ siècle.",
+      "Nous avons deux branches.",
+      "Nous corrigeons la myopie.",
+      "Nous pouvons être de soleil.",
+      "Nous nous posons sur le nez."
+    ],
+    "answer": "Les lunettes",
+    "aliases": [
+      "Lunettes"
+    ]
+  },
+  {
+    "id": "whoAmI-078",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 1,
+    "category": "objet",
+    "clues": [
+      "Nous sommes deux lames reliées par un axe.",
+      "Il existe des modèles spécialement pour les gauchers.",
+      "On ne court pas avec nous à la main.",
+      "Au pierre-feuille-…, nous battons la feuille.",
+      "Nous servons à découper le papier."
+    ],
+    "answer": "Les ciseaux",
+    "aliases": [
+      "Ciseaux",
+      "Paire de ciseaux"
+    ]
+  },
+  {
+    "id": "whoAmI-079",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 2,
+    "category": "objet",
+    "clues": [
+      "Je suis faite de cire ou de paraffine.",
+      "Ma mèche est en coton.",
+      "Je peux être parfumée.",
+      "On me souffle sur les gâteaux d'anniversaire.",
+      "On m'allume avec une allumette pour éclairer."
+    ],
+    "answer": "La bougie",
+    "aliases": [
+      "Bougie"
+    ]
+  },
+  {
+    "id": "whoAmI-080",
+    "game": "whoAmI",
+    "theme": "objets",
+    "difficulty": 3,
+    "category": "objet",
+    "clues": [
+      "Je suis fait d'un fil de fer plié.",
+      "Clippy, l'ancien assistant de Microsoft Office, avait ma forme.",
+      "Je porte le même nom qu'un instrument de musique à coulisse.",
+      "On me trouve dans tous les bureaux.",
+      "Je sers à tenir des feuilles ensemble."
+    ],
+    "answer": "Le trombone",
+    "aliases": [
+      "Trombone"
+    ]
+  },
+  {
+    "id": "whoAmI-081",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 1,
+    "category": "monument",
+    "clues": [
+      "J'ai failli être démontée en 1909.",
+      "On me repeint environ tous les sept ans.",
+      "Je mesure 330 mètres.",
+      "J'ai été construite pour l'Exposition universelle de 1889.",
+      "On me surnomme la Dame de fer."
+    ],
+    "answer": "La tour Eiffel",
+    "aliases": [
+      "Tour Eiffel"
+    ]
+  },
+  {
+    "id": "whoAmI-082",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 2,
+    "category": "monument",
+    "clues": [
+      "J'ai été inauguré en 80 apr. J.-C.",
+      "Je pouvais accueillir environ 50 000 spectateurs.",
+      "Des combats de gladiateurs s'y déroulaient.",
+      "Je suis le plus grand amphithéâtre romain jamais construit.",
+      "Je me trouve en plein cœur de Rome."
+    ],
+    "answer": "Le Colisée",
+    "aliases": [
+      "Colisée",
+      "Colosseum"
+    ]
+  },
+  {
+    "id": "whoAmI-083",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 2,
+    "category": "monument",
+    "clues": [
+      "J'ai été construit au XVIIᵉ siècle par l'empereur Shah Jahan.",
+      "Je suis un mausolée dédié à son épouse.",
+      "Je suis en marbre blanc.",
+      "Je me trouve à Agra.",
+      "Je suis le monument le plus célèbre de l'Inde."
+    ],
+    "answer": "Le Taj Mahal",
+    "aliases": [
+      "Taj Mahal"
+    ]
+  },
+  {
+    "id": "whoAmI-084",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 1,
+    "category": "monument",
+    "clues": [
+      "Les marées qui m'entourent comptent parmi les plus fortes d'Europe.",
+      "La Bretagne et la Normandie se disputent ma paternité.",
+      "Une abbaye me coiffe.",
+      "Je suis un îlot rocheux.",
+      "Je suis l'un des sites les plus visités de France, dans la Manche."
+    ],
+    "answer": "Le Mont-Saint-Michel",
+    "aliases": [
+      "Mont-Saint-Michel"
+    ]
+  },
+  {
+    "id": "whoAmI-085",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 2,
+    "category": "monument",
+    "clues": [
+      "Je suis en construction depuis 1882.",
+      "Mon architecte est mort renversé par un tramway en 1926.",
+      "Je suis une basilique.",
+      "Mon architecte s'appelait Antoni Gaudí.",
+      "Je me trouve à Barcelone."
+    ],
+    "answer": "La Sagrada Família",
+    "aliases": [
+      "Sagrada Familia"
+    ]
+  },
+  {
+    "id": "whoAmI-086",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 1,
+    "category": "monument",
+    "clues": [
+      "J'ai d'abord été un pavillon de chasse de Louis XIII.",
+      "Le traité qui a mis fin à la Première Guerre mondiale y a été signé.",
+      "Ma galerie des Glaces est célèbre.",
+      "Louis XIV y a installé la cour.",
+      "Je suis le palais royal le plus célèbre de France, près de Paris."
+    ],
+    "answer": "Le château de Versailles",
+    "aliases": [
+      "Versailles",
+      "Château de Versailles"
+    ]
+  },
+  {
+    "id": "whoAmI-087",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 2,
+    "category": "monument",
+    "clues": [
+      "J'ai été construit au XVᵉ siècle.",
+      "J'ai été révélé au monde en 1911 par l'explorateur Hiram Bingham.",
+      "Je suis perché à environ 2 400 mètres d'altitude.",
+      "Je me trouve au Pérou.",
+      "Je suis une cité inca."
+    ],
+    "answer": "Le Machu Picchu",
+    "aliases": [
+      "Machu Picchu"
+    ]
+  },
+  {
+    "id": "whoAmI-088",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 3,
+    "category": "monument",
+    "clues": [
+      "Une partie de mes pierres vient du pays de Galles.",
+      "Je suis aligné sur les solstices.",
+      "J'ai été construit il y a environ 5 000 ans.",
+      "Je suis un cercle de pierres géantes.",
+      "Je me trouve en Angleterre."
+    ],
+    "answer": "Stonehenge"
+  },
+  {
+    "id": "whoAmI-089",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 1,
+    "category": "monument",
+    "clues": [
+      "Ma flèche a été dessinée par Viollet-le-Duc.",
+      "Victor Hugo m'a consacré un roman.",
+      "Quasimodo y sonne les cloches.",
+      "J'ai été ravagée par un incendie en 2019.",
+      "J'ai rouvert mes portes en décembre 2024."
+    ],
+    "answer": "Notre-Dame de Paris",
+    "aliases": [
+      "Notre-Dame"
+    ]
+  },
+  {
+    "id": "whoAmI-090",
+    "game": "whoAmI",
+    "theme": "monuments",
+    "difficulty": 3,
+    "category": "monument",
+    "clues": [
+      "Je fais partie d'un aqueduc de 50 km de long.",
+      "J'ai été construit par les Romains au Iᵉʳ siècle.",
+      "J'ai trois niveaux d'arches.",
+      "Je suis le plus haut aqueduc romain encore debout.",
+      "Je me trouve près de Nîmes."
+    ],
+    "answer": "Le pont du Gard",
+    "aliases": [
+      "Pont du Gard"
+    ]
+  },
+  {
+    "id": "whoAmI-091",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "Mon autrice a écrit le début de mon histoire dans des cafés d'Édimbourg.",
+      "Ma saga compte sept tomes.",
+      "J'ai une cicatrice en forme d'éclair.",
+      "J'étudie à Poudlard.",
+      "Je suis l'apprenti sorcier le plus célèbre du monde."
+    ],
+    "answer": "Harry Potter"
+  },
+  {
+    "id": "whoAmI-092",
+    "game": "whoAmI",
+    "theme": "BD",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "J'ai été créé en 1959 par Goscinny et Uderzo.",
+      "Mon village résiste encore et toujours à l'envahisseur.",
+      "Mon meilleur ami livre des menhirs.",
+      "Je bois de la potion magique.",
+      "Je suis le plus célèbre des Gaulois de BD."
+    ],
+    "answer": "Astérix"
+  },
+  {
+    "id": "whoAmI-093",
+    "game": "whoAmI",
+    "theme": "BD",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "Mon créateur était belge et signait Hergé.",
+      "J'ai marché sur la Lune bien avant Neil Armstrong.",
+      "Mon ami est le capitaine Haddock.",
+      "Je suis reporter, avec une houppe sur la tête.",
+      "Mon chien s'appelle Milou."
+    ],
+    "answer": "Tintin"
+  },
+  {
+    "id": "whoAmI-094",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 2,
+    "category": "œuvre",
+    "clues": [
+      "Mon auteur était professeur à Oxford.",
+      "Il a inventé plusieurs langues elfiques pour moi.",
+      "Peter Jackson m'a adapté en trilogie au cinéma.",
+      "Un hobbit doit détruire un objet maléfique dans le Mordor.",
+      "« Un anneau pour les gouverner tous. »"
+    ],
+    "answer": "Le Seigneur des anneaux",
+    "aliases": [
+      "Seigneur des anneaux",
+      "LOTR"
+    ]
+  },
+  {
+    "id": "whoAmI-095",
+    "game": "whoAmI",
+    "theme": "cinéma",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "J'ai remporté 11 Oscars.",
+      "Mon réalisateur est James Cameron.",
+      "Céline Dion chante ma chanson principale.",
+      "Leonardo DiCaprio et Kate Winslet sont mes héros.",
+      "Je raconte un naufrage célèbre de 1912."
+    ],
+    "answer": "Titanic"
+  },
+  {
+    "id": "whoAmI-096",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 2,
+    "category": "œuvre",
+    "clues": [
+      "Je suis né sous la plume de Carlo Collodi.",
+      "Un grillon me sert de conscience.",
+      "Mon père Geppetto est menuisier.",
+      "Je suis une marionnette en bois.",
+      "Mon nez s'allonge quand je mens."
+    ],
+    "answer": "Pinocchio"
+  },
+  {
+    "id": "whoAmI-097",
+    "game": "whoAmI",
+    "theme": "télévision",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "Je suis la série d'animation américaine la plus longue de l'histoire.",
+      "Ma ville s'appelle Springfield.",
+      "Ma famille a la peau jaune.",
+      "Le père adore les donuts et la bière Duff.",
+      "Homer, Marge, Bart, Lisa et Maggie forment ma famille."
+    ],
+    "answer": "Les Simpson",
+    "aliases": [
+      "Simpson",
+      "The Simpsons"
+    ]
+  },
+  {
+    "id": "whoAmI-098",
+    "game": "whoAmI",
+    "theme": "jeux vidéo",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "Je suis né en 1996 au Japon, sur Game Boy.",
+      "Mon slogan : « Attrapez-les tous ! »",
+      "On capture mes créatures dans une Ball.",
+      "Sacha veut devenir le meilleur dresseur.",
+      "Pikachu est ma mascotte."
+    ],
+    "answer": "Pokémon"
+  },
+  {
+    "id": "whoAmI-099",
+    "game": "whoAmI",
+    "theme": "littérature",
+    "difficulty": 1,
+    "category": "œuvre",
+    "clues": [
+      "Charles Perrault et les frères Grimm ont mis mon histoire par écrit.",
+      "Je dois apporter une galette et un pot de beurre.",
+      "Je traverse la forêt pour aller chez ma mère-grand.",
+      "Un loup se déguise en ma grand-mère.",
+      "Mon nom vient de la couleur de ma cape."
+    ],
+    "answer": "Le Petit Chaperon rouge",
+    "aliases": [
+      "Petit Chaperon rouge"
+    ]
+  },
+  {
+    "id": "whoAmI-100",
+    "game": "whoAmI",
+    "theme": "cinéma",
+    "difficulty": 2,
+    "category": "œuvre",
+    "clues": [
+      "Mon histoire vient d'un roman de Michael Crichton.",
+      "Mes créatures sont recréées à partir d'ADN conservé dans l'ambre.",
+      "Steven Spielberg m'a réalisé en 1993.",
+      "Mon histoire se passe sur une île transformée en parc d'attractions.",
+      "Les dinosaures y reviennent à la vie."
+    ],
+    "answer": "Jurassic Park"
+  }
+]

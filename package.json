@@ -5,7 +5,7 @@
   "scripts": {
     "db:setup": "tsx scripts/seed.ts",
     "api": "tsx apps/api/server.ts",
-    "dev": "vite --host 127.0.0.1",
+    "dev": "node scripts/dev.mjs",
     "play:lan": "vite preview --host 0.0.0.0 --port 4173 --strictPort",
     "test": "tsx --test tests/rooms.test.ts",
     "build": "tsc && vite build"

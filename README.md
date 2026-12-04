@@ -1,12 +1,32 @@
 # TyQuizz
 
+## Lancer l'application en local
+
+Prérequis : Node.js et npm. Depuis la racine du projet, dans PowerShell :
+
+```powershell
+npm.cmd install
+Copy-Item .env.example .env
+```
+
+Renseigne les quatre variables `VITE_FIREBASE_*` dans `.env`, puis initialise la base locale et démarre l'application :
+
+```powershell
+npm.cmd run db:setup
+npm.cmd run dev
+```
+
+Ouvre **http://127.0.0.1:5173/**. `dev` lance maintenant l'API sur le port 3100 et l'interface Vite sur le port 5173 dans le même terminal. Arrête-les avec `Ctrl+C`. Les commandes `db:setup` et `install` ne sont nécessaires qu'à la première installation (ou après une mise à jour des données ou dépendances).
+
+Sur certains Windows, PowerShell bloque `npm.ps1` et `npm run dev` échoue avec `PSSecurityException`. Utilise `npm.cmd` comme ci-dessus : il n'est pas nécessaire de modifier la politique d'exécution de PowerShell. Dans un terminal `cmd`, `npm run dev` fonctionne aussi.
+
 ## Connexion Google
 
 1. Crée un projet dans [Firebase Console](https://console.firebase.google.com/) et ajoute une application Web.
 2. Dans **Authentication > Sign-in method**, active **Google**.
 3. Dans **Authentication > Settings > Authorized domains**, autorise le domaine utilisé pour TyQuizz. Pour le développement local, vérifie que `localhost` et `127.0.0.1` sont autorisés si tu utilises ces adresses.
 4. Copie `.env.example` vers `.env` et renseigne les quatre valeurs de la configuration de l'application Web Firebase. Le même identifiant de projet est utilisé par le serveur pour vérifier les jetons Google.
-5. Lance `npm install` et `npm run db:setup`, puis `npm run api` et `npm run dev` dans deux terminaux. L'application est accessible sur l'adresse affichée par Vite.
+5. Lance l'application avec les commandes de la section précédente.
 
 Le serveur exige un jeton Firebase provenant du fournisseur Google pour chaque appel au jeu. Les jetons de salon restent nécessaires pour les droits d'admin et de joueur.
 

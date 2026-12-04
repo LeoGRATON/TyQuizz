@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import {eq,and,inArray} from 'drizzle-orm';
 import {db,questions,close} from './db';
 import {games,PETIT_BAC_LETTERS} from '../../packages/shared/quiz';
+import {registerSubmissions} from './submissions';
 import {registerRooms} from './rooms';
 import {PREFECTURE_CODES} from '../../packages/shared/prefectures';
 import {drawRound} from './draw';
@@ -28,5 +29,7 @@ registerRooms(app,async()=>{
  history=next;
  return round;
 },firebaseProjectId);
+const moderatorEmails=loadEnv('development',process.cwd(),'').QUIZ_MODERATOR_EMAILS??'';
+registerSubmissions(app,new Set(moderatorEmails.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)));
 app.addHook('onClose',close);
 await app.listen({host:'127.0.0.1',port:3100});

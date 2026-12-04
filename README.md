@@ -32,6 +32,31 @@ Le serveur exige un jeton Firebase provenant du fournisseur Google pour chaque a
 
 Pour un déploiement, configure les quatre variables `VITE_FIREBASE_*` lors du build Web et `FIREBASE_PROJECT_ID` pour le serveur, avec le même projet Firebase. Ajoute le domaine public dans les domaines autorisés Firebase. Les clés `VITE_*` sont intégrées au JavaScript client ; n'y place pas de clé privée ni de compte de service.
 
+## Jouer en ligne depuis ce PC (ngrok)
+
+Les salons vivent dans la mémoire de l'API : l'application doit tourner sur un seul serveur. Pour jouer avec des amis à distance, ce PC sert de serveur et ngrok l'expose en HTTPS.
+
+1. Crée un compte sur [ngrok](https://dashboard.ngrok.com/signup), puis enregistre ton jeton une seule fois : `ngrok config add-authtoken TON_JETON`.
+2. Dans **Domains**, récupère ton domaine gratuit (par exemple `xxx.ngrok-free.app`) et renseigne-le dans `.env` : `NGROK_DOMAIN=xxx.ngrok-free.app`.
+3. Dans Firebase, ajoute ce domaine dans **Authentication > Settings > Authorized domains**.
+4. Arrête `npm run dev` s'il tourne, puis lance `npm.cmd run online`. La commande construit le site, démarre l'API, le serveur web et le tunnel. Partage l'adresse `https://` affichée. `Ctrl+C` arrête tout.
+
+Le PC doit rester allumé pendant la partie. La base reste `.quiz-db/` sur ce PC.
+
+## Questions proposées par les joueurs
+
+Les joueurs connectés ouvrent **Proposer**, choisissent le jeu et envoient la question et sa réponse. Ils retrouvent ensuite le statut de leurs propositions. La proposition est enregistrée dans la base avec `active=false`. Seule une acceptation l’active pour le prochain tirage.
+
+Pour modérer dans cette page, renseigne `QUIZ_MODERATOR_EMAILS` dans le fichier local `.env` avec les adresses Google des modérateurs, séparées par une virgule. Redémarre le serveur et connecte-toi avec l’un de ces comptes.
+
+Tu peux aussi modérer depuis le terminal. Avec la base locale, arrête d’abord le serveur pour libérer la base, puis relance-le après la modération.
+
+```powershell
+npm.cmd run moderate -- list
+npm.cmd run moderate -- accept ID
+npm.cmd run moderate -- reject ID
+```
+
 ## Carte de France
 
 Les 320 questions de carte portent sur les chefs-lieux d'arrondissement de France métropolitaine, dont 96 préfectures et 224 sous-préfectures. La liste provient du [Code officiel géographique 2026 de l'Insee](https://www.insee.fr/fr/information/8740222), colonnes `CHEFLIEU` des fichiers des arrondissements et des départements. Les coordonnées des communes absentes de l'ancienne liste proviennent de l'[API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif/communes). La carte actuelle couvre la métropole et la Corse.

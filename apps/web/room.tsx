@@ -1,6 +1,6 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {project} from '../../packages/shared/map';
-import {Flag,Game} from './games';
+import {Clues,Flag,Game} from './games';
 import type {Snapshot,Ticket} from '../../packages/shared/match';
 import {PETIT_BAC_CATEGORIES} from '../../packages/shared/quiz';
 import {getFirebaseAuth} from './auth/firebase';
@@ -28,6 +28,9 @@ function Scoreboard({state,myId}:{state:Snapshot,myId?:string}){
  </section>;
 }
 
+// Pas de vert : il est réservé à la ville recherchée.
+const PIN_COLORS=['#fd4e94','#ffd23f','#4fc3f7','#ff8a3d','#b98cff','#ffffff','#ff5a5f'];
+
 function VerdictButton({valid,onClick,disabled}:{valid:boolean,onClick:()=>void,disabled:boolean}){
  return <button type="button" className={'verdict-button '+(valid?'verdict-cancel':'verdict-validate')} disabled={disabled} onClick={onClick}>{valid?'Annuler':'Valider'}</button>;
 }
@@ -37,16 +40,22 @@ function Review({state,busy,act,myId}:{myId?:string,state:Snapshot,busy:boolean,
  const index=state.reviewIndex??0;
  if(!sheet)return <div className="status-card"><h2>Correction en cours…</h2></div>;
  const pin=sheet.map&&project(sheet.map.lat,sheet.map.lng);
- const ownMark=myId?sheet.marks[myId]:undefined;
- const coords=ownMark?.distanceKm!==undefined?ownMark.value.split(',').map(Number):undefined;
- const ownPin=coords&&project(coords[0],coords[1]);
+ // Un repère par joueur : le mien en rose, les autres avec une couleur fixe selon leur ordre dans le salon.
+ let other=0;
+ const pins=state.players.flatMap(player=>{
+  const me=player.id===myId,color=me?PIN_COLORS[0]:PIN_COLORS[1+other++%(PIN_COLORS.length-1)];
+  const mark=sheet.marks[player.id];
+  if(mark?.distanceKm===undefined)return [];
+  const [lat,lng]=mark.value.split(',').map(Number);
+  return [{id:player.id,name:me?'Moi':player.name,me,color,km:Math.round(mark.distanceKm),...project(lat,lng)}];
+ });
  return <>
   <div className="review-card">
-   <div className="review-top"><span className="eyebrow">CORRECTION {index+1} / {state.total}</span><h2>{sheet.title}</h2>{sheet.flag&&<Flag code={sheet.flag}/>} {sheet.map&&pin&&<figure className="map-result"><svg className="review-map" role="img" aria-label={sheet.solution+(ownPin?' avec ton repère':'')} viewBox="0 0 320 300">
+   <div className="review-top"><span className="eyebrow">CORRECTION {index+1} / {state.total}</span><h2>{sheet.title}</h2>{sheet.flag&&<Flag code={sheet.flag}/>}{sheet.picture&&<img className="quiz-picture" src={sheet.picture} alt="Rébus"/>} {sheet.map&&pin&&<figure className="map-result"><svg className="review-map" role="img" aria-label={sheet.solution+(pins.length?` avec ${pins.length} repère${pins.length>1?'s':''}`:'')} viewBox="0 0 320 300">
     <rect width="320" height="300" fill="#184763"/><image href="/games/france.svg" width="320" height="300"/>
-    {ownPin&&<circle cx={ownPin.x} cy={ownPin.y} r="8" fill="none" stroke="#fd4e94" strokeWidth="3"/>}
+    {[...pins].sort((a,b)=>Number(a.me)-Number(b.me)).map(p=><circle key={p.id} cx={p.x} cy={p.y} r={p.me?8:6} fill="none" stroke={p.color} strokeWidth="3"><title>{p.name} · {p.km} km</title></circle>)}
     <circle cx={pin.x} cy={pin.y} r="4" fill="#128545" stroke="white" strokeWidth="1.5"/>
-   </svg><figcaption><span className="solution-key">Ville recherchée</span>{ownPin?<span className="player-key">Mon repère · {Math.round(ownMark!.distanceKm!)} km</span>:<span>Aucun repère placé</span>}</figcaption></figure>}{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle <strong>{sheet.solution}</strong></p></div>
+   </svg><figcaption><span className="solution-key">Ville recherchée</span>{pins.length?pins.map(p=><span key={p.id} className="player-key" style={{'--pin':p.color} as CSSProperties}>{p.name} · {p.km} km</span>):<span>Aucun repère placé</span>}</figcaption></figure>}{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle <strong>{sheet.solution}</strong>{sheet.detail&&<small> · {sheet.detail}</small>}</p></div>
    <ul className="review-list">{state.players.map(player=>{const mark=sheet.marks[player.id];return <li key={player.id}>
     <div className="review-player"><strong>{player.name}</strong>{mark?.distanceKm!==undefined&&<span>Écart : {Math.round(mark.distanceKm)} km</span>}</div>
     {mark?.cells?<ul className="review-cells">{mark.cells.map((cell,k)=><li key={k}><span className="review-response">{PETIT_BAC_CATEGORIES[k]} · {cell.word||'—'}</span><div className="review-actions"><strong>{cell.correct?'1':'0'} pt</strong>{state.admin&&cell.word&&<VerdictButton valid={cell.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,cell:k,correct:!cell.correct})}/>}</div></li>)}</ul>
@@ -92,11 +101,14 @@ export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>voi
    {state.phase==='playing'&&state.question&&<div className="game-layout playing-layout"><div className="game-main">
     <div className="round-hud"><div className="round-counter"><span className="eyebrow">QUESTION</span><strong>{String(state.index+1).padStart(2,'0')}<small> / {state.total}</small></strong></div><div className={'round-timer'+(timeLeft<=10?' is-urgent':'')} role="timer" aria-label={`Temps restant : ${timeLeft} secondes`}><span>Temps restant</span><strong>{timeLeft}<small> s</small></strong></div></div>
     <div className="timer-track" role="progressbar" aria-label="Temps restant" aria-valuenow={timeLeft} aria-valuemax={duration} aria-valuemin={0}><span style={{width:remaining+'%'}}/></div>
-    <div className="question-card">{state.answered?<div className="answer-confirmation"><span aria-hidden="true">✓</span><h2>Réponse enregistrée</h2><p>La question suivante arrive quand tout le monde a répondu ou à la fin du chrono.</p></div>:<Game key={state.index} q={state.question} storageKey={ticket.code+'-'+ticket.id+'-'+state.index} save={async value=>{try{await request(path+'draft',{index:state.index,value},ticket.token)}catch(e){if(!String(e).includes('fermée')&&!String(e).includes('déjà enregistrée'))setError('Sauvegarde de la grille interrompue.')}}} busy={busy||timeLeft===0} send={value=>void act('answer',{index:state.index,value})}/>}
+    <div className="question-card">{state.answered?<>
+     <div className={'answer-confirmation'+(state.question.clues?' with-clues':'')}><span aria-hidden="true">✓</span><h2>Réponse enregistrée</h2><p>{state.question.clues?'Voici tous les indices, en attendant les autres joueurs.':'La question suivante arrive quand tout le monde a répondu ou à la fin du chrono.'}</p></div>
+     {state.question.clues&&<Clues clues={state.question.clues}/>}
+    </>:<Game key={state.round+'-'+state.index} q={state.question} storageKey={ticket.code+'-'+ticket.id+'-'+state.round+'-'+state.index} save={async value=>{try{await request(path+'draft',{index:state.index,value},ticket.token)}catch(e){if(!String(e).includes('fermée')&&!String(e).includes('déjà enregistrée'))setError('Sauvegarde de la grille interrompue.')}}} busy={busy||timeLeft===0} send={value=>void act('answer',{index:state.index,value})}/>}
     </div>
    </div></div>}
    {state.phase==='review'&&<div className="game-layout review-layout"><div className="game-main"><Review myId={ticket.id} state={state} busy={busy} act={act}/></div><Scoreboard state={state} myId={ticket.id}/></div>}
-   {state.phase==='published'&&<div className="game-layout published-layout"><div className="result-heading"><span className="eyebrow">PARTIE TERMINÉE</span><h1>Classement final</h1><p>Merci d’avoir joué !</p></div><Scoreboard state={state} myId={ticket.id}/></div>}
+   {state.phase==='published'&&<div className="game-layout published-layout"><div className="result-heading"><span className="eyebrow">PARTIE TERMINÉE</span><h1>Classement final</h1><p>Merci d’avoir joué !</p><div className="result-actions">{state.admin?<button className="primary-action" disabled={busy} onClick={()=>void act('restart')}>Nouvelle partie →</button>:<p className="waiting-note">L’hôte peut relancer une nouvelle partie avec les mêmes joueurs.</p>}</div></div><Scoreboard state={state} myId={ticket.id}/></div>}
   </>}
  </section>;
 }

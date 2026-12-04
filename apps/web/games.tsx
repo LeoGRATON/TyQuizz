@@ -26,16 +26,21 @@ function Ranking({q,send}:Props){
 }
 
 const registry:Record<Challenge['game'],ComponentType<Props>>={
- flag:Answer,general:Answer,definition:Answer,trueFalse:Answer,moreOrLess:Answer,whoAmI:Answer,
+ flag:Answer,general:Answer,definition:Answer,trueFalse:Answer,moreOrLess:Answer,whoAmI:Answer,rebus:Answer,
  ranking:Ranking,map:MapGame,petitBac:props=><Bac letter={props.q.letter!} {...props}/>,
 };
+
+export function Clues({clues}:{clues:string[]}){
+ return <div className="clues-panel"><span className="eyebrow">INDICES</span><ol>{clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>;
+}
 
 export function Game(props:Props){
  const {q,busy}=props;
  const Component=registry[q.game];
  return <div className="question-content"><div className="question-heading"><span className="eyebrow">{labels[q.game]}</span>{q.context&&<span className="question-context">{q.context}</span>}<h2>{q.title}</h2></div>
   {q.image&&<Flag code={q.image}/>}
-  {q.clues&&<div className="clues-panel"><span className="eyebrow">INDICES</span><ol>{q.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}
+  {q.picture&&<img className="quiz-picture" src={q.picture} alt="Rébus à déchiffrer"/>}
+  {q.clues&&<Clues clues={q.clues}/>}
   <fieldset disabled={busy}><Component {...props}/><button type="button" className="skip-action" onClick={()=>props.send('')}>Passer sans réponse</button></fieldset>
  </div>;
 }

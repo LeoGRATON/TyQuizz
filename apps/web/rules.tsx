@@ -8,10 +8,11 @@ export const modes=[
  {game:'whoAmI',description:'Découvre la réponse grâce aux indices qui apparaissent progressivement, puis écris-la.'},
  {game:'moreOrLess',description:'Compare deux valeurs et choisis celle qui répond à la question.'},
  {game:'ranking',description:'Remets cinq éléments dans le bon ordre avec les flèches.'},
- {game:'flag',description:'Observe le drapeau et écris le nom du pays ou du territoire.'},
+ {game:'flag',description:'Observe le drapeau et écris le nom du pays.'},
  {game:'petitBac',description:'Trouve un mot par catégorie avec la lettre imposée.'},
  {game:'map',description:'Place la préfecture ou la sous-préfecture demandée sur la carte de France.'},
  {game:'definition',description:'Écris avec tes mots le sens du terme affiché.'},
+ {game:'rebus',description:'Déchiffre le rébus : assemble les sons des images pour retrouver le mot, l’expression ou la citation.'},
 ] as const;
 
 export function Rules({onPlay}:{onPlay:()=>void}){

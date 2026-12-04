@@ -49,6 +49,11 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
    }
    const host=await call('POST',`/api/rooms/${code}/answer`,'host',hostToken,{index:i,value:i===2?'Faux':''});
    assert.equal(host.status,200);
+   if(i===0){
+    // Qui a répondu voit tous les indices ; celui qui réfléchit encore ne voit que le premier.
+    assert.deepEqual(host.data.question?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
+    assert.equal((await call('GET',`/api/rooms/${code}/state`,'guest',guestToken)).data.question?.clues?.length,1);
+   }
    const guest=await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:i,value:i===2?'Vrai':i===3?'Réponse':i===4?JSON.stringify(Array(8).fill('A')):''});
    assert.equal(guest.status,200);
   }
@@ -86,6 +91,16 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
   assert.equal(lobby.data.players[0].badge,'👑');
   assert.deepEqual(Object.values(published.data.scores??{}),[0,16]);
+  assert.equal(published.data.round,1);
+  assert.equal((await call('POST',`/api/rooms/${code}/restart`,'guest',guestToken,{})).status,403);
+  const restarted=await call('POST',`/api/rooms/${code}/restart`,'host',hostToken,{});
+  assert.equal(restarted.data.phase,'playing');
+  assert.equal(restarted.data.round,2);
+  assert.equal(restarted.data.index,0);
+  assert.equal(restarted.data.answered,false);
+  assert.equal(restarted.data.players.length,2);
+  assert.equal((await call('POST',`/api/rooms/${code}/restart`,'host',hostToken,{})).status,400);
+  assert.equal((await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:0,value:'Réponse'})).status,200);
  }finally{await app.close()}
 });
 
@@ -98,7 +113,7 @@ test('la banque de villes contient uniquement les chefs-lieux répertoriés',()=
 
 import {matchesText} from '../apps/api/text';
 import {flagQuestions} from '../apps/api/flags';
-import {drawRound} from '../apps/api/draw';
+import {drawRound,PETIT_BAC_PER_ROUND} from '../apps/api/draw';
 import {games,PETIT_BAC_LETTERS} from '../packages/shared/quiz';
 import {readFileSync} from 'node:fs';
 
@@ -112,16 +127,19 @@ test('orthographe et nombres',()=>{
 test('deux manches variées et sans répétition',()=>{
  const pool=games.flatMap(game=>JSON.parse(readFileSync(game+'.json','utf8')) as Playable[]).concat(flagQuestions);
  const first=drawRound(pool),second=drawRound(pool,first.map(q=>q.id));
- assert.ok(flagQuestions.length>=249);
+ assert.equal(flagQuestions.length,195);
  for(let n=0;n<100;n++){
   const round=drawRound(pool);
   assert.equal(round.length,20);
   assert.ok(round.filter(q=>q.game==='map').length<=2);
+  assert.equal(round.filter(q=>q.game==='petitBac').length,PETIT_BAC_PER_ROUND);
  }
  assert.equal(first.length,20);
  assert.equal(second.length,20);
  assert.equal(new Set(first.map(q=>q.id)).size,20);
  const onlyFlags=drawRound(flagQuestions,PETIT_BAC_LETTERS.map(letter=>'petitBac-'+letter));
- assert.ok(onlyFlags.every(q=>q.game==='flag'));
+ assert.equal(onlyFlags.filter(q=>q.game==='flag').length,20-PETIT_BAC_PER_ROUND);
+ // Les lettres jouées le plus récemment (fin de l'historique) ne reviennent pas tout de suite.
+ assert.ok(onlyFlags.every(q=>q.game!=='petitBac'||PETIT_BAC_LETTERS.indexOf(q.letter)<PETIT_BAC_PER_ROUND));
  assert.ok(!second.some(q=>q.game!=='petitBac'&&first.some(prev=>prev.id===q.id)));
 });

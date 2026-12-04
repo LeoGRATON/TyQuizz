@@ -3,11 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "moderate": "tsx scripts/moderate.ts",
     "db:setup": "tsx scripts/seed.ts",
     "api": "tsx apps/api/server.ts",
     "dev": "node scripts/dev.mjs",
+    "online": "node scripts/online.mjs",
     "play:lan": "vite preview --host 0.0.0.0 --port 4173 --strictPort",
-    "test": "tsx --test tests/rooms.test.ts",
+    "test": "tsx --test tests/rooms.test.ts tests/submissions.test.ts",
     "build": "tsc && vite build"
   },
   "dependencies": {

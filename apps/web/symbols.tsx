@@ -23,7 +23,8 @@ const marks: Record<Playable['game'],string> = {
  moreOrLess:'M10 26h20m-10-10v20m17 5h17',
  general:'M8 14q13-4 24 4 11-8 24-4v34q-13-4-24 3-11-7-24-3z M32 18v32',
  ranking:'M6 48V32h17v16m0 0V16h18v32m0 0V38h16v10H6',
- whoAmI:'M20 21a12 12 0 1 1 24 0 12 12 0 1 1-24 0 M10 53q1-16 22-16t22 16z'
+ whoAmI:'M20 21a12 12 0 1 1 24 0 12 12 0 1 1-24 0 M10 53q1-16 22-16t22 16z',
+ rebus:'M6 20h20v20H6z M38 20h20v20H38z M32 26v8m-4-4h8 M10 50h44'
 };
 export function GameMark({game}:{game:Playable['game']}) {
  return <svg viewBox="0 0 64 64" aria-hidden="true"><path d={marks[game]} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round"/></svg>

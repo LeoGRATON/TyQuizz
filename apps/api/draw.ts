@@ -1,31 +1,22 @@
 import {randomInt} from 'node:crypto';
-import {buildRound,type Playable} from '../../packages/shared/quiz';
+import {PETIT_BAC_LETTERS,type Playable} from '../../packages/shared/quiz';
 
-const lastSeen=new Map<string,number>();
-let round=0;
-export function drawRound(pool:Playable[]):Playable[]{
- const groups=new Map<string,Playable[]>();
- for(const question of pool){
-  const group=groups.get(question.game)??[];
-  group.push(question);
-  groups.set(question.game,group);
+export function drawRound(pool:Playable[],history:readonly string[]=[]):Playable[]{
+ const letters:Playable[]=PETIT_BAC_LETTERS.map(letter=>({
+  id:'petitBac-'+letter,game:'petitBac',letter,difficulty:2,durationSec:60
+ }));
+ const candidates=[...pool,...letters];
+ for(let i=candidates.length-1;i>0;i--){
+  const j=randomInt(i+1);
+  [candidates[i],candidates[j]]=[candidates[j],candidates[i]];
  }
- for(const group of groups.values()){
-  for(let i=group.length-1;i>0;i--){
-   const j=randomInt(i+1);
-   [group[i],group[j]]=[group[j],group[i]];
-  }
-  group.sort((a,b)=>(lastSeen.get(a.id)??0)-(lastSeen.get(b.id)??0));
+ // Le tri stable préserve l’ordre aléatoire entre questions inédites.
+ const lastSeen=new Map(history.map((id,i)=>[id,i]));
+ const chosen=candidates.sort((a,b)=>(lastSeen.get(a.id)??-1)-(lastSeen.get(b.id)??-1)).slice(0,20);
+ // Mélanger aussi les questions recyclées lorsque toute la banque a été vue.
+ for(let i=chosen.length-1;i>0;i--){
+  const j=randomInt(i+1);
+  [chosen[i],chosen[j]]=[chosen[j],chosen[i]];
  }
- const chosen:Playable[]=[];
- for(let pass=0;pass<4&&chosen.length<19;pass++){
-  const available=[...groups.values()].filter(group=>group.length>0);
-  while(available.length&&chosen.length<19){
-   const [group]=available.splice(randomInt(available.length),1);
-   chosen.push(group.shift()!);
-  }
- }
- round++;
- for(const q of chosen)lastSeen.set(q.id,round);
- return buildRound(chosen,{maxPetitBac:1}) as Playable[];
+ return chosen;
 }

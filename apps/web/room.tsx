@@ -32,14 +32,21 @@ function VerdictButton({valid,onClick,disabled}:{valid:boolean,onClick:()=>void,
  return <button type="button" className={'verdict-button '+(valid?'verdict-cancel':'verdict-validate')} disabled={disabled} onClick={onClick}>{valid?'Annuler':'Valider'}</button>;
 }
 
-function Review({state,busy,act}:{state:Snapshot,busy:boolean,act:(action:string,body?:object)=>Promise<void>}){
+function Review({state,busy,act,myId}:{myId?:string,state:Snapshot,busy:boolean,act:(action:string,body?:object)=>Promise<void>}){
  const sheet=state.review;
  const index=state.reviewIndex??0;
  if(!sheet)return <div className="status-card"><h2>Correction en cours…</h2></div>;
  const pin=sheet.map&&project(sheet.map.lat,sheet.map.lng);
+ const ownMark=myId?sheet.marks[myId]:undefined;
+ const coords=ownMark?.distanceKm!==undefined?ownMark.value.split(',').map(Number):undefined;
+ const ownPin=coords&&project(coords[0],coords[1]);
  return <>
   <div className="review-card">
-   <div className="review-top"><span className="eyebrow">CORRECTION {index+1} / {state.total}</span><h2>{sheet.title}</h2>{sheet.flag&&<Flag code={sheet.flag}/>} {sheet.map&&pin&&<svg className="review-map" role="img" aria-label={sheet.solution} viewBox="0 0 320 300"><image href="/games/france.svg" width="320" height="300"/><circle cx={pin.x} cy={pin.y} r="5" fill="#ad2055" stroke="white" strokeWidth="2"/></svg>}{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle <strong>{sheet.solution}</strong></p></div>
+   <div className="review-top"><span className="eyebrow">CORRECTION {index+1} / {state.total}</span><h2>{sheet.title}</h2>{sheet.flag&&<Flag code={sheet.flag}/>} {sheet.map&&pin&&<figure className="map-result"><svg className="review-map" role="img" aria-label={sheet.solution+(ownPin?' avec ton repère':'')} viewBox="0 0 320 300">
+    <rect width="320" height="300" fill="#184763"/><image href="/games/france.svg" width="320" height="300"/>
+    {ownPin&&<circle cx={ownPin.x} cy={ownPin.y} r="8" fill="none" stroke="#fd4e94" strokeWidth="3"/>}
+    <circle cx={pin.x} cy={pin.y} r="4" fill="#128545" stroke="white" strokeWidth="1.5"/>
+   </svg><figcaption><span className="solution-key">Ville recherchée</span>{ownPin?<span className="player-key">Mon repère · {Math.round(ownMark!.distanceKm!)} km</span>:<span>Aucun repère placé</span>}</figcaption></figure>}{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle <strong>{sheet.solution}</strong></p></div>
    <ul className="review-list">{state.players.map(player=>{const mark=sheet.marks[player.id];return <li key={player.id}>
     <div className="review-player"><strong>{player.name}</strong>{mark?.distanceKm!==undefined&&<span>Écart : {Math.round(mark.distanceKm)} km</span>}</div>
     {mark?.cells?<ul className="review-cells">{mark.cells.map((cell,k)=><li key={k}><span className="review-response">{PETIT_BAC_CATEGORIES[k]} · {cell.word||'—'}</span><div className="review-actions"><strong>{cell.correct?'2':'0'} pts</strong>{state.admin&&cell.word&&<VerdictButton valid={cell.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,cell:k,correct:!cell.correct})}/>}</div></li>)}</ul>
@@ -88,7 +95,7 @@ export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>voi
     <div className="question-card">{state.answered?<div className="answer-confirmation"><span aria-hidden="true">✓</span><h2>Réponse enregistrée</h2><p>La question suivante arrive quand tout le monde a répondu ou à la fin du chrono.</p></div>:<Game key={state.index} q={state.question} storageKey={ticket.code+'-'+ticket.id+'-'+state.index} save={async value=>{try{await request(path+'draft',{index:state.index,value},ticket.token)}catch(e){if(!String(e).includes('fermée')&&!String(e).includes('déjà enregistrée'))setError('Sauvegarde de la grille interrompue.')}}} busy={busy||timeLeft===0} send={value=>void act('answer',{index:state.index,value})}/>}
     </div>
    </div></div>}
-   {state.phase==='review'&&<div className="game-layout review-layout"><div className="game-main"><Review state={state} busy={busy} act={act}/></div><Scoreboard state={state} myId={ticket.id}/></div>}
+   {state.phase==='review'&&<div className="game-layout review-layout"><div className="game-main"><Review myId={ticket.id} state={state} busy={busy} act={act}/></div><Scoreboard state={state} myId={ticket.id}/></div>}
    {state.phase==='published'&&<div className="game-layout published-layout"><div className="result-heading"><span className="eyebrow">PARTIE TERMINÉE</span><h1>Classement final</h1><p>Merci d’avoir joué !</p></div><Scoreboard state={state} myId={ticket.id}/></div>}
   </>}
  </section>;

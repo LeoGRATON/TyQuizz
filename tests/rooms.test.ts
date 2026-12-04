@@ -84,7 +84,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
 import {matchesText} from '../apps/api/text';
 import {flagQuestions} from '../apps/api/flags';
 import {drawRound} from '../apps/api/draw';
-import {games} from '../packages/shared/quiz';
+import {games,PETIT_BAC_LETTERS} from '../packages/shared/quiz';
 import {readFileSync} from 'node:fs';
 
 test('orthographe et nombres',()=>{
@@ -96,10 +96,12 @@ test('orthographe et nombres',()=>{
 
 test('deux manches variées et sans répétition',()=>{
  const pool=games.flatMap(game=>JSON.parse(readFileSync(game+'.json','utf8')) as Playable[]).concat(flagQuestions);
- const first=drawRound(pool),second=drawRound(pool);
+ const first=drawRound(pool),second=drawRound(pool,first.map(q=>q.id));
  assert.ok(flagQuestions.length>=249);
  assert.equal(first.length,20);
  assert.equal(second.length,20);
- assert.equal(new Set(first.map(q=>q.game)).size,9);
+ assert.equal(new Set(first.map(q=>q.id)).size,20);
+ const onlyFlags=drawRound(flagQuestions,PETIT_BAC_LETTERS.map(letter=>'petitBac-'+letter));
+ assert.ok(onlyFlags.every(q=>q.game==='flag'));
  assert.ok(!second.some(q=>q.game!=='petitBac'&&first.some(prev=>prev.id===q.id)));
 });

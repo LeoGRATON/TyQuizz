@@ -46,10 +46,10 @@ function sheet(t:Turn):Sheet {
  const marks:Sheet['marks']={};let rank=0;
  for(const [id,m] of [...t.marks].sort((a,b)=>a[1].elapsed-b[1].elapsed)){
   let points=0;
-  if(m.cells)points=m.cells.filter(cell=>cell.correct).length*0.5;
+  if(m.cells)points=m.cells.filter(cell=>cell.correct).length;
   else if(m.distanceKm!==undefined)points=mapPoints(m.distanceKm);
   else if(m.correct)points=rank++===0?4:3;
-  marks[id]={...m,points:Math.min(4,points)};
+  marks[id]={...m,points};
  }
  return {editable:!t.public.choices&&!t.map,map:t.map,flag:t.public.image,title:t.public.title,solution:t.solution,clues:t.public.clues,marks};
 }

@@ -68,7 +68,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
    if(i===4){
     for(let cell=0;cell<8;cell++){
      const verdict=await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:i,player:joined.data.id,cell,correct:true});
-     assert.equal(verdict.data.review?.marks[joined.data.id!].points,(cell+1)*0.5);
+     assert.equal(verdict.data.review?.marks[joined.data.id!].points,cell+1);
     }
    }
    if(i===3)assert.equal(next.data.review?.marks[joined.data.id!].points,4);
@@ -85,7 +85,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   const again=await call('POST','/api/rooms','guest',undefined,{});
   const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
   assert.equal(lobby.data.players[0].badge,'👑');
-  assert.deepEqual(Object.values(published.data.scores??{}),[0,12]);
+  assert.deepEqual(Object.values(published.data.scores??{}),[0,16]);
  }finally{await app.close()}
 });
 

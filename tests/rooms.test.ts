@@ -15,6 +15,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
  questions[0]={id:'who-test',game:'whoAmI',difficulty:1,category:'autre',clues:['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5'],answer:'Réponse',choices:['Réponse','Autre']};
  questions[1]={id:'definition-test',game:'definition',difficulty:1,word:'Mot',definition:'Sens du mot',distractors:['Faux 1','Faux 2','Faux 3']};
  questions[2]={id:'tf',game:'trueFalse',difficulty:1,statement:'Deux et deux font quatre.',answer:true,explanation:'2 + 2 = 4.'};
+ questions[4]={id:'bac',game:'petitBac',difficulty:2,letter:'A',durationSec:60};
  registerRooms(app,async()=>questions,'test-project',async token=>({uid:token,name:token,provider:'google.com'}));
  await app.ready();
  try{
@@ -48,7 +49,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
    }
    const host=await call('POST',`/api/rooms/${code}/answer`,'host',hostToken,{index:i,value:i===2?'Faux':''});
    assert.equal(host.status,200);
-   const guest=await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:i,value:i===2?'Vrai':''});
+   const guest=await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:i,value:i===2?'Vrai':i===3?'Réponse':i===4?JSON.stringify(Array(8).fill('A')):''});
    assert.equal(guest.status,200);
   }
   const hostReview=await call('GET',`/api/rooms/${code}/state`,'host',hostToken);
@@ -58,12 +59,19 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   assert.equal(hostReview.data.reviewIndex,0);
   assert.deepEqual(hostReview.data.review?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
   assert.deepEqual(guestReview.data.review,hostReview.data.review);
-  assert.deepEqual(Object.values(hostReview.data.scores??{}),[0,4]);
+  assert.deepEqual(Object.values(hostReview.data.scores??{}),[0,8]);
   assert.equal((await call('POST',`/api/rooms/${code}/next`,'guest',guestToken,{})).status,403);
   for(let i=1;i<=20;i++){
    const next=await call('POST',`/api/rooms/${code}/next`,'host',hostToken,{});
    assert.equal(next.status,200);
    assert.equal(next.data.phase,i===20?'published':'review');
+   if(i===4){
+    for(let cell=0;cell<8;cell++){
+     const verdict=await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:i,player:joined.data.id,cell,correct:true});
+     assert.equal(verdict.data.review?.marks[joined.data.id!].points,(cell+1)*0.5);
+    }
+   }
+   if(i===3)assert.equal(next.data.review?.marks[joined.data.id!].points,4);
    if(i===2){
     assert.equal(next.data.review?.editable,false);
     assert.equal(next.data.review?.marks[joined.data.id!].points,4);
@@ -77,8 +85,15 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   const again=await call('POST','/api/rooms','guest',undefined,{});
   const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
   assert.equal(lobby.data.players[0].badge,'👑');
-  assert.deepEqual(Object.values(published.data.scores??{}),[0,4]);
+  assert.deepEqual(Object.values(published.data.scores??{}),[0,12]);
  }finally{await app.close()}
+});
+
+import {PREFECTURE_CODES} from '../packages/shared/prefectures';
+test('la banque de villes contient uniquement les chefs-lieux répertoriés',()=>{
+ const cities=JSON.parse(readFileSync('map.json','utf8')) as Extract<Playable,{game:'map'}>[];
+ assert.deepEqual(new Set(cities.map(q=>q.inseeCode)),PREFECTURE_CODES);
+ assert.ok(cities.every(q=>q.role==='préfecture'||q.role==='sous-préfecture'));
 });
 
 import {matchesText} from '../apps/api/text';
@@ -98,6 +113,11 @@ test('deux manches variées et sans répétition',()=>{
  const pool=games.flatMap(game=>JSON.parse(readFileSync(game+'.json','utf8')) as Playable[]).concat(flagQuestions);
  const first=drawRound(pool),second=drawRound(pool,first.map(q=>q.id));
  assert.ok(flagQuestions.length>=249);
+ for(let n=0;n<100;n++){
+  const round=drawRound(pool);
+  assert.equal(round.length,20);
+  assert.ok(round.filter(q=>q.game==='map').length<=2);
+ }
  assert.equal(first.length,20);
  assert.equal(second.length,20);
  assert.equal(new Set(first.map(q=>q.id)).size,20);

@@ -15,14 +15,14 @@ const historyFile='.quiz-draw-history.json';
 let history:string[]=existsSync(historyFile)?JSON.parse(readFileSync(historyFile,'utf8')):[];
 registerRooms(app,async()=>{
  const rows=await db.select({q:questions.payload}).from(questions).where(and(eq(questions.active,true),inArray(questions.game,[...games])));
- const pool=rows.map(row=>row.q).filter(q=>q.game!=='map'||PREFECTURE_CODES.has(q.inseeCode));
+ const pool=rows.map(row=>row.q).filter(q=>q.game!=='map'||(PREFECTURE_CODES.has(q.inseeCode)&&(q.role==='préfecture'||q.role==='sous-préfecture')));
  const bank=[...pool,...flagQuestions];
  const active=new Set([...bank.map(q=>q.id),...PETIT_BAC_LETTERS.map(letter=>'petitBac-'+letter)]);
  const seen=new Set(history.filter(id=>active.has(id)));
  const round=drawRound(bank,[...seen]);
  const latest=round.map(q=>q.id);
  const exhausted=seen.size+latest.filter(id=>!seen.has(id)).length===active.size;
- const next=exhausted?latest:[...seen,...latest];
+ const next=exhausted?latest:[...Array.from(seen).filter(id=>!latest.includes(id)),...latest];
  writeFileSync(historyFile+'.tmp',JSON.stringify(next));
  renameSync(historyFile+'.tmp',historyFile);
  history=next;

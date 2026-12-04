@@ -3,7 +3,7 @@ import {randomBytes,randomUUID,randomInt} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
 import type {Playable} from '../../packages/shared/quiz';
 import type {Challenge,Mark,Player,Sheet,Snapshot} from '../../packages/shared/match';
-import {PETIT_BAC_CATEGORIES,haversineKm} from '../../packages/shared/quiz';
+import {PETIT_BAC_CATEGORIES,haversineKm,mapScore} from '../../packages/shared/quiz';
 import {initializeApp,getApps} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 declare module 'fastify' {
@@ -15,7 +15,7 @@ type Room={admin:string,adminUid:string,players:Map<string,Player>,playerUids:Ma
 type Identity={uid:string,name?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
 function normalize(s:string){return s.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ')}
-export function mapPoints(km:number){return km<=10?4:km<=50?3:km<=100?2:km<=150?1:0}
+export const mapPoints=mapScore;
 function turn(q:Playable):Turn {
  let title:string,solution:string,choices:string[]|undefined,clues:string[]|undefined,aliases:string[]=[];
  let judge:Turn['accept']|undefined;
@@ -45,7 +45,11 @@ function tick(r:Room,now:number){while(r.phase==='playing'&&now>=r.start+duratio
 function sheet(t:Turn):Sheet {
  const marks:Sheet['marks']={};let rank=0;
  for(const [id,m] of [...t.marks].sort((a,b)=>a[1].elapsed-b[1].elapsed)){
-  marks[id]={...m,points:m.cells?2*m.cells.filter(c=>c.correct).length:m.distanceKm!==undefined?mapPoints(m.distanceKm):m.correct?3+Math.max((t.public.game==='trueFalse'?1:3)-rank++,0):0};
+  let points=0;
+  if(m.cells)points=m.cells.filter(cell=>cell.correct).length*0.5;
+  else if(m.distanceKm!==undefined)points=mapPoints(m.distanceKm);
+  else if(m.correct)points=rank++===0?4:3;
+  marks[id]={...m,points:Math.min(4,points)};
  }
  return {editable:!t.public.choices&&!t.map,map:t.map,flag:t.public.image,title:t.public.title,solution:t.solution,clues:t.public.clues,marks};
 }

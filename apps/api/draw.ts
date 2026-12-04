@@ -12,7 +12,18 @@ export function drawRound(pool:Playable[],history:readonly string[]=[]):Playable
  }
  // Le tri stable préserve l’ordre aléatoire entre questions inédites.
  const lastSeen=new Map(history.map((id,i)=>[id,i]));
- const chosen=candidates.sort((a,b)=>(lastSeen.get(a.id)??-1)-(lastSeen.get(b.id)??-1)).slice(0,20);
+ candidates.sort((a,b)=>(lastSeen.get(a.id)??-1)-(lastSeen.get(b.id)??-1));
+ const mapLimit=randomInt(3);
+ const chosen:Playable[]=[];
+ let mapCount=0;
+ for(const question of candidates){
+  if(question.game==='map'){
+   if(mapCount>=mapLimit)continue;
+   mapCount++;
+  }
+  chosen.push(question);
+  if(chosen.length===20)break;
+ }
  // Mélanger aussi les questions recyclées lorsque toute la banque a été vue.
  for(let i=chosen.length-1;i>0;i--){
   const j=randomInt(i+1);

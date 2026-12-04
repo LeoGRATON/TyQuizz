@@ -271,8 +271,6 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-/** 1000 pts à 0 km, 0 pt au-delà de `maxKm`, décroissance exponentielle */
-export function mapScore(distanceKm: number, maxKm = 300, maxPoints = 1000): number {
-  if (distanceKm >= maxKm) return 0;
-  return Math.round(maxPoints * Math.exp(-distanceKm / (maxKm / 4)));
+export function mapScore(km:number):number {
+  return km<=10?4:km<=50?3:km<=100?2:km<=150?1:0;
 }

@@ -14,7 +14,7 @@ export function Bac({letter,send,save,storageKey}:{letter:string,send:(s:string)
   return ()=>clearTimeout(timer);
  },[words,storageKey]);
  return <form className="bac-game" onSubmit={event=>{event.preventDefault();send(JSON.stringify(words))}}>
-  <p>Un mot commençant par <strong>{letter}</strong> dans chaque catégorie. Chaque case validée vaut 2 points. Ta grille est sauvegardée pendant la saisie.</p>
+  <p>Un mot commençant par <strong>{letter}</strong> dans chaque catégorie. Chaque case validée vaut 0,5 point, soit 4 points pour une grille complète. Ta grille est sauvegardée pendant la saisie.</p>
   <div className="bac-grid">{PETIT_BAC_CATEGORIES.map((label,i)=><label key={label}>{label}<input maxLength={80} value={words[i]} onChange={event=>setWords(words.map((word,j)=>j===i?event.target.value:word))} placeholder={`${label} en ${letter}`}/></label>)}</div>
   <button className="primary-action" disabled={!words.some(word=>word.trim())}>Remettre ma grille →</button>
  </form>;

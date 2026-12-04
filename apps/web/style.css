@@ -313,3 +313,47 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 .solution-key::before,.player-key::before{content:'';border-radius:50%;width:10px;height:10px;background:#128545}
 .player-key::before{background:transparent;border:3px solid #fd4e94}
 .quiz-flag{filter:drop-shadow(0 1px 3px #0004)}
+.rules-book{background:var(--cream);color:var(--navy);border-radius:12px;padding:clamp(16px,3vw,40px);margin:auto 0;width:100%}
+.rules-book header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rules-book h1{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1;margin:0}
+.rules-summary{max-width:76ch;line-height:1.45;margin:14px 0 22px}
+.rules-games{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.rules-picker h2{margin:0 0 10px;font-size:1.1rem}
+.rules-picker select{display:none}
+.rules-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rules-options button,.rules-picker select{font:inherit;border:1px solid #d5c6b3;background:#fff9ed;color:var(--navy);border-radius:7px;padding:8px 10px}
+.rules-options button{display:flex;align-items:center;text-align:left;gap:8px;cursor:pointer}
+.rules-options button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.rules-options svg{width:24px;height:24px;flex:none}
+.rule-detail{padding:clamp(15px,2.4vw,30px);background:#edddca;border-radius:10px}
+.rule-detail>svg{width:52px;height:52px;color:#963961}
+.rule-detail h2{font-size:clamp(1.3rem,2vw,2rem);margin:8px 0}
+.rule-detail p{line-height:1.45;margin:8px 0 0}
+.rule-detail .rule-score{border-top:1px solid #cbb59e;padding-top:10px;font-size:.9rem}
+@media(max-width:850px),(max-height:620px){
+ .rules-options{display:none}.rules-picker select{display:block;width:100%}
+ .rules-book{margin:0}.rules-games{grid-template-columns:1fr;gap:12px}
+ .rule-detail>svg{float:right;width:36px;height:36px;margin-left:10px}
+ .rules-summary{margin:10px 0 14px}
+ main.site-page:has(.rules-book) .topline{display:none}
+}
+@media(max-height:500px) and (min-width:560px){
+ .rules-games{grid-template-columns:1fr 2fr}
+ .rules-book{padding:12px}.rules-summary{font-size:.9rem}
+}
+@media(max-width:850px),(max-height:620px){
+ .rules-book{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .rules-games{display:contents}
+ .rules-picker{grid-row:2}.rules-picker h2{display:none}
+ .rules-book .rules-summary{display:none}
+ .rules-overview .rules-summary{display:block;grid-row:3;margin:0;padding:14px;background:#edddca;border-radius:10px}
+ .rules-overview .rule-detail{display:none}
+ .rules-book .primary-action{min-height:40px;padding:8px 14px}
+ main.site-page:has(.rules-book){min-height:0}
+}
+@media(max-height:500px){
+ .rules-book{grid-template-columns:minmax(155px,1fr) 2fr}
+ .rules-book header{grid-column:1/-1}
+ .rules-picker{grid-column:1}
+ .rules-book .rule-detail,.rules-overview .rules-summary{grid-column:2;grid-row:2}
+}

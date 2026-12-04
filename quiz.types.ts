@@ -5,6 +5,7 @@
 export type Difficulty = 1 | 2 | 3; // 1 facile · 2 intermédiaire · 3 difficile
 
 export type GameType =
+  | 'flag'
   | 'map'          // 1. Carte de France
   | 'petitBac'     // 2. Petit bac
   | 'definition'   // 3. Trouver la définition
@@ -165,6 +166,7 @@ export interface MoreOrLessQuestion extends BaseQuestion {
 
 export type Question =
   | MapQuestion
+  | (BaseQuestion & {game:'flag',code:string,answer:string,aliases:string[]})
   | PetitBacQuestion
   | DefinitionQuestion
   | BlurPhotoQuestion
@@ -176,6 +178,7 @@ export type Question =
   | MoreOrLessQuestion;
 
 export const CORRECTION_BY_GAME: Record<GameType, Correction> = {
+  flag:'gameMaster',
   map: 'auto',
   petitBac: 'gameMaster',
   definition: 'gameMaster',

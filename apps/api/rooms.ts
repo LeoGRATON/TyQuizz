@@ -1,3 +1,4 @@
+import {matchesText} from './text';
 import {randomBytes,randomUUID,randomInt} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
 import type {Playable} from '../../packages/shared/quiz';
@@ -8,8 +9,8 @@ import {getAuth} from 'firebase-admin/auth';
 declare module 'fastify' {
  interface FastifyRequest {firebaseUid?:string;firebaseName?:string}
 }
-const durations={petitBac:60,map:30,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20};
-type Turn={map?:{lat:number,lng:number},drafts:Map<string,Mark>,public:Challenge,solution:string,accept:(s:string)=>boolean,marks:Map<string,Mark>};
+const durations={flag:30,petitBac:60,map:30,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20};
+type Turn={map?:Sheet['map'],drafts:Map<string,Mark>,public:Challenge,solution:string,accept:(s:string)=>boolean,marks:Map<string,Mark>};
 type Room={admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,start:number,activity:number};
 type Identity={uid:string,name?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
@@ -22,7 +23,8 @@ function turn(q:Playable):Turn {
  switch(q.game){
  case 'petitBac':letter=q.letter;title='Petit bac · Lettre '+letter;solution='Un mot de la bonne catégorie commençant par '+letter;break;
  case 'definition':title='Que signifie « '+q.word+' » ?';solution=q.definition;break;
- case 'map':title='Place '+q.city+' sur la carte';context=(q.role==='préfecture'?'Préfecture':q.role==='sous-préfecture'?'Sous-préfecture':'Chef-lieu')+' · '+q.department;solution=q.city+' ('+q.department+') · '+q.lat.toFixed(2)+'°, '+q.lng.toFixed(2)+'°';break;
+ case 'flag':title='À quel pays ou territoire appartient ce drapeau ?';image=q.code;solution=q.answer;aliases=q.aliases;break;
+ case 'map':title='Place '+q.city+' sur la carte';solution=q.city+' · '+q.department;break;
  case 'trueFalse':title=q.statement;choices=['Vrai','Faux'];solution=choices[q.answer?0:1];break;
  case 'moreOrLess':title=q.question;choices=[q.a.label,q.b.label];solution=q[q.answer].label;break;
  case 'general':title=q.question;solution=q.answer;aliases=q.aliases??[];choices=q.choices;break;
@@ -35,7 +37,7 @@ function turn(q:Playable):Turn {
  const values=new Map(q.items.map(x=>[x.label,x.value]));
  judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);break}
  }
- return {map:q.game==='map'?q:undefined,drafts:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,letter},solution,marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>normalize(a)===normalize(s)))};
+ return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,drafts:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,letter},solution,marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
 }
 function duration(r:Room){return durations[r.turns[r.index].public.game]*1000}
 function advance(r:Room,start:number){const t=r.turns[r.index];for(const [id,m] of t.drafts)if(!t.marks.has(id))t.marks.set(id,m);if(r.index+1===r.turns.length){r.phase='review';r.reviewIndex=0}else {r.index++;r.start=start}}
@@ -43,9 +45,9 @@ function tick(r:Room,now:number){while(r.phase==='playing'&&now>=r.start+duratio
 function sheet(t:Turn):Sheet {
  const marks:Sheet['marks']={};let rank=0;
  for(const [id,m] of [...t.marks].sort((a,b)=>a[1].elapsed-b[1].elapsed)){
-  marks[id]={...m,points:m.cells?2*m.cells.filter(c=>c.correct).length:m.distanceKm!==undefined?mapPoints(m.distanceKm):m.correct?3+Math.max(3-rank++,0):0};
+  marks[id]={...m,points:m.cells?2*m.cells.filter(c=>c.correct).length:m.distanceKm!==undefined?mapPoints(m.distanceKm):m.correct?3+Math.max((t.public.game==='trueFalse'?1:3)-rank++,0):0};
  }
- return {title:t.public.title,solution:t.solution,clues:t.public.clues,marks};
+ return {editable:!t.public.choices&&!t.map,map:t.map,flag:t.public.image,title:t.public.title,solution:t.solution,clues:t.public.clues,marks};
 }
 export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,firebaseProjectId:string,verifyIdentity?:(token:string)=>Promise<Identity>){
  const verify=verifyIdentity??(async(token:string)=>{
@@ -53,6 +55,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
   const decoded=await getAuth(firebaseAdmin).verifyIdToken(token);
   return {uid:decoded.uid,name:typeof decoded.name==='string'?decoded.name:undefined,provider:decoded.firebase.sign_in_provider};
  });
+ const badges=new Map<string,NonNullable<Player['badge']>>();
  const rooms=new Map<string,Room>();
  const clean=setInterval(()=>{for(const [code,r] of rooms)if(Date.now()-r.activity>86400000)rooms.delete(code)},3600000);
  clean.unref();app.addHook('onClose',async()=>clearInterval(clean));
@@ -71,7 +74,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
   let code:string;do{code=randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));
   const admin=randomUUID(),hostId=randomUUID();
   const hostName=req.firebaseName?.trim().slice(0,32)||'Hôte';
-  rooms.set(code,{admin,adminUid:req.firebaseUid!,players:new Map([[admin,{id:hostId,name:hostName,ready:false}]]),playerUids:new Map([[admin,req.firebaseUid!]]),phase:'lobby',turns:[],index:0,reviewIndex:0,start:0,activity:Date.now()});
+  rooms.set(code,{admin,adminUid:req.firebaseUid!,players:new Map([[admin,{id:hostId,name:hostName,ready:false,badge:badges.get(req.firebaseUid!)}]]),playerUids:new Map([[admin,req.firebaseUid!]]),phase:'lobby',turns:[],index:0,reviewIndex:0,start:0,activity:Date.now()});
   return {code,token:admin,id:hostId};
  });
  app.all<{Params:{code:string,action:string},Body:Record<string,unknown>}>('/api/rooms/:code/:action',async(req,reply)=>{
@@ -83,7 +86,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    if(r.phase!=='lobby')fail('La partie a déjà commencé.');
    if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>32)fail('Choisis un pseudo de 1 à 32 caractères.');
    const name=b.name.trim();if([...r.players.values()].some(p=>normalize(p.name)===normalize(name)))fail('Ce pseudo est déjà pris.');
-   const token=randomUUID(),id=randomUUID();r.players.set(token,{id,name,ready:false});r.playerUids.set(token,req.firebaseUid!);r.activity=now;return {code,token,id};
+   const token=randomUUID(),id=randomUUID();r.players.set(token,{id,name,ready:false,badge:badges.get(req.firebaseUid!)});r.playerUids.set(token,req.firebaseUid!);r.activity=now;return {code,token,id};
   }
   const token=req.headers.authorization?.replace(/^Bearer /,''),admin=token===r.admin&&req.firebaseUid===r.adminUid,player=r.playerUids.get(token??'')===req.firebaseUid?r.players.get(token??''):undefined;
   if(!admin&&!player)fail('Accès au salon refusé.',403);
@@ -124,8 +127,18 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    if(t.marks.size===r.players.size)advance(r,now);
   }else if(action==='verdict'){
    if(r.phase!=='review'||b.index!==r.reviewIndex||typeof b.player!=='string'||typeof b.correct!=='boolean')fail('Correction invalide.');
-   const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(m.distanceKm!==undefined||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;
-  }else if(action==='next'){if(r.phase!=='review')fail('Correction indisponible.');if(r.reviewIndex+1===r.turns.length)r.phase='published';else r.reviewIndex++}
+   const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(r.turns[b.index].public.choices||r.turns[b.index].map||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;
+  }else if(action==='next'){if(r.phase!=='review')fail('Correction indisponible.');if(r.reviewIndex+1===r.turns.length){
+    r.phase='published';
+    const sheets=r.turns.map(sheet);
+    const scores=new Map([...r.players.values()].map(p=>[p.id,sheets.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
+    const first=Math.max(...scores.values()),last=Math.min(...scores.values());
+    for(const [key,p] of r.players){
+     const score=scores.get(p.id),uid=r.playerUids.get(key)!;
+     p.badge=first===last?undefined:score===first?'👑':score===last?'💩':undefined;
+     if(p.badge)badges.set(uid,p.badge);else badges.delete(uid);
+    }
+   }else r.reviewIndex++}
   else if(action!=='state')fail('Action inconnue.',404);
   const t=r.turns[r.index];
   const state:Snapshot={phase:r.phase,admin,players:[...r.players.values()],index:r.index,total:20,answered:!!player&&!!t?.marks.has(player.id),seconds:0};

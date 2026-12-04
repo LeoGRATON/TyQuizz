@@ -2,6 +2,11 @@ import {useState,type ComponentType} from 'react';
 import {labels,type Challenge} from '../../packages/shared/match';
 import {Bac,MapGame} from './new-games';
 
+const flagFiles = import.meta.glob<string>('/node_modules/flag-icons/flags/4x3/*.svg', {eager:true,query:'?url&no-inline',import:'default'});
+export function Flag({code}:{code:string}){
+ return <img className="quiz-flag" alt="Drapeau à identifier" src={flagFiles['/node_modules/flag-icons/flags/4x3/'+code+'.svg']}/>;
+}
+
 type Props={q:Challenge;send:(value:string)=>void;busy:boolean;save:(value:string)=>Promise<void>;storageKey:string};
 
 function Answer({q,send}:Props){
@@ -21,7 +26,7 @@ function Ranking({q,send}:Props){
 }
 
 const registry:Record<Challenge['game'],ComponentType<Props>>={
- general:Answer,definition:Answer,trueFalse:Answer,moreOrLess:Answer,whoAmI:Answer,
+ flag:Answer,general:Answer,definition:Answer,trueFalse:Answer,moreOrLess:Answer,whoAmI:Answer,
  ranking:Ranking,map:MapGame,petitBac:props=><Bac letter={props.q.letter!} {...props}/>,
 };
 
@@ -29,6 +34,7 @@ export function Game(props:Props){
  const {q,busy}=props;
  const Component=registry[q.game];
  return <div className="question-content"><div className="question-heading"><span className="eyebrow">{labels[q.game]}</span>{q.context&&<span className="question-context">{q.context}</span>}<h2>{q.title}</h2></div>
+  {q.image&&<Flag code={q.image}/>}
   {q.clues&&<div className="clues-panel"><span className="eyebrow">INDICES</span><ol>{q.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}
   <fieldset disabled={busy}><Component {...props}/><button type="button" className="skip-action" onClick={()=>props.send('')}>Passer sans réponse</button></fieldset>
  </div>;

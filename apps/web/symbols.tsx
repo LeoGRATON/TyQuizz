@@ -15,6 +15,7 @@ export function Trophy() {
 }
 
 const marks: Record<Playable['game'],string> = {
+ flag:'M14 55V10q9-6 18 0t20 0v23q-10 6-20 0t-18 0',
  map:'M32 54S15 35 15 23a17 17 0 1 1 34 0c0 12-17 31-17 31z M26 23a6 6 0 1 0 12 0 6 6 0 1 0-12 0',
  petitBac:'M12 12h40v40H12z M12 24h40 M12 38h40 M29 12v40',
  definition:'M12 51 27 13l15 38 M18 36h18 M44 20h12m-12 9h12',

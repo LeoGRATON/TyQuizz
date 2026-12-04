@@ -14,6 +14,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
  const questions:Playable[]=Array.from({length:20},(_,i)=>({id:`general-test-${i}`,game:'general',difficulty:1,question:`Question ${i+1}`,answer:'Réponse',choices:['Réponse','Autre']}));
  questions[0]={id:'who-test',game:'whoAmI',difficulty:1,category:'autre',clues:['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5'],answer:'Réponse',choices:['Réponse','Autre']};
  questions[1]={id:'definition-test',game:'definition',difficulty:1,word:'Mot',definition:'Sens du mot',distractors:['Faux 1','Faux 2','Faux 3']};
+ questions[2]={id:'tf',game:'trueFalse',difficulty:1,statement:'Deux et deux font quatre.',answer:true,explanation:'2 + 2 = 4.'};
  registerRooms(app,async()=>questions,'test-project',async token=>({uid:token,name:token,provider:'google.com'}));
  await app.ready();
  try{
@@ -45,9 +46,9 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
     assert.equal(definition.data.question?.game,'definition');
     assert.equal(definition.data.question?.choices,undefined);
    }
-   const host=await call('POST',`/api/rooms/${code}/answer`,'host',hostToken,{index:i,value:''});
+   const host=await call('POST',`/api/rooms/${code}/answer`,'host',hostToken,{index:i,value:i===2?'Faux':''});
    assert.equal(host.status,200);
-   const guest=await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:i,value:''});
+   const guest=await call('POST',`/api/rooms/${code}/answer`,'guest',guestToken,{index:i,value:i===2?'Vrai':''});
    assert.equal(guest.status,200);
   }
   const hostReview=await call('GET',`/api/rooms/${code}/state`,'host',hostToken);
@@ -57,16 +58,48 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   assert.equal(hostReview.data.reviewIndex,0);
   assert.deepEqual(hostReview.data.review?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
   assert.deepEqual(guestReview.data.review,hostReview.data.review);
-  assert.deepEqual(Object.values(hostReview.data.scores??{}),[0,0]);
+  assert.deepEqual(Object.values(hostReview.data.scores??{}),[0,4]);
   assert.equal((await call('POST',`/api/rooms/${code}/next`,'guest',guestToken,{})).status,403);
   for(let i=1;i<=20;i++){
    const next=await call('POST',`/api/rooms/${code}/next`,'host',hostToken,{});
    assert.equal(next.status,200);
    assert.equal(next.data.phase,i===20?'published':'review');
+   if(i===2){
+    assert.equal(next.data.review?.editable,false);
+    assert.equal(next.data.review?.marks[joined.data.id!].points,4);
+    assert.equal((await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:2,player:created.data.id,correct:true})).status,400);
+   }
    if(i<20)assert.equal(next.data.reviewIndex,i);
   }
   const published=await call('GET',`/api/rooms/${code}/state`,'guest',guestToken);
   assert.equal(published.data.phase,'published');
-  assert.deepEqual(Object.values(published.data.scores??{}),[0,0]);
+  assert.deepEqual(published.data.players.map(p=>p.badge),['💩','👑']);
+  const again=await call('POST','/api/rooms','guest',undefined,{});
+  const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
+  assert.equal(lobby.data.players[0].badge,'👑');
+  assert.deepEqual(Object.values(published.data.scores??{}),[0,4]);
  }finally{await app.close()}
+});
+
+import {matchesText} from '../apps/api/text';
+import {flagQuestions} from '../apps/api/flags';
+import {drawRound} from '../apps/api/draw';
+import {games} from '../packages/shared/quiz';
+import {readFileSync} from 'node:fs';
+
+test('orthographe et nombres',()=>{
+ assert.ok(matchesText('La Cote d Ivoire','Côte d’Ivoire'));
+ assert.ok(matchesText('Finlnade','Finlande'));
+ assert.ok(!matchesText('Irak','Iran'));
+ assert.ok(!matchesText('1.5','15'));
+});
+
+test('deux manches variées et sans répétition',()=>{
+ const pool=games.flatMap(game=>JSON.parse(readFileSync(game+'.json','utf8')) as Playable[]).concat(flagQuestions);
+ const first=drawRound(pool),second=drawRound(pool);
+ assert.ok(flagQuestions.length>=249);
+ assert.equal(first.length,20);
+ assert.equal(second.length,20);
+ assert.equal(new Set(first.map(q=>q.game)).size,9);
+ assert.ok(!second.some(q=>q.game!=='petitBac'&&first.some(prev=>prev.id===q.id)));
 });

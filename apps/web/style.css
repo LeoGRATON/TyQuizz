@@ -254,7 +254,7 @@ main:has(.game-shell) .topline{min-height:28px;flex:none;margin-bottom:8px}
 #root>aside nav a[aria-current="page"]{background:#d9bd98;font-weight:750}
 main.site-page{display:flex;flex-direction:column;max-width:none;min-height:100dvh;padding:clamp(16px,2.4vw,36px)}
 main.site-page .topline{min-height:28px;margin-bottom:12px}
-.home-hero,.entry-panel{flex:1;min-height:0;border-radius:12px;background:var(--cream);color:var(--navy);padding:clamp(24px,5vw,76px)}
+.home-hero,.entry-panel,.rules-book{flex:1;min-height:0;border-radius:12px;background:var(--cream);color:var(--navy);padding:clamp(24px,5vw,76px)}
 .home-hero h1{font-size:clamp(3.2rem,7vw,7.5rem)}
 .home-hero .details{margin:24px 0 30px}
 .home-hero .trophy{width:min(35%,430px)}
@@ -313,7 +313,7 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 .solution-key::before,.player-key::before{content:'';border-radius:50%;width:10px;height:10px;background:#128545}
 .player-key::before{background:transparent;border:3px solid #fd4e94}
 .quiz-flag{filter:drop-shadow(0 1px 3px #0004)}
-.rules-book{background:var(--cream);color:var(--navy);border-radius:12px;padding:clamp(16px,3vw,40px);margin:auto 0;width:100%}
+.rules-book{display:flex;flex-direction:column;justify-content:center;width:100%}
 .rules-book header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rules-book h1{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1;margin:0}
 .rules-summary{max-width:76ch;line-height:1.45;margin:14px 0 22px}
@@ -342,18 +342,23 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
  .rules-book{padding:12px}.rules-summary{font-size:.9rem}
 }
 @media(max-width:850px),(max-height:620px){
- .rules-book{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .rules-book{display:grid;align-content:center;grid-template-columns:minmax(0,1fr);gap:10px}
  .rules-games{display:contents}
  .rules-picker{grid-row:2}.rules-picker h2{display:none}
  .rules-book .rules-summary{display:none}
  .rules-overview .rules-summary{display:block;grid-row:3;margin:0;padding:14px;background:#edddca;border-radius:10px}
  .rules-overview .rule-detail{display:none}
  .rules-book .primary-action{min-height:40px;padding:8px 14px}
- main.site-page:has(.rules-book){min-height:0}
+
 }
 @media(max-height:500px){
  .rules-book{grid-template-columns:minmax(155px,1fr) 2fr}
  .rules-book header{grid-column:1/-1}
  .rules-picker{grid-column:1}
  .rules-book .rule-detail,.rules-overview .rules-summary{grid-column:2;grid-row:2}
+}
+
+@media(max-width:700px){
+ #root:has(.rules-book){display:flex;flex-direction:column;min-height:100dvh}
+ main.site-page:has(.rules-book){flex:1;min-height:0}
 }

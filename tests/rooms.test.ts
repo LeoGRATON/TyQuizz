@@ -1,18 +1,31 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import Fastify from 'fastify';
-import {mapPoints,registerRooms,timePoints} from '../apps/api/rooms';
+import {registerRooms} from '../apps/api/rooms';
 import type {Playable} from '../packages/shared/quiz';
 import type {Snapshot,Ticket} from '../packages/shared/match';
+import {coefFor,familyOf,placePoints,rankPoints} from '../packages/shared/scoring';
 
-test('barème de la carte aux limites de distance',()=>{
- assert.deepEqual([0,10,10.01,50,50.01,100,100.01,150,150.01,200,201].map(mapPoints),[4,4,3,3,2,2,1,1,0,0,0]);
+const entry=(id:string,time:number,scores=true,score=1)=>({id,scores,score,time});
+test('points selon la place et le nombre de joueurs',()=>{
+ assert.deepEqual([1,2,3,4].map(p=>Math.round(placePoints(p,4))),[10,8,5,3]);
+ assert.deepEqual([1,2].map(p=>Math.round(placePoints(p,2))),[10,5]);
+ const twelve=rankPoints(Array.from({length:12},(_,i)=>entry('p'+i,i)),12,1);
+ assert.equal(new Set(Object.values(twelve)).size,12,'au-delà de 10 joueurs, chaque place reste distincte');
 });
-test('la rapidité augmente nettement le score',()=>{
- assert.equal(timePoints(0,30000),10);
- assert.ok(timePoints(5000,30000)>timePoints(15000,30000));
- assert.ok(timePoints(15000,30000)>timePoints(29000,30000));
- assert.equal(timePoints(30000,30000),1);
+test('coefs réservés aux jeux de rapidité',()=>{
+ assert.equal(coefFor(familyOf('trueFalse',true),1),1.2);
+ assert.equal(coefFor(familyOf('general',true),3),1.5);
+ assert.equal(coefFor(familyOf('general',false),3),1);
+ assert.equal(coefFor(familyOf('whoAmI',false),2),1.2*1.1);
+ assert.equal(coefFor(familyOf('map',false),3),1);
+});
+test('exemples de docs/points.md',()=>{
+ assert.deepEqual(rankPoints([entry('Léa',3100),entry('Tom',5800),entry('Inès',9000),entry('Max',2000,false)],4,1.5),{Léa:15,Tom:11,Inès:8,Max:0});
+ assert.deepEqual(rankPoints([entry('Léa',2000),entry('Tom',4500),entry('Inès',3000,false),entry('Max',0,false)],4,1.2,-1),{Léa:12,Tom:9,Inès:-1,Max:-1});
+ assert.deepEqual(rankPoints([entry('Tom',9000,true,-12),entry('Léa',9500,true,-12),entry('Max',1000,true,-90),entry('Inès',1000,false)],4,1),{Tom:10,Léa:8,Max:5,Inès:0});
+ // Égalité parfaite : même place partagée.
+ assert.deepEqual(rankPoints([entry('a',1000),entry('b',1000),entry('c',2000)],3,1),{a:10,b:10,c:3});
 });
 test('angle, couleur, mémoire et réflexe sont corrigés par le serveur',async()=>{
  const app=Fastify();
@@ -101,7 +114,8 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   assert.equal(hostReview.data.reviewIndex,0);
   assert.deepEqual(hostReview.data.review?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
   assert.deepEqual(guestReview.data.review,hostReview.data.review);
-  assert.equal(hostReview.data.scores?.[created.data.id!],0);
+  // L'hôte s'est trompé au Vrai/Faux : −1.
+  assert.equal(hostReview.data.scores?.[created.data.id!],-1);
   assert.ok((hostReview.data.scores?.[joined.data.id!]??0)>0);
   assert.equal((await call('POST',`/api/rooms/${code}/next`,'guest',guestToken,{})).status,403);
   for(let i=1;i<=20;i++){
@@ -117,7 +131,8 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
    if(i===3)assert.ok((next.data.review?.marks[joined.data.id!].points??0)>0);
    if(i===2){
     assert.equal(next.data.review?.editable,false);
-    assert.ok((next.data.review?.marks[joined.data.id!].points??0)>0);
+    assert.equal(next.data.review?.marks[joined.data.id!].points,12);
+    assert.equal(next.data.review?.marks[created.data.id!].points,-1);
     assert.equal((await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:2,player:created.data.id,correct:true})).status,400);
    }
    if(i<20)assert.equal(next.data.reviewIndex,i);
@@ -128,7 +143,7 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   const again=await call('POST','/api/rooms','guest',undefined,{});
   const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
   assert.equal(lobby.data.players[0].badge,'👑');
-  assert.equal(published.data.scores?.[created.data.id!],0);
+  assert.equal(published.data.scores?.[created.data.id!],-1);
   assert.ok((published.data.scores?.[joined.data.id!]??0)>(hostReview.data.scores?.[joined.data.id!]??0));
   assert.equal(published.data.round,1);
   assert.equal((await call('POST',`/api/rooms/${code}/restart`,'guest',guestToken,{})).status,403);
@@ -155,6 +170,7 @@ import {flagQuestions} from '../apps/api/flags';
 import {drawRound,PETIT_BAC_PER_ROUND} from '../apps/api/draw';
 import {games,PETIT_BAC_LETTERS} from '../packages/shared/quiz';
 import {readFileSync} from 'node:fs';
+import * as simpleIcons from 'simple-icons';
 
 test('orthographe et nombres',()=>{
  assert.ok(matchesText('La Cote d Ivoire','Côte d’Ivoire'));
@@ -182,6 +198,18 @@ test('deux manches variées et sans répétition',()=>{
  assert.ok(onlyFlags.every(q=>q.game!=='petitBac'||PETIT_BAC_LETTERS.indexOf(q.letter)<PETIT_BAC_PER_ROUND));
  assert.ok(!second.some(q=>q.game!=='petitBac'&&first.some(prev=>prev.id===q.id)));
 });
+test('chaque image du classement existe',()=>{
+ const rows=JSON.parse(readFileSync('ranking.json','utf8')) as Extract<Playable,{game:'ranking'}>[];
+ for(const q of rows)for(const item of q.items)if(item.imageUrl){
+  assert.ok(item.imageUrl.startsWith('/games/ranking/'),item.label);
+  assert.ok(readFileSync('public'+item.imageUrl).length>0,item.label);
+ }
+});
+test('la banque de logos est large et sans doublon',()=>{
+ const rows=JSON.parse(readFileSync('logo.json','utf8')) as Playable[];
+ assert.ok(rows.length>=150);
+ assert.equal(new Set(rows.map(q=>q.id)).size,rows.length);
+});
 test('les nouvelles banques ont des réponses et des images disponibles',()=>{
  for(const game of ['logic','animal','blurPhoto','logo'] as const){
   const rows=JSON.parse(readFileSync(game+'.json','utf8')) as Playable[];
@@ -194,10 +222,11 @@ test('les nouvelles banques ont des réponses et des images disponibles',()=>{
    }
    if('imageUrl' in q&&q.imageUrl?.startsWith('/games/'))assert.ok(readFileSync('public'+q.imageUrl).length>0,q.id);
    if(q.game==='logo'){
-    const slug=q.imageUrl!.match(/logo-([a-z]+)\.svg$/)?.[1];assert.ok(slug,q.id);
-    const source=readFileSync(`assets/logo-sources/${slug}.svg`,'utf8');
+    assert.equal(q.choices,undefined,'Les logos se répondent en texte libre.');
+    const slug=q.imageUrl!.match(/logos\/([a-z0-9]+)\.svg$/)?.[1];assert.ok(slug,q.id);
+    const icon=Object.values(simpleIcons).find(i=>typeof i==='object'&&i.slug===slug);assert.ok(icon,q.id);
     const puzzle=readFileSync('public'+q.imageUrl,'utf8');
-    assert.ok(puzzle.includes(source.match(/<path d="([^"]+)"/)![1]),q.id);
+    assert.ok(puzzle.includes(icon.path),q.id);
     assert.ok(puzzle.includes('<clipPath'),q.id);
    }
   }

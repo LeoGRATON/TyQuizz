@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {sql,and,eq} from 'drizzle-orm';
+import {sql,and,eq,notInArray} from 'drizzle-orm';
 import {db,questions,close} from '../apps/api/db';
 import {games,type Playable} from '../packages/shared/quiz';
 try {
@@ -9,12 +9,16 @@ try {
  for (const game of games) {
   const rows:Playable[] = JSON.parse(await readFile(game+'.json','utf8'));
   if(rows.some(q=>q.game!==game)||new Set(rows.map(q=>q.id)).size!==rows.length) throw Error('Fichier invalide : '+game);
-  if(game==='map'){
-   await db.update(questions).set({active:false}).where(and(eq(questions.game,'map'),eq(questions.source,'seed')));
+  // Ces banques sont régénérées en entier : une question retirée du fichier est désactivée.
+  if(game==='map'||game==='logo'){
+   await db.update(questions).set({active:false}).where(and(eq(questions.game,game),eq(questions.source,'seed')));
    for(const q of rows)await db.insert(questions).values({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed',active:true}).onConflictDoUpdate({target:questions.id,set:{payload:q,theme:q.theme,difficulty:q.difficulty,active:true}});
-  }else if(['logic','animal','blurPhoto','logo'].includes(game)){
+  }else if(['logic','animal','blurPhoto'].includes(game)){
    for(const q of rows)await db.insert(questions).values({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed'}).onConflictDoUpdate({target:questions.id,set:{payload:q,theme:q.theme,difficulty:q.difficulty,active:true}});
-  }else await db.insert(questions).values(rows.map(q=>({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed'}))).onConflictDoNothing();
+  }else for(const q of rows)await db.insert(questions).values({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed'}).onConflictDoUpdate({target:questions.id,set:{payload:q,theme:q.theme,difficulty:q.difficulty}});
+  // Une question de départ retirée de son fichier ne doit plus sortir en partie.
+  const seeded=and(eq(questions.game,game),eq(questions.source,'seed'));
+  await db.update(questions).set({active:false}).where(rows.length?and(seeded,notInArray(questions.id,rows.map(q=>q.id))):seeded);
   console.log(game, rows.length);
  }
 } finally {await close()}

@@ -1,7 +1,6 @@
 [
  {"id":"logic-001","game":"logic","difficulty":1,"question":"Quelle est la suite de 2, 4, 8, 16 ?","answer":"32","explanation":"Chaque nombre est le double du précédent."},
  {"id":"logic-002","game":"logic","difficulty":2,"question":"Trois boîtes portent les étiquettes pommes, oranges et mélange. Toutes les étiquettes sont fausses. Dans quelle boîte tirer un fruit pour toutes les identifier ?","answer":"Mélange","aliases":["La boîte mélange","Dans la boîte mélange"],"explanation":"La boîte étiquetée mélange contient un seul type de fruit."},
- {"id":"logic-003","game":"logic","difficulty":1,"question":"Quel symbole complète la suite visuelle ?","answer":"Triangle","choices":["Cercle","Triangle","Carré","Étoile"],"imageUrl":"/games/logic-sequence.svg","explanation":"Le motif répète cercle, triangle, carré."},
  {"id":"logic-004","game":"logic","difficulty":2,"question":"Je suis un nombre à deux chiffres. La somme de mes chiffres vaut 9 et le chiffre des dizaines est le double des unités. Qui suis-je ?","answer":"63"},
  {"id":"logic-005","game":"logic","difficulty":2,"question":"Si tous les Zors sont des Blips et aucun Blip n'est rouge, un Zor peut-il être rouge ?","answer":"Non","choices":["Oui","Non"],"explanation":"Tout Zor est un Blip, donc aucun Zor n'est rouge."},
  {"id":"logic-006","game":"logic","difficulty":2,"question":"Quel nombre manque : 1, 1, 2, 3, 5, 8, ?","answer":"13","explanation":"Chaque terme est la somme des deux précédents."},

@@ -11,31 +11,31 @@
         "label": "Manchester United",
         "value": 1878,
         "displayValue": "fondé en 1878",
-        "imageUrl": "/images/ranking/manchester-united.webp"
+        "imageUrl": "/games/ranking/manchester-united.webp"
       },
       {
         "label": "Arsenal",
         "value": 1886,
         "displayValue": "fondé en 1886",
-        "imageUrl": "/images/ranking/arsenal.webp"
+        "imageUrl": "/games/ranking/arsenal.webp"
       },
       {
         "label": "Liverpool",
         "value": 1892,
         "displayValue": "fondé en 1892",
-        "imageUrl": "/images/ranking/liverpool.webp"
+        "imageUrl": "/games/ranking/liverpool.webp"
       },
       {
         "label": "Juventus",
         "value": 1897,
         "displayValue": "fondé en 1897",
-        "imageUrl": "/images/ranking/juventus.webp"
+        "imageUrl": "/games/ranking/juventus.webp"
       },
       {
         "label": "Real Madrid",
         "value": 1902,
         "displayValue": "fondé en 1902",
-        "imageUrl": "/images/ranking/real-madrid.webp"
+        "imageUrl": "/games/ranking/real-madrid.webp"
       }
     ]
   },
@@ -51,31 +51,31 @@
         "label": "Tottenham",
         "value": 1882,
         "displayValue": "fondé en 1882",
-        "imageUrl": "/images/ranking/tottenham.webp"
+        "imageUrl": "/games/ranking/tottenham.webp"
       },
       {
         "label": "Celtic Glasgow",
         "value": 1887,
         "displayValue": "fondé en 1887",
-        "imageUrl": "/images/ranking/celtic-glasgow.webp"
+        "imageUrl": "/games/ranking/celtic-glasgow.webp"
       },
       {
         "label": "FC Barcelone",
         "value": 1899,
         "displayValue": "fondé en 1899",
-        "imageUrl": "/images/ranking/fc-barcelone.webp"
+        "imageUrl": "/games/ranking/fc-barcelone.webp"
       },
       {
         "label": "Benfica Lisbonne",
         "value": 1904,
         "displayValue": "fondé en 1904",
-        "imageUrl": "/images/ranking/benfica-lisbonne.webp"
+        "imageUrl": "/games/ranking/benfica-lisbonne.webp"
       },
       {
         "label": "Inter Milan",
         "value": 1908,
         "displayValue": "fondé en 1908",
-        "imageUrl": "/images/ranking/inter-milan.webp"
+        "imageUrl": "/games/ranking/inter-milan.webp"
       }
     ]
   },
@@ -91,31 +91,31 @@
         "label": "Girondins de Bordeaux",
         "value": 1881,
         "displayValue": "fondé en 1881",
-        "imageUrl": "/images/ranking/girondins-de-bordeaux.webp"
+        "imageUrl": "/games/ranking/girondins-de-bordeaux.webp"
       },
       {
         "label": "Olympique de Marseille",
         "value": 1899,
         "displayValue": "fondé en 1899",
-        "imageUrl": "/images/ranking/olympique-de-marseille.webp"
+        "imageUrl": "/games/ranking/olympique-de-marseille.webp"
       },
       {
         "label": "Stade Rennais",
         "value": 1901,
         "displayValue": "fondé en 1901",
-        "imageUrl": "/images/ranking/stade-rennais.webp"
+        "imageUrl": "/games/ranking/stade-rennais.webp"
       },
       {
         "label": "RC Lens",
         "value": 1906,
         "displayValue": "fondé en 1906",
-        "imageUrl": "/images/ranking/rc-lens.webp"
+        "imageUrl": "/games/ranking/rc-lens.webp"
       },
       {
         "label": "AS Monaco",
         "value": 1924,
         "displayValue": "fondé en 1924",
-        "imageUrl": "/images/ranking/as-monaco.webp"
+        "imageUrl": "/games/ranking/as-monaco.webp"
       }
     ]
   },
@@ -131,31 +131,31 @@
         "label": "OGC Nice",
         "value": 1904,
         "displayValue": "fondé en 1904",
-        "imageUrl": "/images/ranking/ogc-nice.webp"
+        "imageUrl": "/games/ranking/ogc-nice.webp"
       },
       {
         "label": "SCO Angers",
         "value": 1919,
         "displayValue": "fondé en 1919",
-        "imageUrl": "/images/ranking/sco-angers.webp"
+        "imageUrl": "/games/ranking/sco-angers.webp"
       },
       {
         "label": "Stade de Reims",
         "value": 1931,
         "displayValue": "fondé en 1931",
-        "imageUrl": "/images/ranking/stade-de-reims.webp"
+        "imageUrl": "/games/ranking/stade-de-reims.webp"
       },
       {
         "label": "FC Nantes",
         "value": 1943,
         "displayValue": "fondé en 1943",
-        "imageUrl": "/images/ranking/fc-nantes.webp"
+        "imageUrl": "/games/ranking/fc-nantes.webp"
       },
       {
         "label": "Olympique lyonnais",
         "value": 1950,
         "displayValue": "fondé en 1950",
-        "imageUrl": "/images/ranking/olympique-lyonnais.webp"
+        "imageUrl": "/games/ranking/olympique-lyonnais.webp"
       }
     ]
   },
@@ -171,31 +171,31 @@
         "label": "Bayern Munich",
         "value": 1900,
         "displayValue": "fondé en 1900",
-        "imageUrl": "/images/ranking/bayern-munich.webp"
+        "imageUrl": "/games/ranking/bayern-munich.webp"
       },
       {
         "label": "Atlético Madrid",
         "value": 1903,
         "displayValue": "fondé en 1903",
-        "imageUrl": "/images/ranking/atletico-madrid.webp"
+        "imageUrl": "/games/ranking/atletico-madrid.webp"
       },
       {
         "label": "Chelsea",
         "value": 1905,
         "displayValue": "fondé en 1905",
-        "imageUrl": "/images/ranking/chelsea.webp"
+        "imageUrl": "/games/ranking/chelsea.webp"
       },
       {
         "label": "Borussia Dortmund",
         "value": 1909,
         "displayValue": "fondé en 1909",
-        "imageUrl": "/images/ranking/borussia-dortmund.webp"
+        "imageUrl": "/games/ranking/borussia-dortmund.webp"
       },
       {
         "label": "PSV Eindhoven",
         "value": 1913,
         "displayValue": "fondé en 1913",
-        "imageUrl": "/images/ranking/psv-eindhoven.webp"
+        "imageUrl": "/games/ranking/psv-eindhoven.webp"
       }
     ]
   },
@@ -211,31 +211,31 @@
         "label": "Manchester City",
         "value": 1880,
         "displayValue": "fondé en 1880",
-        "imageUrl": "/images/ranking/manchester-city.webp"
+        "imageUrl": "/games/ranking/manchester-city.webp"
       },
       {
         "label": "AC Milan",
         "value": 1899,
         "displayValue": "fondé en 1899",
-        "imageUrl": "/images/ranking/ac-milan.webp"
+        "imageUrl": "/games/ranking/ac-milan.webp"
       },
       {
         "label": "Boca Juniors",
         "value": 1905,
         "displayValue": "fondé en 1905",
-        "imageUrl": "/images/ranking/boca-juniors.webp"
+        "imageUrl": "/games/ranking/boca-juniors.webp"
       },
       {
         "label": "LOSC Lille",
         "value": 1944,
         "displayValue": "fondé en 1944",
-        "imageUrl": "/images/ranking/losc-lille.webp"
+        "imageUrl": "/games/ranking/losc-lille.webp"
       },
       {
         "label": "Paris Saint-Germain",
         "value": 1970,
         "displayValue": "fondé en 1970",
-        "imageUrl": "/images/ranking/paris-saint-germain.webp"
+        "imageUrl": "/games/ranking/paris-saint-germain.webp"
       }
     ]
   },
@@ -251,31 +251,31 @@
         "label": "Uruguay",
         "value": 1930,
         "displayValue": "1ʳᵉ Coupe du monde en 1930",
-        "imageUrl": "/images/ranking/uruguay.webp"
+        "imageUrl": "/games/ranking/uruguay.webp"
       },
       {
         "label": "Italie",
         "value": 1934,
         "displayValue": "1ʳᵉ Coupe du monde en 1934",
-        "imageUrl": "/images/ranking/italie.webp"
+        "imageUrl": "/games/ranking/italie.webp"
       },
       {
         "label": "Allemagne",
         "value": 1954,
         "displayValue": "1ʳᵉ Coupe du monde en 1954",
-        "imageUrl": "/images/ranking/allemagne.webp"
+        "imageUrl": "/games/ranking/allemagne.webp"
       },
       {
         "label": "Brésil",
         "value": 1958,
         "displayValue": "1ʳᵉ Coupe du monde en 1958",
-        "imageUrl": "/images/ranking/bresil.webp"
+        "imageUrl": "/games/ranking/bresil.webp"
       },
       {
         "label": "Angleterre",
         "value": 1966,
         "displayValue": "1ʳᵉ Coupe du monde en 1966",
-        "imageUrl": "/images/ranking/angleterre.webp"
+        "imageUrl": "/games/ranking/angleterre.webp"
       }
     ]
   },
@@ -291,31 +291,31 @@
         "label": "Athènes",
         "value": 1896,
         "displayValue": "1ers JO en 1896",
-        "imageUrl": "/images/ranking/athenes.webp"
+        "imageUrl": "/games/ranking/athenes.webp"
       },
       {
         "label": "Paris",
         "value": 1900,
         "displayValue": "1ers JO en 1900",
-        "imageUrl": "/images/ranking/paris.webp"
+        "imageUrl": "/games/ranking/paris.webp"
       },
       {
         "label": "Los Angeles",
         "value": 1932,
         "displayValue": "1ers JO en 1932",
-        "imageUrl": "/images/ranking/los-angeles.webp"
+        "imageUrl": "/games/ranking/los-angeles.webp"
       },
       {
         "label": "Mexico",
         "value": 1968,
         "displayValue": "1ers JO en 1968",
-        "imageUrl": "/images/ranking/mexico.webp"
+        "imageUrl": "/games/ranking/mexico.webp"
       },
       {
         "label": "Barcelone",
         "value": 1992,
         "displayValue": "1ers JO en 1992",
-        "imageUrl": "/images/ranking/barcelone.webp"
+        "imageUrl": "/games/ranking/barcelone.webp"
       }
     ]
   },
@@ -331,31 +331,31 @@
         "label": "Raymond Kopa",
         "value": 1958,
         "displayValue": "Ballon d'or en 1958",
-        "imageUrl": "/images/ranking/raymond-kopa.webp"
+        "imageUrl": "/games/ranking/raymond-kopa.webp"
       },
       {
         "label": "Michel Platini",
         "value": 1983,
         "displayValue": "Ballon d'or en 1983",
-        "imageUrl": "/images/ranking/michel-platini.webp"
+        "imageUrl": "/games/ranking/michel-platini.webp"
       },
       {
         "label": "Jean-Pierre Papin",
         "value": 1991,
         "displayValue": "Ballon d'or en 1991",
-        "imageUrl": "/images/ranking/jean-pierre-papin.webp"
+        "imageUrl": "/games/ranking/jean-pierre-papin.webp"
       },
       {
         "label": "Zinédine Zidane",
         "value": 1998,
         "displayValue": "Ballon d'or en 1998",
-        "imageUrl": "/images/ranking/zinedine-zidane.webp"
+        "imageUrl": "/games/ranking/zinedine-zidane.webp"
       },
       {
         "label": "Karim Benzema",
         "value": 2022,
         "displayValue": "Ballon d'or en 2022",
-        "imageUrl": "/images/ranking/karim-benzema.webp"
+        "imageUrl": "/games/ranking/karim-benzema.webp"
       }
     ]
   },
@@ -371,31 +371,31 @@
         "label": "Jacques Anquetil",
         "value": 1957,
         "displayValue": "1ʳᵉ victoire en 1957",
-        "imageUrl": "/images/ranking/jacques-anquetil.webp"
+        "imageUrl": "/games/ranking/jacques-anquetil.webp"
       },
       {
         "label": "Eddy Merckx",
         "value": 1969,
         "displayValue": "1ʳᵉ victoire en 1969",
-        "imageUrl": "/images/ranking/eddy-merckx.webp"
+        "imageUrl": "/games/ranking/eddy-merckx.webp"
       },
       {
         "label": "Bernard Hinault",
         "value": 1978,
         "displayValue": "1ʳᵉ victoire en 1978",
-        "imageUrl": "/images/ranking/bernard-hinault.webp"
+        "imageUrl": "/games/ranking/bernard-hinault.webp"
       },
       {
         "label": "Miguel Induráin",
         "value": 1991,
         "displayValue": "1ʳᵉ victoire en 1991",
-        "imageUrl": "/images/ranking/miguel-indurain.webp"
+        "imageUrl": "/games/ranking/miguel-indurain.webp"
       },
       {
         "label": "Chris Froome",
         "value": 2013,
         "displayValue": "1ʳᵉ victoire en 2013",
-        "imageUrl": "/images/ranking/chris-froome.webp"
+        "imageUrl": "/games/ranking/chris-froome.webp"
       }
     ]
   },
@@ -411,31 +411,31 @@
         "label": "Pong",
         "value": 1972,
         "displayValue": "sorti en 1972",
-        "imageUrl": "/images/ranking/pong.webp"
+        "imageUrl": "/games/ranking/pong.webp"
       },
       {
         "label": "Pac-Man",
         "value": 1980,
         "displayValue": "sorti en 1980",
-        "imageUrl": "/images/ranking/pac-man.webp"
+        "imageUrl": "/games/ranking/pac-man.webp"
       },
       {
         "label": "Super Mario Bros.",
         "value": 1985,
         "displayValue": "sorti en 1985",
-        "imageUrl": "/images/ranking/super-mario-bros.webp"
+        "imageUrl": "/games/ranking/super-mario-bros.webp"
       },
       {
         "label": "Sonic the Hedgehog",
         "value": 1991,
         "displayValue": "sorti en 1991",
-        "imageUrl": "/images/ranking/sonic-the-hedgehog.webp"
+        "imageUrl": "/games/ranking/sonic-the-hedgehog.webp"
       },
       {
         "label": "Pokémon Rouge et Vert",
         "value": 1996,
         "displayValue": "sorti en 1996",
-        "imageUrl": "/images/ranking/pokemon-rouge-et-vert.webp"
+        "imageUrl": "/games/ranking/pokemon-rouge-et-vert.webp"
       }
     ]
   },
@@ -451,31 +451,31 @@
         "label": "Space Invaders",
         "value": 1978,
         "displayValue": "sorti en 1978",
-        "imageUrl": "/images/ranking/space-invaders.webp"
+        "imageUrl": "/games/ranking/space-invaders.webp"
       },
       {
         "label": "Donkey Kong",
         "value": 1981,
         "displayValue": "sorti en 1981",
-        "imageUrl": "/images/ranking/donkey-kong.webp"
+        "imageUrl": "/games/ranking/donkey-kong.webp"
       },
       {
         "label": "Final Fantasy",
         "value": 1987,
         "displayValue": "sorti en 1987",
-        "imageUrl": "/images/ranking/final-fantasy.webp"
+        "imageUrl": "/games/ranking/final-fantasy.webp"
       },
       {
         "label": "Doom",
         "value": 1993,
         "displayValue": "sorti en 1993",
-        "imageUrl": "/images/ranking/doom.webp"
+        "imageUrl": "/games/ranking/doom.webp"
       },
       {
         "label": "Grand Theft Auto",
         "value": 1997,
         "displayValue": "sorti en 1997",
-        "imageUrl": "/images/ranking/grand-theft-auto.webp"
+        "imageUrl": "/games/ranking/grand-theft-auto.webp"
       }
     ]
   },
@@ -491,31 +491,31 @@
         "label": "Tetris",
         "value": 1984,
         "displayValue": "sorti en 1984",
-        "imageUrl": "/images/ranking/tetris.webp"
+        "imageUrl": "/games/ranking/tetris.webp"
       },
       {
         "label": "Street Fighter II",
         "value": 1991,
         "displayValue": "sorti en 1991",
-        "imageUrl": "/images/ranking/street-fighter-ii.webp"
+        "imageUrl": "/games/ranking/street-fighter-ii.webp"
       },
       {
         "label": "Tomb Raider",
         "value": 1996,
         "displayValue": "sorti en 1996",
-        "imageUrl": "/images/ranking/tomb-raider.webp"
+        "imageUrl": "/games/ranking/tomb-raider.webp"
       },
       {
         "label": "Les Sims",
         "value": 2000,
         "displayValue": "sorti en 2000",
-        "imageUrl": "/images/ranking/les-sims.webp"
+        "imageUrl": "/games/ranking/les-sims.webp"
       },
       {
         "label": "World of Warcraft",
         "value": 2004,
         "displayValue": "sorti en 2004",
-        "imageUrl": "/images/ranking/world-of-warcraft.webp"
+        "imageUrl": "/games/ranking/world-of-warcraft.webp"
       }
     ]
   },
@@ -531,31 +531,30 @@
         "label": "Rayman",
         "value": 1995,
         "displayValue": "sorti en 1995",
-        "imageUrl": "/images/ranking/rayman.webp"
+        "imageUrl": "/games/ranking/rayman.webp"
       },
       {
         "label": "Halo",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/halo.webp"
+        "imageUrl": "/games/ranking/halo.webp"
       },
       {
         "label": "Wii Sports",
         "value": 2006,
         "displayValue": "sorti en 2006",
-        "imageUrl": "/images/ranking/wii-sports.webp"
+        "imageUrl": "/games/ranking/wii-sports.webp"
       },
       {
         "label": "Minecraft (version finale)",
         "value": 2011,
-        "displayValue": "sorti en 2011",
-        "imageUrl": "/images/ranking/minecraft.webp"
+        "displayValue": "sorti en 2011"
       },
       {
         "label": "Fortnite",
         "value": 2017,
         "displayValue": "sorti en 2017",
-        "imageUrl": "/images/ranking/fortnite.webp"
+        "imageUrl": "/games/ranking/fortnite.webp"
       }
     ]
   },
@@ -571,31 +570,31 @@
         "label": "Call of Duty",
         "value": 2003,
         "displayValue": "sorti en 2003",
-        "imageUrl": "/images/ranking/call-of-duty.webp"
+        "imageUrl": "/games/ranking/call-of-duty.webp"
       },
       {
         "label": "Assassin's Creed",
         "value": 2007,
         "displayValue": "sorti en 2007",
-        "imageUrl": "/images/ranking/assassin-s-creed.webp"
+        "imageUrl": "/games/ranking/assassin-s-creed.webp"
       },
       {
         "label": "Skyrim",
         "value": 2011,
         "displayValue": "sorti en 2011",
-        "imageUrl": "/images/ranking/skyrim.webp"
+        "imageUrl": "/games/ranking/skyrim.webp"
       },
       {
         "label": "GTA V",
         "value": 2013,
         "displayValue": "sorti en 2013",
-        "imageUrl": "/images/ranking/gta-v.webp"
+        "imageUrl": "/games/ranking/gta-v.webp"
       },
       {
         "label": "Elden Ring",
         "value": 2022,
         "displayValue": "sorti en 2022",
-        "imageUrl": "/images/ranking/elden-ring.webp"
+        "imageUrl": "/games/ranking/elden-ring.webp"
       }
     ]
   },
@@ -611,31 +610,31 @@
         "label": "Angry Birds",
         "value": 2009,
         "displayValue": "sorti en 2009",
-        "imageUrl": "/images/ranking/angry-birds.webp"
+        "imageUrl": "/games/ranking/angry-birds.webp"
       },
       {
         "label": "Candy Crush Saga",
         "value": 2012,
         "displayValue": "sorti en 2012",
-        "imageUrl": "/images/ranking/candy-crush-saga.webp"
+        "imageUrl": "/games/ranking/candy-crush-saga.webp"
       },
       {
         "label": "Rocket League",
         "value": 2015,
         "displayValue": "sorti en 2015",
-        "imageUrl": "/images/ranking/rocket-league.webp"
+        "imageUrl": "/games/ranking/rocket-league.webp"
       },
       {
         "label": "Among Us",
         "value": 2018,
         "displayValue": "sorti en 2018",
-        "imageUrl": "/images/ranking/among-us.webp"
+        "imageUrl": "/games/ranking/among-us.webp"
       },
       {
         "label": "Animal Crossing: New Horizons",
         "value": 2020,
         "displayValue": "sorti en 2020",
-        "imageUrl": "/images/ranking/animal-crossing-new-horizons.webp"
+        "imageUrl": "/games/ranking/animal-crossing-new-horizons.webp"
       }
     ]
   },
@@ -651,31 +650,31 @@
         "label": "The Legend of Zelda",
         "value": 1986,
         "displayValue": "sorti en 1986",
-        "imageUrl": "/images/ranking/the-legend-of-zelda.webp"
+        "imageUrl": "/games/ranking/the-legend-of-zelda.webp"
       },
       {
         "label": "Super Mario Kart",
         "value": 1992,
         "displayValue": "sorti en 1992",
-        "imageUrl": "/images/ranking/super-mario-kart.webp"
+        "imageUrl": "/games/ranking/super-mario-kart.webp"
       },
       {
         "label": "Crash Bandicoot",
         "value": 1996,
         "displayValue": "sorti en 1996",
-        "imageUrl": "/images/ranking/crash-bandicoot.webp"
+        "imageUrl": "/games/ranking/crash-bandicoot.webp"
       },
       {
         "label": "League of Legends",
         "value": 2009,
         "displayValue": "sorti en 2009",
-        "imageUrl": "/images/ranking/league-of-legends.webp"
+        "imageUrl": "/games/ranking/league-of-legends.webp"
       },
       {
         "label": "Overwatch",
         "value": 2016,
         "displayValue": "sorti en 2016",
-        "imageUrl": "/images/ranking/overwatch.webp"
+        "imageUrl": "/games/ranking/overwatch.webp"
       }
     ]
   },
@@ -691,31 +690,31 @@
         "label": "Prince of Persia",
         "value": 1989,
         "displayValue": "sorti en 1989",
-        "imageUrl": "/images/ranking/prince-of-persia.webp"
+        "imageUrl": "/games/ranking/prince-of-persia.webp"
       },
       {
         "label": "Mortal Kombat",
         "value": 1992,
         "displayValue": "sorti en 1992",
-        "imageUrl": "/images/ranking/mortal-kombat.webp"
+        "imageUrl": "/games/ranking/mortal-kombat.webp"
       },
       {
         "label": "Gran Turismo",
         "value": 1997,
         "displayValue": "sorti en 1997",
-        "imageUrl": "/images/ranking/gran-turismo.webp"
+        "imageUrl": "/games/ranking/gran-turismo.webp"
       },
       {
         "label": "Portal",
         "value": 2007,
         "displayValue": "sorti en 2007",
-        "imageUrl": "/images/ranking/portal.webp"
+        "imageUrl": "/games/ranking/portal.webp"
       },
       {
         "label": "The Last of Us",
         "value": 2013,
         "displayValue": "sorti en 2013",
-        "imageUrl": "/images/ranking/the-last-of-us.webp"
+        "imageUrl": "/games/ranking/the-last-of-us.webp"
       }
     ]
   },
@@ -731,31 +730,31 @@
         "label": "Game Boy",
         "value": 1989,
         "displayValue": "sortie en 1989",
-        "imageUrl": "/images/ranking/game-boy.webp"
+        "imageUrl": "/games/ranking/game-boy.webp"
       },
       {
         "label": "PlayStation",
         "value": 1994,
         "displayValue": "sortie en 1994",
-        "imageUrl": "/images/ranking/playstation.webp"
+        "imageUrl": "/games/ranking/playstation.webp"
       },
       {
         "label": "PlayStation 2",
         "value": 2000,
         "displayValue": "sortie en 2000",
-        "imageUrl": "/images/ranking/playstation-2.webp"
+        "imageUrl": "/games/ranking/playstation-2.webp"
       },
       {
         "label": "Wii",
         "value": 2006,
         "displayValue": "sortie en 2006",
-        "imageUrl": "/images/ranking/wii.webp"
+        "imageUrl": "/games/ranking/wii.webp"
       },
       {
         "label": "Nintendo Switch",
         "value": 2017,
         "displayValue": "sortie en 2017",
-        "imageUrl": "/images/ranking/nintendo-switch.webp"
+        "imageUrl": "/games/ranking/nintendo-switch.webp"
       }
     ]
   },
@@ -771,31 +770,31 @@
         "label": "NES",
         "value": 1983,
         "displayValue": "sortie en 1983",
-        "imageUrl": "/images/ranking/nes.webp"
+        "imageUrl": "/games/ranking/nes.webp"
       },
       {
         "label": "Mega Drive",
         "value": 1988,
         "displayValue": "sortie en 1988",
-        "imageUrl": "/images/ranking/mega-drive.webp"
+        "imageUrl": "/games/ranking/mega-drive.webp"
       },
       {
         "label": "Nintendo 64",
         "value": 1996,
         "displayValue": "sortie en 1996",
-        "imageUrl": "/images/ranking/nintendo-64.webp"
+        "imageUrl": "/games/ranking/nintendo-64.webp"
       },
       {
         "label": "Xbox",
         "value": 2001,
         "displayValue": "sortie en 2001",
-        "imageUrl": "/images/ranking/xbox.webp"
+        "imageUrl": "/games/ranking/xbox.webp"
       },
       {
         "label": "Nintendo DS",
         "value": 2004,
         "displayValue": "sortie en 2004",
-        "imageUrl": "/images/ranking/nintendo-ds.webp"
+        "imageUrl": "/games/ranking/nintendo-ds.webp"
       }
     ]
   },
@@ -811,31 +810,31 @@
         "label": "Blanche-Neige et les Sept Nains",
         "value": 1937,
         "displayValue": "sorti en 1937",
-        "imageUrl": "/images/ranking/blanche-neige-et-les-sept-nains.webp"
+        "imageUrl": "/games/ranking/blanche-neige-et-les-sept-nains.webp"
       },
       {
         "label": "Cendrillon",
         "value": 1950,
         "displayValue": "sorti en 1950",
-        "imageUrl": "/images/ranking/cendrillon.webp"
+        "imageUrl": "/games/ranking/cendrillon.webp"
       },
       {
         "label": "Le Livre de la jungle",
         "value": 1967,
         "displayValue": "sorti en 1967",
-        "imageUrl": "/images/ranking/le-livre-de-la-jungle.webp"
+        "imageUrl": "/games/ranking/le-livre-de-la-jungle.webp"
       },
       {
         "label": "La Petite Sirène",
         "value": 1989,
         "displayValue": "sorti en 1989",
-        "imageUrl": "/images/ranking/la-petite-sirene.webp"
+        "imageUrl": "/games/ranking/la-petite-sirene.webp"
       },
       {
         "label": "Le Roi lion",
         "value": 1994,
         "displayValue": "sorti en 1994",
-        "imageUrl": "/images/ranking/le-roi-lion.webp"
+        "imageUrl": "/games/ranking/le-roi-lion.webp"
       }
     ]
   },
@@ -851,31 +850,31 @@
         "label": "Toy Story",
         "value": 1995,
         "displayValue": "sorti en 1995",
-        "imageUrl": "/images/ranking/toy-story.webp"
+        "imageUrl": "/games/ranking/toy-story.webp"
       },
       {
         "label": "Le Monde de Nemo",
         "value": 2003,
         "displayValue": "sorti en 2003",
-        "imageUrl": "/images/ranking/le-monde-de-nemo.webp"
+        "imageUrl": "/games/ranking/le-monde-de-nemo.webp"
       },
       {
         "label": "Ratatouille",
         "value": 2007,
         "displayValue": "sorti en 2007",
-        "imageUrl": "/images/ranking/ratatouille.webp"
+        "imageUrl": "/games/ranking/ratatouille.webp"
       },
       {
         "label": "Là-haut",
         "value": 2009,
         "displayValue": "sorti en 2009",
-        "imageUrl": "/images/ranking/la-haut.webp"
+        "imageUrl": "/games/ranking/la-haut.webp"
       },
       {
         "label": "Vice-versa",
         "value": 2015,
         "displayValue": "sorti en 2015",
-        "imageUrl": "/images/ranking/vice-versa.webp"
+        "imageUrl": "/games/ranking/vice-versa.webp"
       }
     ]
   },
@@ -891,31 +890,31 @@
         "label": "Le Parrain",
         "value": 1972,
         "displayValue": "sorti en 1972",
-        "imageUrl": "/images/ranking/le-parrain.webp"
+        "imageUrl": "/games/ranking/le-parrain.webp"
       },
       {
         "label": "Les Dents de la mer",
         "value": 1975,
         "displayValue": "sorti en 1975",
-        "imageUrl": "/images/ranking/les-dents-de-la-mer.webp"
+        "imageUrl": "/games/ranking/les-dents-de-la-mer.webp"
       },
       {
         "label": "E.T. l'extra-terrestre",
         "value": 1982,
         "displayValue": "sorti en 1982",
-        "imageUrl": "/images/ranking/e-t-l-extra-terrestre.webp"
+        "imageUrl": "/games/ranking/e-t-l-extra-terrestre.webp"
       },
       {
         "label": "Retour vers le futur",
         "value": 1985,
         "displayValue": "sorti en 1985",
-        "imageUrl": "/images/ranking/retour-vers-le-futur.webp"
+        "imageUrl": "/games/ranking/retour-vers-le-futur.webp"
       },
       {
         "label": "Jurassic Park",
         "value": 1993,
         "displayValue": "sorti en 1993",
-        "imageUrl": "/images/ranking/jurassic-park.webp"
+        "imageUrl": "/games/ranking/jurassic-park.webp"
       }
     ]
   },
@@ -931,31 +930,31 @@
         "label": "Titanic",
         "value": 1997,
         "displayValue": "sorti en 1997",
-        "imageUrl": "/images/ranking/titanic.webp"
+        "imageUrl": "/games/ranking/titanic.webp"
       },
       {
         "label": "Matrix",
         "value": 1999,
         "displayValue": "sorti en 1999",
-        "imageUrl": "/images/ranking/matrix.webp"
+        "imageUrl": "/games/ranking/matrix.webp"
       },
       {
         "label": "Le Seigneur des anneaux : La Communauté de l'anneau",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/le-seigneur-des-anneaux-la-communaute-de-l-anneau.webp"
+        "imageUrl": "/games/ranking/le-seigneur-des-anneaux-la-communaute-de-l-anneau.webp"
       },
       {
         "label": "Avatar",
         "value": 2009,
         "displayValue": "sorti en 2009",
-        "imageUrl": "/images/ranking/avatar.webp"
+        "imageUrl": "/games/ranking/avatar.webp"
       },
       {
         "label": "Interstellar",
         "value": 2014,
         "displayValue": "sorti en 2014",
-        "imageUrl": "/images/ranking/interstellar.webp"
+        "imageUrl": "/games/ranking/interstellar.webp"
       }
     ]
   },
@@ -971,31 +970,31 @@
         "label": "La Grande Vadrouille",
         "value": 1966,
         "displayValue": "sorti en 1966",
-        "imageUrl": "/images/ranking/la-grande-vadrouille.webp"
+        "imageUrl": "/games/ranking/la-grande-vadrouille.webp"
       },
       {
         "label": "Les Bronzés",
         "value": 1978,
         "displayValue": "sorti en 1978",
-        "imageUrl": "/images/ranking/les-bronzes.webp"
+        "imageUrl": "/games/ranking/les-bronzes.webp"
       },
       {
         "label": "Le Dîner de cons",
         "value": 1998,
         "displayValue": "sorti en 1998",
-        "imageUrl": "/images/ranking/le-diner-de-cons.webp"
+        "imageUrl": "/games/ranking/le-diner-de-cons.webp"
       },
       {
         "label": "Le Fabuleux Destin d'Amélie Poulain",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/le-fabuleux-destin-d-amelie-poulain.webp"
+        "imageUrl": "/games/ranking/le-fabuleux-destin-d-amelie-poulain.webp"
       },
       {
         "label": "Bienvenue chez les Ch'tis",
         "value": 2008,
         "displayValue": "sorti en 2008",
-        "imageUrl": "/images/ranking/bienvenue-chez-les-ch-tis.webp"
+        "imageUrl": "/games/ranking/bienvenue-chez-les-ch-tis.webp"
       }
     ]
   },
@@ -1011,31 +1010,31 @@
         "label": "Les Visiteurs",
         "value": 1993,
         "displayValue": "sorti en 1993",
-        "imageUrl": "/images/ranking/les-visiteurs.webp"
+        "imageUrl": "/games/ranking/les-visiteurs.webp"
       },
       {
         "label": "Taxi",
         "value": 1998,
         "displayValue": "sorti en 1998",
-        "imageUrl": "/images/ranking/taxi.webp"
+        "imageUrl": "/games/ranking/taxi.webp"
       },
       {
         "label": "Astérix et Obélix : Mission Cléopâtre",
         "value": 2002,
         "displayValue": "sorti en 2002",
-        "imageUrl": "/images/ranking/asterix-et-obelix-mission-cleopatre.webp"
+        "imageUrl": "/games/ranking/asterix-et-obelix-mission-cleopatre.webp"
       },
       {
         "label": "Intouchables",
         "value": 2011,
         "displayValue": "sorti en 2011",
-        "imageUrl": "/images/ranking/intouchables.webp"
+        "imageUrl": "/games/ranking/intouchables.webp"
       },
       {
         "label": "Qu'est-ce qu'on a fait au Bon Dieu ?",
         "value": 2014,
         "displayValue": "sorti en 2014",
-        "imageUrl": "/images/ranking/qu-est-ce-qu-on-a-fait-au-bon-dieu.webp"
+        "imageUrl": "/games/ranking/qu-est-ce-qu-on-a-fait-au-bon-dieu.webp"
       }
     ]
   },
@@ -1051,31 +1050,31 @@
         "label": "Star Wars : Un nouvel espoir",
         "value": 1977,
         "displayValue": "sorti en 1977",
-        "imageUrl": "/images/ranking/star-wars-un-nouvel-espoir.webp"
+        "imageUrl": "/games/ranking/star-wars-un-nouvel-espoir.webp"
       },
       {
         "label": "Les Aventuriers de l'arche perdue",
         "value": 1981,
         "displayValue": "sorti en 1981",
-        "imageUrl": "/images/ranking/les-aventuriers-de-l-arche-perdue.webp"
+        "imageUrl": "/games/ranking/les-aventuriers-de-l-arche-perdue.webp"
       },
       {
         "label": "Harry Potter à l'école des sorciers",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/harry-potter-a-l-ecole-des-sorciers.webp"
+        "imageUrl": "/games/ranking/harry-potter-a-l-ecole-des-sorciers.webp"
       },
       {
         "label": "Pirates des Caraïbes : La Malédiction du Black Pearl",
         "value": 2003,
         "displayValue": "sorti en 2003",
-        "imageUrl": "/images/ranking/pirates-des-caraibes-la-malediction-du-black-pearl.webp"
+        "imageUrl": "/games/ranking/pirates-des-caraibes-la-malediction-du-black-pearl.webp"
       },
       {
         "label": "Avengers",
         "value": 2012,
         "displayValue": "sorti en 2012",
-        "imageUrl": "/images/ranking/avengers.webp"
+        "imageUrl": "/games/ranking/avengers.webp"
       }
     ]
   },
@@ -1091,31 +1090,31 @@
         "label": "Sean Connery",
         "value": 1962,
         "displayValue": "1ᵉʳ Bond en 1962",
-        "imageUrl": "/images/ranking/sean-connery.webp"
+        "imageUrl": "/games/ranking/sean-connery.webp"
       },
       {
         "label": "Roger Moore",
         "value": 1973,
         "displayValue": "1ᵉʳ Bond en 1973",
-        "imageUrl": "/images/ranking/roger-moore.webp"
+        "imageUrl": "/games/ranking/roger-moore.webp"
       },
       {
         "label": "Timothy Dalton",
         "value": 1987,
         "displayValue": "1ᵉʳ Bond en 1987",
-        "imageUrl": "/images/ranking/timothy-dalton.webp"
+        "imageUrl": "/games/ranking/timothy-dalton.webp"
       },
       {
         "label": "Pierce Brosnan",
         "value": 1995,
         "displayValue": "1ᵉʳ Bond en 1995",
-        "imageUrl": "/images/ranking/pierce-brosnan.webp"
+        "imageUrl": "/games/ranking/pierce-brosnan.webp"
       },
       {
         "label": "Daniel Craig",
         "value": 2006,
         "displayValue": "1ᵉʳ Bond en 2006",
-        "imageUrl": "/images/ranking/daniel-craig.webp"
+        "imageUrl": "/games/ranking/daniel-craig.webp"
       }
     ]
   },
@@ -1131,31 +1130,31 @@
         "label": "Akira",
         "value": 1988,
         "displayValue": "sorti en 1988",
-        "imageUrl": "/images/ranking/akira.webp"
+        "imageUrl": "/games/ranking/akira.webp"
       },
       {
         "label": "Princesse Mononoké",
         "value": 1997,
         "displayValue": "sorti en 1997",
-        "imageUrl": "/images/ranking/princesse-mononoke.webp"
+        "imageUrl": "/games/ranking/princesse-mononoke.webp"
       },
       {
         "label": "Shrek",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/shrek.webp"
+        "imageUrl": "/games/ranking/shrek.webp"
       },
       {
         "label": "Moi, moche et méchant",
         "value": 2010,
         "displayValue": "sorti en 2010",
-        "imageUrl": "/images/ranking/moi-moche-et-mechant.webp"
+        "imageUrl": "/games/ranking/moi-moche-et-mechant.webp"
       },
       {
         "label": "Spider-Man : New Generation",
         "value": 2018,
         "displayValue": "sorti en 2018",
-        "imageUrl": "/images/ranking/spider-man-new-generation.webp"
+        "imageUrl": "/games/ranking/spider-man-new-generation.webp"
       }
     ]
   },
@@ -1171,31 +1170,31 @@
         "label": "Superman",
         "value": 1978,
         "displayValue": "sorti en 1978",
-        "imageUrl": "/images/ranking/superman.webp"
+        "imageUrl": "/games/ranking/superman.webp"
       },
       {
         "label": "Batman (Tim Burton)",
         "value": 1989,
         "displayValue": "sorti en 1989",
-        "imageUrl": "/images/ranking/batman.webp"
+        "imageUrl": "/games/ranking/batman.webp"
       },
       {
         "label": "Spider-Man (Sam Raimi)",
         "value": 2002,
         "displayValue": "sorti en 2002",
-        "imageUrl": "/images/ranking/spider-man.webp"
+        "imageUrl": "/games/ranking/spider-man.webp"
       },
       {
         "label": "The Dark Knight",
         "value": 2008,
         "displayValue": "sorti en 2008",
-        "imageUrl": "/images/ranking/the-dark-knight.webp"
+        "imageUrl": "/games/ranking/the-dark-knight.webp"
       },
       {
         "label": "Black Panther",
         "value": 2018,
         "displayValue": "sorti en 2018",
-        "imageUrl": "/images/ranking/black-panther.webp"
+        "imageUrl": "/games/ranking/black-panther.webp"
       }
     ]
   },
@@ -1211,31 +1210,31 @@
         "label": "Imprimerie de Gutenberg",
         "value": 1450,
         "displayValue": "en vers 1450",
-        "imageUrl": "/images/ranking/imprimerie-de-gutenberg.webp"
+        "imageUrl": "/games/ranking/imprimerie-de-gutenberg.webp"
       },
       {
         "label": "Premier vol en montgolfière",
         "value": 1783,
         "displayValue": "en 1783",
-        "imageUrl": "/images/ranking/premier-vol-en-montgolfiere.webp"
+        "imageUrl": "/games/ranking/premier-vol-en-montgolfiere.webp"
       },
       {
         "label": "Invention du téléphone",
         "value": 1876,
         "displayValue": "en 1876",
-        "imageUrl": "/images/ranking/invention-du-telephone.webp"
+        "imageUrl": "/games/ranking/invention-du-telephone.webp"
       },
       {
         "label": "Premier vol en avion des frères Wright",
         "value": 1903,
         "displayValue": "en 1903",
-        "imageUrl": "/images/ranking/premier-vol-en-avion-des-freres-wright.webp"
+        "imageUrl": "/games/ranking/premier-vol-en-avion-des-freres-wright.webp"
       },
       {
         "label": "Premier pas sur la Lune",
         "value": 1969,
         "displayValue": "en 1969",
-        "imageUrl": "/images/ranking/premier-pas-sur-la-lune.webp"
+        "imageUrl": "/games/ranking/premier-pas-sur-la-lune.webp"
       }
     ]
   },
@@ -1251,31 +1250,31 @@
         "label": "Pyramide de Khéops",
         "value": -2560,
         "displayValue": "achevé vers 2560 av. J.-C.",
-        "imageUrl": "/images/ranking/pyramide-de-kheops.webp"
+        "imageUrl": "/games/ranking/pyramide-de-kheops.webp"
       },
       {
         "label": "Colisée",
         "value": 80,
         "displayValue": "achevé en 80",
-        "imageUrl": "/images/ranking/colisee.webp"
+        "imageUrl": "/games/ranking/colisee.webp"
       },
       {
         "label": "Taj Mahal",
         "value": 1653,
         "displayValue": "achevé vers 1653",
-        "imageUrl": "/images/ranking/taj-mahal.webp"
+        "imageUrl": "/games/ranking/taj-mahal.webp"
       },
       {
         "label": "Tour Eiffel",
         "value": 1889,
         "displayValue": "achevé en 1889",
-        "imageUrl": "/images/ranking/tour-eiffel.webp"
+        "imageUrl": "/games/ranking/tour-eiffel.webp"
       },
       {
         "label": "Burj Khalifa",
         "value": 2010,
         "displayValue": "achevé en 2010",
-        "imageUrl": "/images/ranking/burj-khalifa.webp"
+        "imageUrl": "/games/ranking/burj-khalifa.webp"
       }
     ]
   },
@@ -1291,31 +1290,31 @@
         "label": "Jules César",
         "value": -100,
         "displayValue": "né en 100 av. J.-C.",
-        "imageUrl": "/images/ranking/jules-cesar.webp"
+        "imageUrl": "/games/ranking/jules-cesar.webp"
       },
       {
         "label": "Jeanne d'Arc",
         "value": 1412,
         "displayValue": "né vers 1412",
-        "imageUrl": "/images/ranking/jeanne-d-arc.webp"
+        "imageUrl": "/games/ranking/jeanne-d-arc.webp"
       },
       {
         "label": "Louis XIV",
         "value": 1638,
         "displayValue": "né en 1638",
-        "imageUrl": "/images/ranking/louis-xiv.webp"
+        "imageUrl": "/games/ranking/louis-xiv.webp"
       },
       {
         "label": "Napoléon Bonaparte",
         "value": 1769,
         "displayValue": "né en 1769",
-        "imageUrl": "/images/ranking/napoleon-bonaparte.webp"
+        "imageUrl": "/games/ranking/napoleon-bonaparte.webp"
       },
       {
         "label": "Charles de Gaulle",
         "value": 1890,
         "displayValue": "né en 1890",
-        "imageUrl": "/images/ranking/charles-de-gaulle.webp"
+        "imageUrl": "/games/ranking/charles-de-gaulle.webp"
       }
     ]
   },
@@ -1331,31 +1330,31 @@
         "label": "Bataille d'Alésia",
         "value": -52,
         "displayValue": "en 52 av. J.-C.",
-        "imageUrl": "/images/ranking/bataille-d-alesia.webp"
+        "imageUrl": "/games/ranking/bataille-d-alesia.webp"
       },
       {
         "label": "Bataille de Marignan",
         "value": 1515,
         "displayValue": "en 1515",
-        "imageUrl": "/images/ranking/bataille-de-marignan.webp"
+        "imageUrl": "/games/ranking/bataille-de-marignan.webp"
       },
       {
         "label": "Prise de la Bastille",
         "value": 1789,
         "displayValue": "en 1789",
-        "imageUrl": "/images/ranking/prise-de-la-bastille.webp"
+        "imageUrl": "/games/ranking/prise-de-la-bastille.webp"
       },
       {
         "label": "Armistice de la Première Guerre mondiale",
         "value": 1918,
         "displayValue": "en 1918",
-        "imageUrl": "/images/ranking/armistice-de-la-premiere-guerre-mondiale.webp"
+        "imageUrl": "/games/ranking/armistice-de-la-premiere-guerre-mondiale.webp"
       },
       {
         "label": "Mai 68",
         "value": 1968,
         "displayValue": "en 1968",
-        "imageUrl": "/images/ranking/mai-68.webp"
+        "imageUrl": "/games/ranking/mai-68.webp"
       }
     ]
   },
@@ -1371,31 +1370,31 @@
         "label": "Walkman",
         "value": 1979,
         "displayValue": "sorti en 1979",
-        "imageUrl": "/images/ranking/walkman.webp"
+        "imageUrl": "/games/ranking/walkman.webp"
       },
       {
         "label": "CD audio",
         "value": 1982,
         "displayValue": "sorti en 1982",
-        "imageUrl": "/images/ranking/cd-audio.webp"
+        "imageUrl": "/games/ranking/cd-audio.webp"
       },
       {
         "label": "iPod",
         "value": 2001,
         "displayValue": "sorti en 2001",
-        "imageUrl": "/images/ranking/ipod.webp"
+        "imageUrl": "/games/ranking/ipod.webp"
       },
       {
         "label": "YouTube",
         "value": 2005,
         "displayValue": "sorti en 2005",
-        "imageUrl": "/images/ranking/youtube.webp"
+        "imageUrl": "/games/ranking/youtube.webp"
       },
       {
         "label": "iPhone",
         "value": 2007,
         "displayValue": "sorti en 2007",
-        "imageUrl": "/images/ranking/iphone.webp"
+        "imageUrl": "/games/ranking/iphone.webp"
       }
     ]
   },
@@ -1411,31 +1410,31 @@
         "label": "MSN Messenger",
         "value": 1999,
         "displayValue": "créé en 1999",
-        "imageUrl": "/images/ranking/msn-messenger.webp"
+        "imageUrl": "/games/ranking/msn-messenger.webp"
       },
       {
         "label": "Facebook",
         "value": 2004,
         "displayValue": "créé en 2004",
-        "imageUrl": "/images/ranking/facebook.webp"
+        "imageUrl": "/games/ranking/facebook.webp"
       },
       {
         "label": "Twitter",
         "value": 2006,
         "displayValue": "créé en 2006",
-        "imageUrl": "/images/ranking/twitter.webp"
+        "imageUrl": "/games/ranking/twitter.webp"
       },
       {
         "label": "Instagram",
         "value": 2010,
         "displayValue": "créé en 2010",
-        "imageUrl": "/images/ranking/instagram.webp"
+        "imageUrl": "/games/ranking/instagram.webp"
       },
       {
         "label": "TikTok",
         "value": 2016,
         "displayValue": "créé en 2016",
-        "imageUrl": "/images/ranking/tiktok.webp"
+        "imageUrl": "/games/ranking/tiktok.webp"
       }
     ]
   },
@@ -1451,31 +1450,31 @@
         "label": "Abbey Road – The Beatles",
         "value": 1969,
         "displayValue": "sorti en 1969",
-        "imageUrl": "/images/ranking/abbey-road-the-beatles.webp"
+        "imageUrl": "/games/ranking/abbey-road-the-beatles.webp"
       },
       {
         "label": "Thriller – Michael Jackson",
         "value": 1982,
         "displayValue": "sorti en 1982",
-        "imageUrl": "/images/ranking/thriller-michael-jackson.webp"
+        "imageUrl": "/games/ranking/thriller-michael-jackson.webp"
       },
       {
         "label": "Nevermind – Nirvana",
         "value": 1991,
         "displayValue": "sorti en 1991",
-        "imageUrl": "/images/ranking/nevermind-nirvana.webp"
+        "imageUrl": "/games/ranking/nevermind-nirvana.webp"
       },
       {
         "label": "Back to Black – Amy Winehouse",
         "value": 2006,
         "displayValue": "sorti en 2006",
-        "imageUrl": "/images/ranking/back-to-black-amy-winehouse.webp"
+        "imageUrl": "/games/ranking/back-to-black-amy-winehouse.webp"
       },
       {
         "label": "Racine carrée – Stromae",
         "value": 2013,
         "displayValue": "sorti en 2013",
-        "imageUrl": "/images/ranking/racine-carree-stromae.webp"
+        "imageUrl": "/games/ranking/racine-carree-stromae.webp"
       }
     ]
   },
@@ -1491,31 +1490,31 @@
         "label": "Mercure",
         "value": 58,
         "displayValue": "58 millions de km du Soleil",
-        "imageUrl": "/images/ranking/mercure.webp"
+        "imageUrl": "/games/ranking/mercure.webp"
       },
       {
         "label": "Vénus",
         "value": 108,
         "displayValue": "108 millions de km du Soleil",
-        "imageUrl": "/images/ranking/venus.webp"
+        "imageUrl": "/games/ranking/venus.webp"
       },
       {
         "label": "Terre",
         "value": 150,
         "displayValue": "150 millions de km du Soleil",
-        "imageUrl": "/images/ranking/terre.webp"
+        "imageUrl": "/games/ranking/terre.webp"
       },
       {
         "label": "Mars",
         "value": 228,
         "displayValue": "228 millions de km du Soleil",
-        "imageUrl": "/images/ranking/mars.webp"
+        "imageUrl": "/games/ranking/mars.webp"
       },
       {
         "label": "Jupiter",
         "value": 778,
         "displayValue": "778 millions de km du Soleil",
-        "imageUrl": "/images/ranking/jupiter.webp"
+        "imageUrl": "/games/ranking/jupiter.webp"
       }
     ]
   },
@@ -1531,31 +1530,31 @@
         "label": "Chat",
         "value": 4,
         "displayValue": "4 kg",
-        "imageUrl": "/images/ranking/chat.webp"
+        "imageUrl": "/games/ranking/chat.webp"
       },
       {
         "label": "Loup",
         "value": 40,
         "displayValue": "40 kg",
-        "imageUrl": "/images/ranking/loup.webp"
+        "imageUrl": "/games/ranking/loup.webp"
       },
       {
         "label": "Lion",
         "value": 190,
         "displayValue": "190 kg",
-        "imageUrl": "/images/ranking/lion.webp"
+        "imageUrl": "/games/ranking/lion.webp"
       },
       {
         "label": "Ours polaire",
         "value": 450,
         "displayValue": "450 kg",
-        "imageUrl": "/images/ranking/ours-polaire.webp"
+        "imageUrl": "/games/ranking/ours-polaire.webp"
       },
       {
         "label": "Girafe",
         "value": 1200,
         "displayValue": "1 200 kg",
-        "imageUrl": "/images/ranking/girafe.webp"
+        "imageUrl": "/games/ranking/girafe.webp"
       }
     ]
   },
@@ -1571,31 +1570,31 @@
         "label": "Dordogne",
         "value": 483,
         "displayValue": "483 km",
-        "imageUrl": "/images/ranking/dordogne.webp"
+        "imageUrl": "/games/ranking/dordogne.webp"
       },
       {
         "label": "Garonne",
         "value": 529,
         "displayValue": "529 km",
-        "imageUrl": "/images/ranking/garonne.webp"
+        "imageUrl": "/games/ranking/garonne.webp"
       },
       {
         "label": "Seine",
         "value": 777,
         "displayValue": "777 km",
-        "imageUrl": "/images/ranking/seine.webp"
+        "imageUrl": "/games/ranking/seine.webp"
       },
       {
         "label": "Rhône",
         "value": 812,
         "displayValue": "812 km",
-        "imageUrl": "/images/ranking/rhone.webp"
+        "imageUrl": "/games/ranking/rhone.webp"
       },
       {
         "label": "Loire",
         "value": 1006,
         "displayValue": "1 006 km",
-        "imageUrl": "/images/ranking/loire.webp"
+        "imageUrl": "/games/ranking/loire.webp"
       }
     ]
   }

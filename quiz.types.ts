@@ -266,7 +266,7 @@ export function buildRound(pool: Question[], opts: RoundOptions = {}): Question[
 }
 
 // ============================================================
-// Score Carte de France
+// Distance Carte de France (barème : packages/shared/scoring.ts)
 // ============================================================
 
 /** Distance en km entre deux points GPS (formule de haversine) */
@@ -281,6 +281,3 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-export function mapScore(km:number):number {
-  return km<=10?4:km<=50?3:km<=100?2:km<=150?1:0;
-}

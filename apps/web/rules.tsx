@@ -1,6 +1,18 @@
 import {useState} from 'react';
 import {GameMark} from './symbols';
 import {labels} from '../../packages/shared/match';
+import {familyOf} from '../../packages/shared/scoring';
+
+/** Résumé du barème de docs/points.md pour chaque jeu. */
+function scoreRule(game:(typeof modes)[number]['game']){
+ if(game==='reflex')return 'Premier T : le plus rapide est classé premier. Dernier clic : le dernier à cliquer avant la fin est classé premier. Jusqu’à 10 points.';
+ if(game==='petitBac')return 'Le plus de cases validées est classé premier, le plus rapide départage les égalités. Jusqu’à 10 points.';
+ switch(familyOf(game,false)){
+  case 'speed':return 'Jeu de rapidité : les bonnes réponses sont classées de la plus rapide à la plus lente, avec un bonus ×1,2 augmenté par la difficulté (jusqu’à 15 points).'+(game==='trueFalse'?' Une erreur ou une absence de réponse coûte 1 point.':' 0 pour une erreur.');
+  case 'precision':return 'Jeu de précision : le plus précis est classé premier, le plus rapide départage les égalités. Jusqu’à 10 points.';
+  default:return 'Le maître du jeu valide les réponses à la fin, puis les bonnes réponses sont classées de la plus rapide à la plus lente. Jusqu’à 10 points ; 0 pour une erreur.';
+ }
+}
 
 export const modes=[
  {game:'trueFalse',description:'Choisis si une affirmation est vraie ou fausse avant la fin du chrono.'},
@@ -16,7 +28,7 @@ export const modes=[
  {game:'logic',description:'Résous une énigme de logique, parfois accompagnée d’une image.'},
  {game:'animal',description:'Observe la photo et retrouve le bon animal.'},
  {game:'blurPhoto',description:'Devine la personnalité derrière une photo floue.'},
- {game:'logo',description:'Retrouve la marque malgré les éléments manquants de son logo.'},
+ {game:'logo',description:'Retrouve la marque malgré la partie cachée de son logo, puis écris son nom.'},
  {game:'angle',description:'Crée à l’œil l’angle demandé en faisant glisser le repère sur le cercle.'},
  {game:'reflex',description:'Appuie le plus vite possible sur la touche demandée, ou sois le dernier à cliquer selon le défi.'},
  {game:'color',description:'Utilise le sélecteur pour reproduire la couleur affichée.'},
@@ -28,14 +40,14 @@ export function Rules({onPlay}:{onPlay:()=>void}){
  const {game,description}=modes[Math.max(0,selected)];
  return <section className={'rules-book'+(selected<0?' rules-overview':'')}>
   <header><h1>Les règles du jeu</h1><button className="primary-action" onClick={onPlay}>Jouer →</button></header>
-  <p className="rules-summary">Crée ou rejoins un salon. Quand tout le monde est prêt, l’hôte lance les <strong>20 questions</strong>. Réponds vite : le maximum est de 10 points et baisse avec le temps. À la fin, découvrez ensemble les réponses et les scores.</p>
+  <p className="rules-summary">Crée ou rejoins un salon. Quand tout le monde est prêt, l’hôte lance les <strong>20 questions</strong>. À chaque question, les bonnes réponses sont classées : le premier marque 10 points (jusqu’à 15 dans les jeux de rapidité), puis les points baissent selon la place. À la fin, découvrez ensemble les réponses et les scores.</p>
   <div className="rules-games">
    <div className="rules-picker"><h2>Les jeux</h2>
     <select aria-label="Choisir une règle" value={selected} onChange={event=>select(Number(event.target.value))}><option value={-1}>Déroulement de la partie</option>{modes.map(({game},i)=><option key={game} value={i}>{labels[game]}</option>)}</select>
     <div className="rules-options">{modes.map(({game},i)=><button type="button" key={game} aria-pressed={i===Math.max(0,selected)} onClick={()=>select(i)}><GameMark game={game}/>{labels[game]}</button>)}</div>
    </div>
    <article aria-live="polite" className="rule-detail"><GameMark game={game}/><h2>{labels[game]}</h2><p>{description}</p>
-    <p className="rule-score">{game==='reflex'?'Premier T : réponds immédiatement. Dernier clic : attends le bon moment avant la fin du chrono.':game==='map'||game==='angle'||game==='color'||game==='memory'||game==='petitBac'?'Jusqu’à 10 points selon la précision et la rapidité.':'Jusqu’à 10 points pour une bonne réponse rapide ; 0 pour une erreur.'}</p>
+    <p className="rule-score">{scoreRule(game)}</p>
    </article>
   </div>
  </section>;

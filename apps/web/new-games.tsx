@@ -14,7 +14,7 @@ export function Bac({letter,send,save,storageKey}:{letter:string,send:(s:string)
   return ()=>clearTimeout(timer);
  },[words,storageKey]);
  return <form className="bac-game" onSubmit={event=>{event.preventDefault();send(JSON.stringify(words))}}>
-  <p>Un mot commençant par <strong>{letter}</strong> dans chaque catégorie. Chaque case validée vaut 1 point, soit 8 points pour une grille complète. Ta grille est sauvegardée pendant la saisie.</p>
+  <p>Un mot commençant par <strong>{letter}</strong> dans chaque catégorie. Celui qui a le plus de cases validées est classé premier ; à égalité, le plus rapide passe devant. Ta grille est sauvegardée pendant la saisie.</p>
   <div className="bac-grid">{PETIT_BAC_CATEGORIES.map((label,i)=><label key={label}>{label}<input maxLength={80} value={words[i]} onChange={event=>setWords(words.map((word,j)=>j===i?event.target.value:word))} placeholder={`${label} en ${letter}`}/></label>)}</div>
   <button className="primary-action" disabled={!words.some(word=>word.trim())}>Remettre ma grille →</button>
  </form>;
@@ -42,6 +42,6 @@ export function MapGame({send}:{send:(value:string)=>void}){
    <image href="/games/france.svg" width="320" height="300"/>{pin&&<><circle cx={pin.x} cy={pin.y} r="11" fill="rgb(255 255 255 / .35)"/><circle cx={pin.x} cy={pin.y} r="6" fill="#ff668e" stroke="#fff" strokeWidth="2"/></>}
   </svg></div>
   <div className="map-footer"><span className="pin-status">{pin?'Repère placé':'Clique sur la carte pour choisir un point'}</span><button className="primary-action" disabled={!pin} onClick={submit}>Valider ma position →</button></div>
-  <p className="map-scale">La précision et la rapidité comptent toutes les deux : jusqu’à 10 points.</p>
+  <p className="map-scale">Le plus proche est classé premier, le plus rapide départage les égalités. Au-delà de 150 km : 0 point.</p>
  </div>;
 }

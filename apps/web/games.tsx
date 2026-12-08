@@ -21,8 +21,9 @@ function Answer({q,send}:Props){
 
 function Ranking({q,send}:Props){
  const [order,setOrder]=useState(q.choices??[]);
+ const hasImages=Object.keys(q.choiceImages??{}).length>0;
  function move(i:number,j:number){const next=[...order];[next[i],next[j]]=[next[j],next[i]];setOrder(next)}
- return <div className="ranking-game"><p>Place les éléments dans le bon ordre avec les flèches.</p><ol>{order.map((label,i)=><li key={label}><span className="rank-number">{i+1}</span><img className="rank-image" src={q.choiceImages?.[label]||'/games/ranking-placeholder.svg'} alt="" /><span className="rank-label">{label}</span><div className="rank-controls"><button type="button" aria-label={'Monter '+label} disabled={!i} onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label={'Descendre '+label} disabled={i===order.length-1} onClick={()=>move(i,i+1)}>↓</button></div></li>)}</ol><button className="primary-action" onClick={()=>send(order.join(' → '))}>Valider le classement →</button></div>;
+ return <div className="ranking-game"><p>Place les éléments dans le bon ordre avec les flèches.</p><ol>{order.map((label,i)=><li key={label}><span className="rank-number">{i+1}</span>{q.choiceImages?.[label]?<img className="rank-image" src={q.choiceImages[label]} alt="" />:hasImages&&<span className="rank-image is-empty" aria-hidden="true"/>}<span className="rank-label">{label}</span><div className="rank-controls"><button type="button" aria-label={'Monter '+label} disabled={!i} onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label={'Descendre '+label} disabled={i===order.length-1} onClick={()=>move(i,i+1)}>↓</button></div></li>)}</ol><button className="primary-action" onClick={()=>send(order.join(' → '))}>Valider le classement →</button></div>;
 }
 function Angle({q,send}:Props){
  const [value,setValue]=useState<number|null>(null);

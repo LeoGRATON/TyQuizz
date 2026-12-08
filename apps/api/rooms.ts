@@ -3,22 +3,22 @@ import {randomBytes,randomUUID,randomInt} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
 import type {Playable} from '../../packages/shared/quiz';
 import type {Challenge,Mark,Player,Sheet,Snapshot} from '../../packages/shared/match';
-import {PETIT_BAC_CATEGORIES,haversineKm,mapScore} from '../../packages/shared/quiz';
+import {PETIT_BAC_CATEGORIES,haversineKm} from '../../packages/shared/quiz';
+import {MAP_MAX_KM,TRUE_FALSE_PENALTY,coefFor,familyOf,rankPoints} from '../../packages/shared/scoring';
 import {initializeApp,getApps} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 declare module 'fastify' {
  interface FastifyRequest {firebaseUid?:string;firebaseName?:string;firebaseEmail?:string}
 }
 const durations={flag:30,petitBac:60,map:30,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:12,color:30,memory:15};
-type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,public:Challenge,solution:string,accept:(s:string)=>boolean,marks:Map<string,Mark>};
+type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
 type Room={admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
 type Identity={uid:string,name?:string,email?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
 function normalize(s:string){return s.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ')}
-export const mapPoints=mapScore;
 function turn(q:Playable):Turn {
  let title:string,solution:string,choices:string[]|undefined,clues:string[]|undefined,aliases:string[]=[];
- let judge:Turn['accept']|undefined;
+ let judge:Turn['accept']|undefined,placed:Turn['placed'];
  let image:string|undefined,picture:string|undefined,detail:string|undefined,letter:string|undefined,context:string|undefined,choiceImages:Record<string,string>|undefined;
  switch(q.game){
  case 'petitBac':letter=q.letter;title='Petit bac · Lettre '+letter;solution='Un mot de la bonne catégorie commençant par '+letter;break;
@@ -37,30 +37,36 @@ function turn(q:Playable):Turn {
  case 'whoAmI':title='Qui suis-je ?';solution=q.answer;aliases=q.aliases??[];clues=q.clues;break;
  case 'rebus':title=(q.kind==='mot'?'Quel mot':q.kind==='expression'?'Quelle expression':'Quelle citation')+' se cache derrière ce rébus ?';solution=q.answer;picture=q.imageUrl;detail=q.decomposition;break;
  case 'ranking':{
- title=q.title;choices=q.items.map(x=>x.label);choiceImages=Object.fromEntries(q.items.map(item=>[item.label,item.imageUrl||'/games/ranking-placeholder.svg']));
+ title=q.title;choices=q.items.map(x=>x.label);choiceImages=Object.fromEntries(q.items.filter(item=>item.imageUrl).map(item=>[item.label,item.imageUrl!]));
  for(let i=choices.length-1;i>0;i--){const j=randomInt(i+1);[choices[i],choices[j]]=[choices[j],choices[i]]}
  const sorted=[...q.items].sort((a,b)=>q.order==='asc'?a.value-b.value:b.value-a.value);
  solution=sorted.map(x=>x.label).join(' → ');
  const values=new Map(q.items.map(x=>[x.label,x.value]));
- judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);break}
+ judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);
+ placed=s=>s.split(' → ').filter((label,i)=>values.get(label)===sorted[i]?.value).length/sorted.length;break}
  }
- return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:undefined},solution,marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
+ return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:undefined},solution,placed,coef:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
 }
 function duration(r:Room){return durations[r.turns[r.index].public.game]*1000}
 function advance(r:Room,start:number){const t=r.turns[r.index];for(const [id,m] of t.drafts)if(!t.marks.has(id))t.marks.set(id,m);if(r.index+1===r.turns.length){r.phase='review';r.reviewIndex=0}else {r.index++;r.start=start+(r.turns[r.index].public.game==='reflex'?1500:0)}}
 function tick(r:Room,now:number){while(r.phase==='playing'&&now>=r.start+duration(r))advance(r,r.start+duration(r))}
-export function timePoints(elapsed:number,durationMs:number){return Math.max(1,Math.round(10*Math.pow(Math.max(0,1-elapsed/durationMs),1.45)))}
-function sheet(t:Turn):Sheet {
- const marks:Sheet['marks']={};
- const maxElapsed=durations[t.public.game]*1000;
- const last=Math.max(...[...t.marks.values()].filter(m=>m.correct).map(m=>m.elapsed),0);
- const first=Math.min(...[...t.marks.values()].filter(m=>m.correct).map(m=>m.elapsed),Infinity);
- for(const [id,m] of [...t.marks].sort((a,b)=>a[1].elapsed-b[1].elapsed)){
-  let quality=m.quality??(m.cells?m.cells.filter(cell=>cell.correct).length/8:m.distanceKm!==undefined?mapPoints(m.distanceKm)/4:m.correct?1:0);
-  let points=Math.round(timePoints(m.elapsed,maxElapsed)*quality);
-  if(t.public.reflexMode==='firstKey'&&m.correct&&m.elapsed!==first)points=Math.min(points,Math.max(0,timePoints(first,maxElapsed)-1));
-  if(t.public.reflexMode==='lastClick')points=m.correct?Math.min(10,Math.max(1,Math.round(10*m.elapsed/maxElapsed))+(m.elapsed===last?3:0)):0;
-  marks[id]={...m,points};
+/** Barème : docs/points.md. Chaque question classe les bonnes réponses entre elles. */
+function sheet(t:Turn,players:string[]):Sheet {
+ const marks:Sheet['marks']={},trueFalse=t.public.game==='trueFalse',lastClick=t.public.reflexMode==='lastClick';
+ const entries=players.map(id=>{
+  const m=t.marks.get(id);
+  if(!m)return {id,scores:false,score:0,time:0};
+  // Critère principal : cases validées, distance, précision, ou simplement bonne réponse.
+  const score=m.cells?m.cells.filter(cell=>cell.correct).length:m.distanceKm!==undefined?-m.distanceKm:m.quality??(m.correct?1:0);
+  const scores=m.cells||m.quality!==undefined?score>0:m.correct;
+  // Départage au plus rapide ; au « dernier clic », c'est le plus tardif qui gagne.
+  return {id,scores,score,time:lastClick?-m.elapsed:m.elapsed};
+ });
+ const points=rankPoints(entries,players.length,t.coef,trueFalse?TRUE_FALSE_PENALTY:0);
+ for(const id of players){
+  const m=t.marks.get(id);
+  if(m)marks[id]={...m,points:points[id]};
+  else if(trueFalse)marks[id]={value:'',correct:false,elapsed:durations.trueFalse*1000,points:TRUE_FALSE_PENALTY};
  }
  return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex'].includes(t.public.game),map:t.map,flag:t.public.image,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,marks};
 }
@@ -148,6 +154,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     if(t.public.reflexMode==='firstKey'&&value!==t.public.key||t.public.reflexMode==='lastClick'&&value!=='clic')fail('Action de réflexe invalide.');
     mark.correct=true;
    }
+   if(!skipped&&t.placed)mark.quality=t.placed(value);
    if(action==='draft'&&!t.public.letter)fail('Brouillon indisponible.');
    if(action==='draft'&&!value)fail('Brouillon invalide.');
    if(!skipped&&t.public.letter){
@@ -159,7 +166,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     const coords=value.split(',').map(Number);
     if(coords.length!==2||!coords.every(Number.isFinite)||coords[0]<41||coords[0]>52||coords[1]<-6||coords[1]>11)fail('Position invalide.');
     const km=haversineKm(coords[0],coords[1],t.map.lat,t.map.lng);
-    mark.distanceKm=km;mark.correct=mapPoints(km)>0;mark.value=value;
+    mark.distanceKm=km;mark.correct=km<=MAP_MAX_KM;mark.value=value;
    }
    if(action==='draft')t.drafts.set(player.id,mark);else t.marks.set(player.id,mark);
    if(t.marks.size===r.players.size&&t.public.reflexMode!=='lastClick')advance(r,now);
@@ -174,7 +181,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    r.turns=pool.map(turn);r.index=0;r.reviewIndex=0;r.round++;r.phase='playing';r.start=Date.now()+(r.turns[0].public.game==='reflex'?1500:0);
   }else if(action==='next'){if(r.phase!=='review')fail('Correction indisponible.');if(r.reviewIndex+1===r.turns.length){
     r.phase='published';
-    const sheets=r.turns.map(sheet);
+    const ids=[...r.players.values()].map(p=>p.id),sheets=r.turns.map(t=>sheet(t,ids));
     const scores=new Map([...r.players.values()].map(p=>[p.id,sheets.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
     const first=Math.max(...scores.values()),last=Math.min(...scores.values());
     for(const [key,p] of r.players){
@@ -194,7 +201,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    state.question={...t.public,elapsed:Date.now()-r.start,clues:state.answered?t.public.clues:t.public.clues?.slice(0,1+Math.floor(elapsed/9000))};
   }
   if(r.phase==='review'||r.phase==='published'){
-   const allSheets=r.turns.map(sheet);
+   const ids=state.players.map(p=>p.id),allSheets=r.turns.map(t=>sheet(t,ids));
    state.scores=Object.fromEntries(state.players.map(p=>[p.id,allSheets.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
    if(r.phase==='review'){state.reviewIndex=r.reviewIndex;state.review=allSheets[r.reviewIndex]}
   }

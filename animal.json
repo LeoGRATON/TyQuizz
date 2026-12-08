@@ -1,0 +1,5 @@
+[
+ {"id":"animal-001","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chien","imageUrl":"/games/animal-dog.jpg"},
+ {"id":"animal-002","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chat","imageUrl":"/games/animal-cat.jpg"},
+ {"id":"animal-003","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Éléphant","imageUrl":"/games/animal-elephant.jpg"}
+]

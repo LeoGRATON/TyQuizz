@@ -1,0 +1,4 @@
+[
+ {"id":"blur-001","game":"blurPhoto","difficulty":2,"answer":"Albert Einstein","aliases":["Einstein"],"imageUrl":"/games/person-einstein.jpg","blurPx":5,"imageCredit":"NobelPrize.org"},
+ {"id":"blur-002","game":"blurPhoto","difficulty":2,"answer":"Marie Curie","aliases":["Curie","Maria Skłodowska-Curie"],"imageUrl":"/games/person-curie.jpg","blurPx":4,"imageCredit":"Portrait historique de Marie Curie"}
+]

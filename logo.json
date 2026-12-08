@@ -1,0 +1,5 @@
+[
+ {"id":"logo-001","game":"logo","difficulty":1,"question":"Quelle marque se cache derrière ce logo incomplet ?","answer":"Nike","choices":["Nike","Adidas","Puma","Reebok"],"imageUrl":"/games/logo-nike.svg"},
+ {"id":"logo-002","game":"logo","difficulty":1,"question":"Quelle marque se cache derrière ce logo incomplet ?","answer":"McDonald's","aliases":["McDonalds"],"choices":["Burger King","McDonald's","KFC","Subway"],"imageUrl":"/games/logo-mcdonalds.svg"},
+ {"id":"logo-003","game":"logo","difficulty":1,"question":"Quelle marque se cache derrière ce logo incomplet ?","answer":"Coca-Cola","aliases":["Coca Cola"],"choices":["Pepsi","Coca-Cola","Fanta","Sprite"],"imageUrl":"/games/logo-cocacola.svg"}
+]

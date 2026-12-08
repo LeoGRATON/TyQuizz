@@ -18,6 +18,12 @@ npm.cmd run dev
 
 Ouvre **http://127.0.0.1:5173/**. `dev` lance maintenant l'API sur le port 3100 et l'interface Vite sur le port 5173 dans le même terminal. Arrête-les avec `Ctrl+C`. Les commandes `db:setup` et `install` ne sont nécessaires qu'à la première installation (ou après une mise à jour des données ou dépendances).
 
+Après cette mise à jour, relance `npm.cmd run db:setup` une fois pour ajouter les banques de logique, animaux, portraits flous et logos. Les photos et logos sont servis depuis `public/games/`, sans chargement d'images externes pendant une partie. Les angles à dessiner, couleurs, défis de réflexe et nuages de points sont générés à chaque manche.
+
+Chaque manche de 20 questions comprend les nouveaux modes. Une bonne réponse rapide vaut jusqu'à 10 points ; le score décroît progressivement jusqu'à 1 point à la fin du chrono. Pour la carte, l'angle, la couleur, la mémoire et le Petit bac, la précision ou le nombre de cases validées multiplie ce score. Une réponse fausse ou passée vaut 0. Le défi « dernier clic » récompense le dernier joueur à cliquer et reste ouvert jusqu'à la fin du chrono.
+
+Sources des photos conservées localement : animaux [Unsplash](https://unsplash.com/), portrait d'[Albert Einstein](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/) sur NobelPrize.org, portrait historique de [Marie Curie](https://www.geschiedenisinminifiguren.nl/per-tijdvak/1900-1950-wereldoorlogen/1900-1940/marie-curie). Les logos incomplets sont découpés à partir des [tracés de marque Simple Icons](https://github.com/simple-icons/simple-icons), conservés dans `assets/logo-sources/`. `npm.cmd run logos:build` régénère leurs versions de jeu.
+
 Sur certains Windows, PowerShell bloque `npm.ps1` et `npm run dev` échoue avec `PSSecurityException`. Utilise `npm.cmd` comme ci-dessus : il n'est pas nécessaire de modifier la politique d'exécution de PowerShell. Dans un terminal `cmd`, `npm run dev` fonctionne aussi.
 
 ## Connexion Google
@@ -61,4 +67,4 @@ npm.cmd run moderate -- reject ID
 
 Les 320 questions de carte portent sur les chefs-lieux d'arrondissement de France métropolitaine, dont 96 préfectures et 224 sous-préfectures. La liste provient du [Code officiel géographique 2026 de l'Insee](https://www.insee.fr/fr/information/8740222), colonnes `CHEFLIEU` des fichiers des arrondissements et des départements. Les coordonnées des communes absentes de l'ancienne liste proviennent de l'[API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif/communes). La carte actuelle couvre la métropole et la Corse.
 
-Sur la carte, le score dépend de la distance entre le repère et la ville : 4 points jusqu'à 10 km, 3 jusqu'à 50 km, 2 jusqu'à 100 km, 1 jusqu'à 150 km, puis 0 au-delà. Il n'y a pas de bonus de rapidité sur cette question. Pendant la manche, les scores et la justesse des réponses sont masqués. La correction est commune à tous les joueurs : l'admin valide les réponses libres et fait avancer les questions une par une.
+Sur la carte, la précision dépend de la distance entre le repère et la ville : précision maximale jusqu'à 10 km, puis 75 % jusqu'à 50 km, 50 % jusqu'à 100 km, 25 % jusqu'à 150 km, et 0 au-delà. La rapidité compte aussi. Pendant la manche, les scores et la justesse des réponses sont masqués. La correction est commune à tous les joueurs : l'admin valide les réponses libres et fait avancer les questions une par une.

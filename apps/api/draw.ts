@@ -11,6 +11,18 @@ function shuffle<T>(items:T[]){
  }
  return items;
 }
+function generated():Playable[]{
+ const tag=Date.now()+'-'+randomInt(1_000_000);
+ const count=randomInt(10,51);
+ const dots=shuffle(Array.from({length:50},(_,i)=>({x:8+(i%10)*9+randomInt(0,5),y:12+Math.floor(i/10)*18+randomInt(0,7)}))).slice(0,count);
+ const hex='#'+Array.from({length:3},()=>randomInt(32,225).toString(16).padStart(2,'0')).join('');
+ return [
+  {id:'angle-'+tag,game:'angle',difficulty:2,degrees:randomInt(5,356)},
+  {id:'reflex-'+tag,game:'reflex',difficulty:2,mode:randomInt(2)?'firstKey':'lastClick',key:'T'},
+  {id:'color-'+tag,game:'color',difficulty:2,hex},
+  {id:'memory-'+tag,game:'memory',difficulty:2,count,dots},
+ ];
+}
 
 export function drawRound(pool:Playable[],history:readonly string[]=[]):Playable[]{
  // Le tri stable préserve l’ordre aléatoire entre questions inédites.
@@ -20,11 +32,16 @@ export function drawRound(pool:Playable[],history:readonly string[]=[]):Playable
   id:'petitBac-'+letter,game:'petitBac',letter,difficulty:2,durationSec:60
  }));
  // Les lettres les moins récemment jouées passent en premier : elles tournent sur toutes les parties.
- const chosen:Playable[]=oldestFirst(letters).slice(0,PETIT_BAC_PER_ROUND);
+ const chosen:Playable[]=[...oldestFirst(letters).slice(0,PETIT_BAC_PER_ROUND),...generated()];
+ for(const game of ['logic','animal','blurPhoto','logo'] as const){
+  const next=oldestFirst(pool.filter(q=>q.game===game))[0];if(next)chosen.push(next);
+ }
+ const chosenIds=new Set(chosen.map(q=>q.id));
  const mapLimit=randomInt(3);
  let mapCount=0;
  for(const question of oldestFirst(pool.filter(q=>q.game!=='petitBac'))){
   if(chosen.length===20)break;
+  if(chosenIds.has(question.id))continue;
   if(question.game==='map'){
    if(mapCount>=mapLimit)continue;
    mapCount++;

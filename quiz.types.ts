@@ -10,6 +10,7 @@ export type GameType =
   | 'petitBac'     // 2. Petit bac
   | 'definition'   // 3. Trouver la définition
   | 'blurPhoto'    // 4. Photo floue (célébrité)
+  | 'logic' | 'animal' | 'logo' | 'angle' | 'reflex' | 'color' | 'memory'
   | 'ranking'      // 5. Classement
   | 'general'      // 6. Culture générale
   | 'rebus'        // 7. Rébus
@@ -89,6 +90,13 @@ export interface BlurPhotoQuestion extends BaseQuestion {
   blurPx: number;        // ex: 18
   imageCredit?: string;  // licence / auteur (Wikimedia…)
 }
+export interface VisualQuestion extends BaseQuestion {
+  game:'logic'|'animal'|'logo'; question:string; answer:string; aliases?:string[]; choices?:string[]; imageUrl?:string; explanation?:string;
+}
+export interface AngleQuestion extends BaseQuestion {game:'angle'; degrees:number}
+export interface ReflexQuestion extends BaseQuestion {game:'reflex'; mode:'firstKey'|'lastClick'; key?:string}
+export interface ColorQuestion extends BaseQuestion {game:'color'; hex:string}
+export interface MemoryQuestion extends BaseQuestion {game:'memory'; count:number; dots:{x:number,y:number}[]}
 
 // ------------------------------------------------------------
 // 5. Classement — 5 éléments à remettre dans l'ordre
@@ -170,6 +178,7 @@ export type Question =
   | PetitBacQuestion
   | DefinitionQuestion
   | BlurPhotoQuestion
+  | VisualQuestion | AngleQuestion | ReflexQuestion | ColorQuestion | MemoryQuestion
   | RankingQuestion
   | GeneralQuestion
   | RebusQuestion
@@ -183,6 +192,7 @@ export const CORRECTION_BY_GAME: Record<GameType, Correction> = {
   petitBac: 'gameMaster',
   definition: 'gameMaster',
   blurPhoto: 'gameMaster',
+  logic:'gameMaster',animal:'gameMaster',logo:'gameMaster',angle:'auto',reflex:'auto',color:'auto',memory:'auto',
   ranking: 'auto',
   general: 'gameMaster', // 'auto' si la question a des `choices`
   rebus: 'gameMaster',

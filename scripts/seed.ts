@@ -12,6 +12,8 @@ try {
   if(game==='map'){
    await db.update(questions).set({active:false}).where(and(eq(questions.game,'map'),eq(questions.source,'seed')));
    for(const q of rows)await db.insert(questions).values({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed',active:true}).onConflictDoUpdate({target:questions.id,set:{payload:q,theme:q.theme,difficulty:q.difficulty,active:true}});
+  }else if(['logic','animal','blurPhoto','logo'].includes(game)){
+   for(const q of rows)await db.insert(questions).values({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed'}).onConflictDoUpdate({target:questions.id,set:{payload:q,theme:q.theme,difficulty:q.difficulty,active:true}});
   }else await db.insert(questions).values(rows.map(q=>({id:q.id,game,theme:q.theme,difficulty:q.difficulty,payload:q,source:'seed'}))).onConflictDoNothing();
   console.log(game, rows.length);
  }

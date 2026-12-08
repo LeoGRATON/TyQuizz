@@ -333,6 +333,31 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 .player-key::before{background:transparent;border:3px solid var(--pin,#fd4e94)}
 .quiz-flag{filter:drop-shadow(0 1px 3px #0004)}
 .quiz-picture{display:block;width:min(100%,420px);max-height:34dvh;object-fit:contain;margin:12px auto;border-radius:8px;background:#fff}
+.quiz-picture.is-blurred{clip-path:inset(2% round 8px)}
+.angle-game,.color-game,.memory-game,.reflex-game{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.angle-game>p,.color-game>p,.memory-game>p,.reflex-game>p{margin:0;color:#516082;font-size:.9rem}
+.angle-game svg{display:block;width:min(240px,65vw);height:auto;touch-action:none;cursor:crosshair;border-radius:50%}
+.angle-game svg:focus-visible{outline:3px solid #ad4f7d;outline-offset:3px}
+.angle-face{fill:#fff9ed}
+.angle-fill{fill:#f4c2d4}
+.angle-ring{fill:none;stroke:#9faac4;stroke-width:2}
+.angle-ray-fixed{stroke:#263d75;stroke-width:2.5;stroke-linecap:round}
+.angle-ray{stroke:#bf4879;stroke-width:3;stroke-linecap:round}
+.angle-center{fill:#263d75}
+.angle-handle{fill:#bf4879;stroke:#fff;stroke-width:2}
+.angle-game small,.reflex-game small{color:#627091;font-size:.78rem}
+.color-swatches{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:12px;width:min(100%,412px)}
+.color-swatches>div>span{display:block;margin-bottom:8px;font-size:.85rem;font-weight:700}
+.color-target,.color-preview{width:100%;height:100px;border:1px solid #b5aac0;border-radius:8px}
+.color-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.color-controls label{display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:700}
+.color-game input[type=color]{width:56px;height:50px;border:1px solid #b5aac0;border-radius:7px;background:#fffdf8;cursor:pointer}
+.memory-board{position:relative;width:min(100%,450px);aspect-ratio:3/2;background:#090c17;border-radius:10px}
+.memory-board span{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.memory-game{flex:1}
+.memory-game .answer-form{width:100%}
+.reflex-target.choice-button{width:min(100%,420px);min-height:72px}
+.reflex-target.choice-button:disabled{opacity:.55;cursor:wait}
 .rules-book{display:flex;flex-direction:column;justify-content:center;width:100%}
 .rules-book header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rules-book h1{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1;margin:0}

@@ -42,6 +42,6 @@ export function MapGame({send}:{send:(value:string)=>void}){
    <image href="/games/france.svg" width="320" height="300"/>{pin&&<><circle cx={pin.x} cy={pin.y} r="11" fill="rgb(255 255 255 / .35)"/><circle cx={pin.x} cy={pin.y} r="6" fill="#ff668e" stroke="#fff" strokeWidth="2"/></>}
   </svg></div>
   <div className="map-footer"><span className="pin-status">{pin?'Repère placé':'Clique sur la carte pour choisir un point'}</span><button className="primary-action" disabled={!pin} onClick={submit}>Valider ma position →</button></div>
-  <p className="map-scale">≤ 10 km : 4 pts · ≤ 50 km : 3 pts · ≤ 100 km : 2 pts · ≤ 150 km : 1 pt · au-delà : 0 pt</p>
+  <p className="map-scale">La précision et la rapidité comptent toutes les deux : jusqu’à 10 points.</p>
  </div>;
 }

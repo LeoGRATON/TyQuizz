@@ -1,12 +1,49 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import Fastify from 'fastify';
-import {mapPoints,registerRooms} from '../apps/api/rooms';
+import {mapPoints,registerRooms,timePoints} from '../apps/api/rooms';
 import type {Playable} from '../packages/shared/quiz';
 import type {Snapshot,Ticket} from '../packages/shared/match';
 
 test('barème de la carte aux limites de distance',()=>{
  assert.deepEqual([0,10,10.01,50,50.01,100,100.01,150,150.01,200,201].map(mapPoints),[4,4,3,3,2,2,1,1,0,0,0]);
+});
+test('la rapidité augmente nettement le score',()=>{
+ assert.equal(timePoints(0,30000),10);
+ assert.ok(timePoints(5000,30000)>timePoints(15000,30000));
+ assert.ok(timePoints(15000,30000)>timePoints(29000,30000));
+ assert.equal(timePoints(30000,30000),1);
+});
+test('angle, couleur, mémoire et réflexe sont corrigés par le serveur',async()=>{
+ const app=Fastify();
+ const questions:Playable[]=[
+  {id:'a',game:'angle',difficulty:2,degrees:90},
+  {id:'c',game:'color',difficulty:2,hex:'#ff0080'},
+  {id:'r',game:'reflex',difficulty:2,mode:'firstKey',key:'T'},
+  {id:'m',game:'memory',difficulty:2,count:12,dots:Array.from({length:12},(_,i)=>({x:10+i*7,y:40}))},
+  ...Array.from({length:16},(_,i)=>({id:'g'+i,game:'general' as const,difficulty:1 as const,question:'Question',answer:'oui'}))
+ ];
+ registerRooms(app,async()=>questions,'test-project',async()=>({uid:'host',name:'Hôte',provider:'google.com'}));
+ await app.ready();
+ try{
+  const call=async(action:string,token?:string,body:object={})=>app.inject({method:'POST',url:'/api/rooms'+(action?'/'+action:''),headers:{'x-firebase-token':'host',...(token?{authorization:'Bearer '+token}:{})},payload:body});
+  const created=(await call('')).json() as Ticket;const route=created.code;
+  await call(route+'/ready',created.token,{ready:true});await call(route+'/start',created.token);
+  assert.equal((await call(route+'/answer',created.token,{index:0,value:'361'})).statusCode,400);
+  assert.equal((await call(route+'/answer',created.token,{index:0,value:'92'})).statusCode,200);
+  assert.equal((await call(route+'/answer',created.token,{index:1,value:'#gggggg'})).statusCode,400);
+  assert.equal((await call(route+'/answer',created.token,{index:1,value:'#ff0080'})).statusCode,200);
+  assert.equal((await call(route+'/answer',created.token,{index:2,value:'T'})).statusCode,400);
+  await new Promise(resolve=>setTimeout(resolve,1550));
+  assert.equal((await call(route+'/answer',created.token,{index:2,value:'X'})).statusCode,400);
+  assert.equal((await call(route+'/answer',created.token,{index:2,value:'T'})).statusCode,200);
+  assert.equal((await call(route+'/answer',created.token,{index:3,value:'12'})).statusCode,400);
+  await new Promise(resolve=>setTimeout(resolve,3100));
+  assert.equal((await call(route+'/answer',created.token,{index:3,value:'12'})).statusCode,200);
+  for(let i=4;i<20;i++)assert.equal((await call(route+'/answer',created.token,{index:i,value:''})).statusCode,200);
+  const review=(await app.inject({method:'GET',url:`/api/rooms/${route}/state`,headers:{'x-firebase-token':'host',authorization:'Bearer '+created.token}})).json() as Snapshot;
+  assert.equal(review.phase,'review');assert.ok((review.scores?.[created.id!]??0)>0);
+ }finally{await app.close()}
 });
 
 test('réponse vide, correction commune et avance synchronisée',async()=>{
@@ -64,7 +101,8 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   assert.equal(hostReview.data.reviewIndex,0);
   assert.deepEqual(hostReview.data.review?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
   assert.deepEqual(guestReview.data.review,hostReview.data.review);
-  assert.deepEqual(Object.values(hostReview.data.scores??{}),[0,8]);
+  assert.equal(hostReview.data.scores?.[created.data.id!],0);
+  assert.ok((hostReview.data.scores?.[joined.data.id!]??0)>0);
   assert.equal((await call('POST',`/api/rooms/${code}/next`,'guest',guestToken,{})).status,403);
   for(let i=1;i<=20;i++){
    const next=await call('POST',`/api/rooms/${code}/next`,'host',hostToken,{});
@@ -73,13 +111,13 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
    if(i===4){
     for(let cell=0;cell<8;cell++){
      const verdict=await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:i,player:joined.data.id,cell,correct:true});
-     assert.equal(verdict.data.review?.marks[joined.data.id!].points,cell+1);
+     assert.ok((verdict.data.review?.marks[joined.data.id!].points??0)>=cell+1);
     }
    }
-   if(i===3)assert.equal(next.data.review?.marks[joined.data.id!].points,4);
+   if(i===3)assert.ok((next.data.review?.marks[joined.data.id!].points??0)>0);
    if(i===2){
     assert.equal(next.data.review?.editable,false);
-    assert.equal(next.data.review?.marks[joined.data.id!].points,4);
+    assert.ok((next.data.review?.marks[joined.data.id!].points??0)>0);
     assert.equal((await call('POST',`/api/rooms/${code}/verdict`,'host',hostToken,{index:2,player:created.data.id,correct:true})).status,400);
    }
    if(i<20)assert.equal(next.data.reviewIndex,i);
@@ -90,7 +128,8 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   const again=await call('POST','/api/rooms','guest',undefined,{});
   const lobby=await call('GET',`/api/rooms/${again.data.code}/state`,'guest',again.data.token);
   assert.equal(lobby.data.players[0].badge,'👑');
-  assert.deepEqual(Object.values(published.data.scores??{}),[0,16]);
+  assert.equal(published.data.scores?.[created.data.id!],0);
+  assert.ok((published.data.scores?.[joined.data.id!]??0)>(hostReview.data.scores?.[joined.data.id!]??0));
   assert.equal(published.data.round,1);
   assert.equal((await call('POST',`/api/rooms/${code}/restart`,'guest',guestToken,{})).status,403);
   const restarted=await call('POST',`/api/rooms/${code}/restart`,'host',hostToken,{});
@@ -138,8 +177,29 @@ test('deux manches variées et sans répétition',()=>{
  assert.equal(second.length,20);
  assert.equal(new Set(first.map(q=>q.id)).size,20);
  const onlyFlags=drawRound(flagQuestions,PETIT_BAC_LETTERS.map(letter=>'petitBac-'+letter));
- assert.equal(onlyFlags.filter(q=>q.game==='flag').length,20-PETIT_BAC_PER_ROUND);
+ assert.equal(onlyFlags.filter(q=>q.game==='flag').length,20-PETIT_BAC_PER_ROUND-4);
  // Les lettres jouées le plus récemment (fin de l'historique) ne reviennent pas tout de suite.
  assert.ok(onlyFlags.every(q=>q.game!=='petitBac'||PETIT_BAC_LETTERS.indexOf(q.letter)<PETIT_BAC_PER_ROUND));
  assert.ok(!second.some(q=>q.game!=='petitBac'&&first.some(prev=>prev.id===q.id)));
+});
+test('les nouvelles banques ont des réponses et des images disponibles',()=>{
+ for(const game of ['logic','animal','blurPhoto','logo'] as const){
+  const rows=JSON.parse(readFileSync(game+'.json','utf8')) as Playable[];
+  assert.ok(rows.length>=2);
+  for(const q of rows){
+   assert.equal(q.game,game);
+   if(q.game==='animal')assert.equal(q.choices,undefined,'Les animaux se répondent sans propositions.');
+   if(q.game==='logic'||q.game==='animal'||q.game==='logo'){
+    if(q.choices)assert.ok(q.choices.includes(q.answer),q.id);
+   }
+   if('imageUrl' in q&&q.imageUrl?.startsWith('/games/'))assert.ok(readFileSync('public'+q.imageUrl).length>0,q.id);
+   if(q.game==='logo'){
+    const slug=q.imageUrl!.match(/logo-([a-z]+)\.svg$/)?.[1];assert.ok(slug,q.id);
+    const source=readFileSync(`assets/logo-sources/${slug}.svg`,'utf8');
+    const puzzle=readFileSync('public'+q.imageUrl,'utf8');
+    assert.ok(puzzle.includes(source.match(/<path d="([^"]+)"/)![1]),q.id);
+    assert.ok(puzzle.includes('<clipPath'),q.id);
+   }
+  }
+ }
 });

@@ -5,6 +5,7 @@ import {db,questions,close} from './db';
 import {games,PETIT_BAC_LETTERS,PETIT_BAC_PAIRS} from '../../packages/shared/quiz';
 import {registerSubmissions} from './submissions';
 import {registerRooms} from './rooms';
+import {ensureDashboardTable,recordCompletedResults,registerDashboard} from './dashboard';
 import {PREFECTURE_CODES} from '../../packages/shared/prefectures';
 import {drawRound} from './draw';
 import {flagQuestions} from './flags';
@@ -15,6 +16,7 @@ const firebaseProjectId=process.env.FIREBASE_PROJECT_ID || loadEnv(process.env.N
 if(!firebaseProjectId)throw new Error('VITE_FIREBASE_PROJECT_ID ou FIREBASE_PROJECT_ID est requis pour démarrer l’API.');
 const historyFile='.quiz-draw-history.json';
 let history:string[]=existsSync(historyFile)?JSON.parse(readFileSync(historyFile,'utf8')):[];
+await ensureDashboardTable();
 registerRooms(app,async()=>{
  const rows=await db.select({q:questions.payload}).from(questions).where(and(eq(questions.active,true),inArray(questions.game,[...games])));
  const pool=rows.map(row=>row.q).filter(q=>q.game!=='map'||(PREFECTURE_CODES.has(q.inseeCode)&&(q.role==='préfecture'||q.role==='sous-préfecture')));
@@ -34,7 +36,8 @@ registerRooms(app,async()=>{
  renameSync(historyFile+'.tmp',historyFile);
  history=next;
  return round;
-},firebaseProjectId);
+},firebaseProjectId,undefined,recordCompletedResults);
+registerDashboard(app);
 const moderatorEmails=loadEnv('development',process.cwd(),'').QUIZ_MODERATOR_EMAILS??'';
 registerSubmissions(app,new Set(moderatorEmails.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)));
 app.addHook('onClose',close);

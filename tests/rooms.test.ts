@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import Fastify from 'fastify';
 import {registerRooms} from '../apps/api/rooms';
+import {registerDashboard,summarizeDashboard} from '../apps/api/dashboard';
+import type {CompletedResult} from '../packages/shared/dashboard';
 import type {Playable} from '../packages/shared/quiz';
 import type {Snapshot,Ticket} from '../packages/shared/match';
 import {colorPoints,colorQuality,coefFor,familyOf,placePoints,rankPoints} from '../packages/shared/scoring';
@@ -9,6 +11,39 @@ import {logicSequences,mathQuestions} from '../apps/api/generated-questions';
 import {WORLD_WIDTH,WORLD_HEIGHT,worldPoint} from '../packages/shared/world';
 
 const entry=(id:string,time:number,scores=true,score=1)=>({id,scores,score,time});
+
+test('dashboard : participations, couronnes et étoiles par compte',async()=>{
+ const app=Fastify();const recorded:CompletedResult[]=[];
+ const pool:Playable[]=[{id:'color-dashboard',game:'color',difficulty:1,hex:'#ff0080'},...Array.from({length:19},(_,i)=>({id:'general-dashboard-'+i,game:'general' as const,difficulty:1 as const,question:'Question '+i,answer:'Oui'}))];
+ registerRooms(app,async()=>pool,'test-project',async token=>({uid:token,provider:'google.com'}),async rows=>{recorded.push(...rows)});
+ registerDashboard(app,async uid=>recorded.filter(row=>row.uid===uid));
+ await app.ready();
+ try{
+  const call=async(method:'GET'|'POST',path:string,uid:string,token?:string,body:object={})=>app.inject({method,url:'/api/'+path,headers:{'x-firebase-token':uid,...(token?{authorization:'Bearer '+token}:{})},payload:method==='POST'?body:undefined});
+  const host=(await call('POST','rooms','host')).json() as Ticket;
+  const guest=(await call('POST',`rooms/${host.code}/join`,'guest',undefined,{name:'Invité'})).json() as Ticket;
+  await call('POST',`rooms/${host.code}/ready`,'host',host.token,{ready:true});
+  await call('POST',`rooms/${host.code}/ready`,'guest',guest.token,{ready:true});
+  await call('POST',`rooms/${host.code}/start`,'host',host.token);
+  for(let i=0;i<20;i++){
+   await call('POST',`rooms/${host.code}/answer`,'host',host.token,{index:i,value:i===0?'#ff0080':'Oui'});
+   await call('POST',`rooms/${host.code}/answer`,'guest',guest.token,{index:i,value:i===0?'#00ff00':'Non'});
+  }
+  for(let i=0;i<19;i++)await call('POST',`rooms/${host.code}/next`,'host',host.token);
+  assert.equal(recorded.length,0,'la manche ne compte qu’une fois la correction terminée');
+  assert.equal((await call('POST',`rooms/${host.code}/next`,'host',host.token)).statusCode,200);
+  assert.equal((await call('POST',`rooms/${host.code}/next`,'host',host.token)).statusCode,400);
+  assert.equal(recorded.length,2);
+  const winner=(await call('GET','dashboard','host')).json();
+  assert.deepEqual({participations:winner.participations,wins:winner.wins,exactColors:winner.exactColors,stars:winner.stars},{participations:1,wins:1,exactColors:1,stars:2});
+  assert.deepEqual(winner.games.find((game:{game:string})=>game.game==='color'),{game:'color',played:1,correct:1,incorrect:0});
+  const loser=(await call('GET','dashboard','guest')).json();
+  assert.deepEqual({participations:loser.participations,wins:loser.wins,stars:loser.stars},{participations:1,wins:0,stars:0});
+  assert.deepEqual(loser.games.find((game:{game:string})=>game.game==='color'),{game:'color',played:1,correct:0,incorrect:1});
+  assert.equal((await app.inject({method:'GET',url:'/api/dashboard'})).statusCode,401);
+  assert.deepEqual(summarizeDashboard([]),{participations:0,wins:0,exactColors:0,stars:0,games:[]});
+ }finally{await app.close()}
+});
 test('la couleur rapporte selon sa proximité, même pour le premier joueur',()=>{
  const target='#ff0080';
  const exact=colorPoints(colorQuality(target,target));

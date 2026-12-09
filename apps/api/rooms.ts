@@ -5,6 +5,7 @@ import type {Playable} from '../../packages/shared/quiz';
 import type {Challenge,Mark,Player,Sheet,Snapshot} from '../../packages/shared/match';
 import {PETIT_BAC_CATEGORIES,haversineKm} from '../../packages/shared/quiz';
 import {worldPoint} from '../../packages/shared/world';
+import type {CompletedResult,GameStats} from '../../packages/shared/dashboard';
 import {MAP_MAX_KM,TRUE_FALSE_PENALTY,DIFFICULTY_COEF,colorPoints,colorQuality,coefFor,familyOf,rankPoints} from '../../packages/shared/scoring';
 import {initializeApp,getApps} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
@@ -13,7 +14,7 @@ declare module 'fastify' {
 }
 const durations={flag:30,petitBac:60,map:30,worldCapital:40,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:12,color:30,memory:15,math:45};
 type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,draftRevisions:Map<string,number>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
-type Room={admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
+type Room={id:string,admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
 type Identity={uid:string,name?:string,email?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
 function normalize(s:string){return s.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ')}
@@ -75,7 +76,7 @@ function sheet(t:Turn,players:string[]):Sheet {
  }
  return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex','math','worldCapital'].includes(t.public.game),map:t.map,worldPoint:t.public.worldPoint,flag:t.public.image,color:t.public.color,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,categories:t.public.categories,rankingImages:t.public.game==='ranking'?t.solution.split(' → ').map(label=>({label,url:t.public.choiceImages?.[label]??''})).filter(item=>item.url):undefined,marks};
 }
-export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,firebaseProjectId:string,verifyIdentity?:(token:string)=>Promise<Identity>){
+export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,firebaseProjectId:string,verifyIdentity?:(token:string)=>Promise<Identity>,recordCompleted?:(rows:CompletedResult[])=>Promise<void>){
  const verify=verifyIdentity??(async(token:string)=>{
   const firebaseAdmin=getApps()[0]??initializeApp({projectId:firebaseProjectId});
   const decoded=await getAuth(firebaseAdmin).verifyIdToken(token);
@@ -86,7 +87,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
  const clean=setInterval(()=>{for(const [code,r] of rooms)if(Date.now()-r.activity>86400000)rooms.delete(code)},3600000);
  clean.unref();app.addHook('onClose',async()=>clearInterval(clean));
  app.addHook('onRequest',async(req,reply)=>{
-  if(!req.url.startsWith('/api/rooms')&&!req.url.startsWith('/api/submissions'))return;
+  if(!req.url.startsWith('/api/rooms')&&!req.url.startsWith('/api/submissions')&&!req.url.startsWith('/api/dashboard'))return;
   const token=req.headers['x-firebase-token'];
   if(typeof token!=='string')return reply.code(401).send({message:'Connecte-toi avec Google pour jouer.'});
   try{
@@ -101,7 +102,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
   let code:string;do{code=randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));
   const admin=randomUUID(),hostId=randomUUID();
   const hostName=req.firebaseName?.trim().slice(0,32)||'Hôte';
-  rooms.set(code,{admin,adminUid:req.firebaseUid!,players:new Map([[admin,{id:hostId,name:hostName,ready:false,badge:badges.get(req.firebaseUid!)}]]),playerUids:new Map([[admin,req.firebaseUid!]]),phase:'lobby',turns:[],index:0,reviewIndex:0,round:1,start:0,activity:Date.now()});
+  rooms.set(code,{id:randomUUID(),admin,adminUid:req.firebaseUid!,players:new Map([[admin,{id:hostId,name:hostName,ready:false,badge:badges.get(req.firebaseUid!)}]]),playerUids:new Map([[admin,req.firebaseUid!]]),phase:'lobby',turns:[],index:0,reviewIndex:0,round:1,start:0,activity:Date.now()});
   return {code,token:admin,id:hostId};
  });
  app.all<{Params:{code:string,action:string},Body:Record<string,unknown>}>('/api/rooms/:code/:action',async(req,reply)=>{
@@ -186,10 +187,25 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    r.turns=pool.map(turn);r.index=0;r.reviewIndex=0;r.round++;r.phase='playing';r.start=Date.now()+(r.turns[0].public.game==='reflex'?1500:0);
   }else if(action==='previous'){if(r.phase!=='review')fail('Correction indisponible.');r.reviewIndex=Math.max(0,r.reviewIndex-1)
   }else if(action==='next'){if(r.phase!=='review')fail('Correction indisponible.');if(r.reviewIndex+1===r.turns.length){
-    r.phase='published';
     const ids=[...r.players.values()].map(p=>p.id),sheets=r.turns.map(t=>sheet(t,ids));
     const scores=new Map([...r.players.values()].map(p=>[p.id,sheets.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
     const first=Math.max(...scores.values()),last=Math.min(...scores.values());
+    const completed:CompletedResult[]=[...r.players].map(([key,p])=>{
+     const byGame=new Map<string,GameStats>();let exactColors=0;
+     for(let i=0;i<r.turns.length;i++){
+      const turn=r.turns[i],mark=sheets[i].marks[p.id],game=turn.public.game;
+      const stats=byGame.get(game)??{game,played:0,correct:0,incorrect:0};stats.played++;
+      if(game==='petitBac'){
+       const cells=mark?.cells??[];stats.correct+=cells.filter(cell=>cell.correct).length;
+       stats.incorrect+=(turn.public.categories?.length??PETIT_BAC_CATEGORIES.length)-cells.filter(cell=>cell.correct).length;
+      }else if(mark?.correct)stats.correct++;else stats.incorrect++;
+      if(game==='color'&&mark?.value.toLowerCase()===turn.public.color?.toLowerCase())exactColors++;
+      byGame.set(game,stats);
+     }
+     return {code:r.id,round:r.round,uid:r.playerUids.get(key)!,won:first!==last&&scores.get(p.id)===first,exactColors,games:[...byGame.values()]};
+    });
+    await recordCompleted?.(completed);
+    r.phase='published';
     for(const [key,p] of r.players){
      const score=scores.get(p.id),uid=r.playerUids.get(key)!;
      p.badge=first===last?undefined:score===first?'👑':score===last?'💩':undefined;

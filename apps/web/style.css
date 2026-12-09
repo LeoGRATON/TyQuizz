@@ -349,6 +349,36 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 @media(max-width:450px){.home-hero .trophy-trigger{width:22%}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}.grand-chelem,.review-ranking.is-perfect li{animation:none}}
 
+/* Tableau de bord personnel */
+.dashboard-page{flex:1;min-width:0;border-radius:12px;background:var(--cream);color:var(--navy);padding:clamp(22px,4vw,58px)}
+.dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 30px;border-bottom:1px solid #d6c7b5}
+.dashboard-hero h1{font-size:clamp(3.1rem,6.5vw,7rem);margin:8px 0 13px}
+.dashboard-hero p{margin:0;color:#526181;font-size:1.04rem}
+.dashboard-hero-star{display:grid;place-items:center;flex:none;width:clamp(95px,14vw,190px);height:clamp(95px,14vw,190px);border:2px solid #bd8c40;border-radius:50%;background:#ffe5a7;color:#ad6d21;font-size:clamp(4rem,9vw,8rem);line-height:1;transform:rotate(-13deg);box-shadow:12px 12px 0 #e7d4b8}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:26px 0 36px}
+.dashboard-metrics article{display:flex;flex-direction:column;min-height:170px;padding:22px;border-radius:10px;background:#fff9ee;border:1px solid #e6d8c6}
+.dashboard-metrics article>span{font-size:.77rem;letter-spacing:.13em;font-weight:850}
+.dashboard-metrics article>span b{font-size:1.3rem;letter-spacing:0}
+.dashboard-metrics strong{font-family:Impact,"Barlow Condensed",sans-serif;font-weight:400;font-size:clamp(3.5rem,5vw,5.6rem);line-height:1;margin:13px 0 3px}
+.dashboard-metrics small{font-size:.82rem;color:#596681}
+.dashboard-metrics .dashboard-metric-stars{background:#ffebbe;border-color:#e4c371}
+.dashboard-metric-stars strong{color:#a76b24}
+.dashboard-section-heading h2{margin:5px 0 4px;font-family:Impact,"Barlow Condensed",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,4vw,3.8rem)}
+.dashboard-section-heading p{margin:0 0 18px;color:#526181}
+.dashboard-favorites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.dashboard-game{min-width:0;padding:17px;border-radius:10px;background:#fff9ee;border:1px solid #e4d7c6}
+.dashboard-game--favorite{min-height:178px;border:2px solid #c995b0}
+.dashboard-game-top{display:flex;align-items:center;gap:11px;min-width:0}
+.dashboard-game-top>div{min-width:0;flex:1}.dashboard-game-top h3{margin:0;font-size:1.12rem;line-height:1.15}.dashboard-game-top span:not(.dashboard-game-icon){font-size:.75rem;color:#67718a}
+.dashboard-game-icon{display:grid;place-items:center;flex:none;width:45px;height:45px;border-radius:8px;background:#f1dce4}.dashboard-game-icon svg{width:26px;height:26px}
+.dashboard-game-rank{align-self:flex-start;color:#aa4b79;font-size:.95rem}
+.dashboard-game-numbers{display:flex;justify-content:space-between;gap:8px;margin:20px 0 9px;font-size:.82rem}.dashboard-game-numbers b{font-size:1.15rem;color:#a53669}
+.dashboard-game-bar{height:8px;overflow:hidden;border-radius:99px;background:#e6cfcb}.dashboard-game-bar span{display:block;height:100%;border-radius:99px;background:#c9538a}
+.dashboard-all-title{margin:32px 0 13px;font-size:1.25rem}.dashboard-all-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.dashboard-footnote{margin:24px 0 0;color:#68738c;font-size:.78rem}.dashboard-state{padding:32px;margin-top:24px;border-radius:10px;background:#fff9ee}.dashboard-state p{margin:0 0 14px}.dashboard-empty strong{font-size:1.25rem}
+@media(max-width:980px){.dashboard-favorites{grid-template-columns:1fr}.dashboard-favorites .dashboard-game--favorite{min-height:0}}
+@media(max-width:700px){#root>aside{flex-wrap:wrap;gap:4px}#root>aside nav{order:3;flex:0 0 100%;justify-content:space-between}#root>aside nav a{padding:7px 5px;font-size:.78rem}.dashboard-hero-star{display:none}.dashboard-metrics{grid-template-columns:1fr;gap:9px}.dashboard-metrics article{min-height:0;padding:18px}.dashboard-metrics strong{font-size:3.4rem;margin:6px 0}.dashboard-page{padding:20px}.dashboard-game-numbers{margin-top:13px}}
+
 .submission-page{flex:1;background:var(--cream);color:var(--navy);padding:clamp(20px,4vw,60px);border-radius:12px}
 .submission-page h1{font-size:clamp(2rem,4vw,4rem)}
 .submission-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,60px);margin-top:24px}

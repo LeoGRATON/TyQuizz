@@ -1,22 +1,26 @@
 import {useEffect,useState} from 'react';
 import type {DashboardData,GameStats} from '../../packages/shared/dashboard';
 import {labels} from '../../packages/shared/match';
-import {GameMark} from './symbols';
+import {GameMark,Trophy} from './symbols';
+import {Confetti} from './effects';
 import {getFirebaseAuth} from './auth/firebase';
 import {useAuth} from './auth';
 
 const gameName=(game:string)=>labels[game as keyof typeof labels]??game;
 
-function GameResult({stats,rank}:{stats:GameStats,rank?:number}){
+function GameResult({stats,place}:{stats:GameStats,place:number}){
  const answers=stats.correct+stats.incorrect,rate=answers?Math.round(stats.correct/answers*100):0;
- return <article className={'dashboard-game'+(rank?' dashboard-game--favorite':'')}>
-  <div className="dashboard-game-top"><span className="dashboard-game-icon"><GameMark game={stats.game as keyof typeof labels}/></span><div><h3>{gameName(stats.game)}</h3><span>{stats.played} défi{stats.played>1?'s':''} joué{stats.played>1?'s':''}</span></div>{rank&&<strong className="dashboard-game-rank">#{rank}</strong>}</div>
-  <div className="dashboard-game-numbers"><span><b>{stats.correct}</b> bonne{stats.correct>1?'s':''}</span><span><b>{stats.incorrect}</b> mauvaise{stats.incorrect>1?'s':''}</span></div>
-  <div className="dashboard-game-bar" role="img" aria-label={`${rate} % de bonnes réponses`}><span style={{width:rate+'%'}}/></div>
+ return <article className="player-game">
+  <span className="player-game-place">{String(place).padStart(2,'0')}</span>
+  <span className="player-game-icon"><GameMark game={stats.game as keyof typeof labels}/></span>
+  <div className="player-game-info"><h3>{gameName(stats.game)}</h3><span>{stats.played} défi{stats.played>1?'s':''} joué{stats.played>1?'s':''}</span></div>
+  <div className="player-game-score"><strong>{stats.correct}<small> bonnes</small></strong><span>{stats.incorrect} mauvaise{stats.incorrect>1?'s':''}</span></div>
+  <div className="player-game-meter" role="img" aria-label={`${rate} % de bonnes réponses`}><span style={{width:rate+'%'}}/></div>
  </article>;
 }
 
-export function Dashboard(){
+type Props={onPlay:()=>void,secret:boolean,secretBurst:boolean,onTrophyTap:()=>void};
+export function Dashboard({onPlay,secret,secretBurst,onTrophyTap}:Props){
  const {user}=useAuth();
  const [data,setData]=useState<DashboardData>();
  const [error,setError]=useState('');
@@ -25,24 +29,34 @@ export function Dashboard(){
   const controller=new AbortController();let active=true;
   async function load(){try{
    const token=await getFirebaseAuth().currentUser?.getIdToken();
-   if(!token)throw Error('Reconnecte-toi pour voir tes statistiques.');
+   if(!token)throw Error('Reconnecte-toi pour voir ton palmarès.');
    const response=await fetch('/api/dashboard',{headers:{'X-Firebase-Token':token},cache:'no-store',signal:controller.signal});
-   const body=await response.json();if(!response.ok)throw Error(body.message??'Statistiques indisponibles.');
+   const body=await response.json();if(!response.ok)throw Error(body.message??'Palmarès indisponible.');
    if(active){setData(body as DashboardData);setError('')}
   }catch(e){if(active&&!controller.signal.aborted)setError((e as Error).message)}}
   void load();return()=>{active=false;controller.abort()};
  },[retry]);
- return <section className="dashboard-page">
-  <header className="dashboard-hero"><div><span className="eyebrow">TON PARCOURS</span><h1>Tableau de bord.</h1><p>{user?.displayName??'Joueur'}, voici tes résultats depuis le début de ton suivi.</p></div><div className="dashboard-hero-star" aria-hidden="true">★</div></header>
-  {error?<div className="dashboard-state" role="alert"><p>{error}</p><button type="button" className="secondary-action" onClick={()=>{setError('');setRetry(n=>n+1)}}>Réessayer</button></div>:!data?<div className="dashboard-state">Chargement de tes statistiques…</div>:<>
-   <div className="dashboard-metrics">
-    <article><span>PARTICIPATIONS</span><strong>{data.participations}</strong><small>partie{data.participations>1?'s':''} terminée{data.participations>1?'s':''}</small></article>
-    <article><span>VICTOIRES <b aria-hidden="true">👑</b></span><strong>{data.wins}</strong><small>couronne{data.wins>1?'s':''} remportée{data.wins>1?'s':''}</small></article>
-    <article className="dashboard-metric-stars"><span>ÉTOILES <b aria-hidden="true">★</b></span><strong>{data.stars}</strong><small>{data.wins} victoire{data.wins>1?'s':''} + {data.exactColors} couleur{data.exactColors>1?'s':''} parfaite{data.exactColors>1?'s':''}</small></article>
-   </div>
-   <div className="dashboard-section-heading"><div><span className="eyebrow">TES JEUX</span><h2>Tes jeux préférés</h2><p>Ceux que tu as le plus joués, avec tes bonnes et mauvaises réponses.</p></div></div>
-   {data.games.length?<><div className="dashboard-favorites">{data.games.slice(0,3).map((stats,i)=><GameResult key={stats.game} stats={stats} rank={i+1}/>)}</div>{data.games.length>3&&<><h3 className="dashboard-all-title">Tous tes résultats</h3><div className="dashboard-all-games">{data.games.slice(3).map(stats=><GameResult key={stats.game} stats={stats}/>)}</div></>}</>:<div className="dashboard-state dashboard-empty"><strong>Ton aventure commence ici.</strong><p>Termine une partie pour voir tes résultats et gagner tes premières étoiles.</p></div>}
-   <p className="dashboard-footnote">Une étoile par victoire et par couleur reproduite exactement. Les cases du petit bac sont comptées séparément.</p>
-  </>}
- </section>;
+ const firstName=user?.displayName?.trim().split(/\s+/)[0]??'Joueur';
+ return <div className={'player-home'+(secret?' player-home--secret':'')}>
+  <section className="player-home-hero" aria-labelledby="player-home-title">
+   <div className="player-home-copy"><span className="player-home-kicker">TYQUIZZ <span>✦</span> PROFIL JOUEUR</span><h1 id="player-home-title">À toi de jouer,<br/><em>{firstName}.</em></h1><p>20 questions pour grimper au classement.</p><button className="player-home-play" onClick={onPlay}>Lancer une partie <span aria-hidden="true">↗</span></button></div>
+   <div className="player-home-trophy"><button type="button" className="player-trophy-button" onClick={onTrophyTap} aria-label="Trophée mystérieux" title="Un vieux code de jeu sommeille ici…"><Trophy/></button><span className="player-trophy-caption">{secret?'MODE ARCADE DÉBLOQUÉ ✦':'TROPHÉE MYSTÈRE'}</span></div>
+   {secretBurst&&<Confetti/>}
+  </section>
+
+  <section className="player-record" aria-label="Ton palmarès"><div className="player-section-head"><span>01 / PALMARÈS</span><h2>Ta vitrine</h2></div>
+   {error?<div className="player-home-message" role="alert">{error} <button type="button" onClick={()=>{setError('');setRetry(n=>n+1)}}>Réessayer</button></div>:!data?<div className="player-home-message">Chargement du palmarès…</div>:<>
+    <div className="player-record-grid">
+     <div className="player-record-cell player-record-cell--star"><span className="player-record-symbol" aria-hidden="true">★</span><strong>{data.stars}</strong><div><b>ÉTOILES</b><small>{data.wins} victoire{data.wins>1?'s':''} + {data.exactColors} couleur{data.exactColors>1?'s':''} parfaite{data.exactColors>1?'s':''}</small></div></div>
+     <div className="player-record-cell"><span className="player-record-symbol" aria-hidden="true">👑</span><strong>{data.wins}</strong><div><b>VICTOIRES</b><small>couronne{data.wins>1?'s':''} remportée{data.wins>1?'s':''}</small></div></div>
+     <div className="player-record-cell"><span className="player-record-symbol" aria-hidden="true">✦</span><strong>{data.participations}</strong><div><b>PARTIES</b><small>partie{data.participations>1?'s':''} terminée{data.participations>1?'s':''}</small></div></div>
+    </div>
+   </>}
+  </section>
+
+  <section className="player-games" aria-label="Tes résultats par jeu"><div className="player-section-head"><span>02 / RÉSULTATS</span><h2>Tes jeux</h2></div>
+   {data?.games.length?<><div className="player-game-list">{data.games.slice(0,3).map((stats,i)=><GameResult key={stats.game} stats={stats} place={i+1}/>)}</div>{data.games.length>3&&<details className="player-game-more"><summary>Voir tous les jeux <span>{data.games.length-3} autres</span></summary><div className="player-game-list">{data.games.slice(3).map((stats,i)=><GameResult key={stats.game} stats={stats} place={i+4}/>)}</div></details>}</>:data?<div className="player-home-empty"><strong>Pas encore de score à afficher.</strong><p>Termine une partie : tes jeux et tes étoiles apparaîtront ici.</p><button onClick={onPlay}>Première partie ↗</button></div>:null}
+   <p className="player-games-note">Une étoile par victoire ou couleur reproduite exactement. Les cases du petit bac comptent chacune comme une réponse.</p>
+  </section>
+ </div>;
 }

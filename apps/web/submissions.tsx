@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {useAuth} from './auth';
+import {PageBanner} from './page-banner';
 import {MAX_IMAGE_BYTES,imageTypes,rebusKinds,submissionGames,whoAmICategories,type RebusKind,type Submission,type SubmissionGame,type SubmissionInput,type SubmissionList,type WhoAmICategory} from '../../packages/shared/submissions';
 
 const statuses={pending:'En attente',accepted:'Acceptée',rejected:'Refusée'};
@@ -86,7 +87,7 @@ export function Submissions(){
   </>;
  }
  return <section className="submission-page">
-  <h1>Proposer une question</h1><p>Une fois acceptée, ta question pourra être tirée dans une partie.</p>
+  <PageBanner kicker="ATELIER" title="PROPOSE" accent="UNE QUESTION" description="Une fois acceptée, ta question pourra être tirée dans une partie."/>
   <div className="submission-columns"><form onSubmit={event=>{event.preventDefault();void act(async()=>{
    await api('',input());reset(game);setNotice('Proposition envoyée.');
   })}}>

@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {GameMark} from './symbols';
 import {labels} from '../../packages/shared/match';
 import {familyOf} from '../../packages/shared/scoring';
+import {PageBanner} from './page-banner';
 
 /** Résumé du barème de docs/points.md pour chaque jeu. */
 function scoreRule(game:(typeof modes)[number]['game']){
@@ -43,7 +44,7 @@ export function Rules({onPlay}:{onPlay:()=>void}){
  const [selected,select]=useState(-1);
  const {game,description}=modes[Math.max(0,selected)];
  return <section className={'rules-book'+(selected<0?' rules-overview':'')}>
-  <header><h1>Les règles du jeu</h1><button className="primary-action" onClick={onPlay}>Jouer →</button></header>
+  <PageBanner kicker="MODE D'EMPLOI" title="LES RÈGLES" accent="DU JEU" description="20 questions, plusieurs jeux, un classement à la fin." action={<button className="player-home-play" onClick={onPlay}>Jouer <span aria-hidden="true">↗</span></button>}/>
   <p className="rules-summary">Crée ou rejoins un salon. Quand tout le monde est prêt, l’hôte lance les <strong>20 questions</strong>. À chaque question, les bonnes réponses sont classées : le premier marque 10 points (jusqu’à 15 dans les jeux de rapidité), puis les points baissent selon la place. À la fin, découvrez ensemble les réponses et les scores.</p>
   <div className="rules-games">
    <div className="rules-picker"><h2>Les jeux</h2>

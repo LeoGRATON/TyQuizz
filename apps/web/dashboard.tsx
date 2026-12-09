@@ -9,13 +9,10 @@ import {useAuth} from './auth';
 const gameName=(game:string)=>labels[game as keyof typeof labels]??game;
 
 function GameResult({stats,place}:{stats:GameStats,place:number}){
- const answers=stats.correct+stats.incorrect,rate=answers?Math.round(stats.correct/answers*100):0;
- return <article className="player-game">
-  <span className="player-game-place">{String(place).padStart(2,'0')}</span>
-  <span className="player-game-icon"><GameMark game={stats.game as keyof typeof labels}/></span>
-  <div className="player-game-info"><h3>{gameName(stats.game)}</h3><span>{stats.played} défi{stats.played>1?'s':''} joué{stats.played>1?'s':''}</span></div>
-  <div className="player-game-score"><strong>{stats.correct}<small> bonnes</small></strong><span>{stats.incorrect} mauvaise{stats.incorrect>1?'s':''}</span></div>
-  <div className="player-game-meter" role="img" aria-label={`${rate} % de bonnes réponses`}><span style={{width:rate+'%'}}/></div>
+ return <article className={'player-game player-game--'+place}>
+  <div className="player-game-art"><span className="player-game-place">#{place}</span><span className="player-game-icon"><GameMark game={stats.game as keyof typeof labels}/></span></div>
+  <h3>{gameName(stats.game)}</h3>
+  <div className="player-game-score"><span><strong>{stats.correct}</strong> bonne{stats.correct>1?'s':''}</span><span><strong>{stats.incorrect}</strong> mauvaise{stats.incorrect>1?'s':''}</span></div>
  </article>;
 }
 
@@ -37,6 +34,7 @@ export function Dashboard({onPlay,secret,secretBurst,onTrophyTap}:Props){
   void load();return()=>{active=false;controller.abort()};
  },[retry]);
  const firstName=user?.displayName?.trim().split(/\s+/)[0]??'Joueur';
+ const bestGames=[...(data?.games??[])].filter(game=>game.correct>0).sort((a,b)=>b.correct-a.correct||b.correct/(b.correct+b.incorrect)-a.correct/(a.correct+a.incorrect)||a.game.localeCompare(b.game)).slice(0,3);
  return <div className={'player-home'+(secret?' player-home--secret':'')}>
   <section className="player-home-hero" aria-labelledby="player-home-title">
    <div className="player-home-copy"><span className="player-home-kicker">TYQUIZZ <span>✦</span> PROFIL JOUEUR</span><h1 id="player-home-title">À toi de jouer,<br/><em>{firstName}.</em></h1><p>20 questions pour grimper au classement.</p><button className="player-home-play" onClick={onPlay}>Lancer une partie <span aria-hidden="true">↗</span></button></div>
@@ -53,9 +51,8 @@ export function Dashboard({onPlay,secret,secretBurst,onTrophyTap}:Props){
    </>}
   </section>
 
-  <section className="player-games" aria-label="Tes résultats par jeu"><div className="player-section-head"><span>02 / RÉSULTATS</span><h2>Tes jeux</h2></div>
-   {data?.games.length?<><div className="player-game-list">{data.games.slice(0,3).map((stats,i)=><GameResult key={stats.game} stats={stats} place={i+1}/>)}</div>{data.games.length>3&&<details className="player-game-more"><summary>Voir tous les jeux <span>{data.games.length-3} autres</span></summary><div className="player-game-list">{data.games.slice(3).map((stats,i)=><GameResult key={stats.game} stats={stats} place={i+4}/>)}</div></details>}</>:data?<div className="player-home-empty"><strong>Pas encore de score à afficher.</strong><p>Termine une partie : tes jeux et tes étoiles apparaîtront ici.</p><button onClick={onPlay}>Première partie ↗</button></div>:null}
-   <p className="player-games-note">Les cases du petit bac comptent chacune comme une réponse.</p>
+  <section className="player-games" aria-label="Tes trois meilleurs jeux"><div className="player-section-head"><span>02 / TES RÉUSSITES</span><h2>Top 3 des jeux</h2></div>
+   {bestGames.length?<div className="player-game-list">{bestGames.map((stats,i)=><GameResult key={stats.game} stats={stats} place={i+1}/>)}</div>:data?<div className="player-home-empty"><strong>Pas encore de bonne réponse.</strong><p>Termine une partie pour remplir ton top 3.</p><button onClick={onPlay}>Jouer ↗</button></div>:null}
   </section>
  </div>;
 }

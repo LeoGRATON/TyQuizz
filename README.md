@@ -18,11 +18,13 @@ npm.cmd run dev
 
 Ouvre **http://127.0.0.1:5173/**. `dev` lance maintenant l'API sur le port 3100 et l'interface Vite sur le port 5173 dans le même terminal. Arrête-les avec `Ctrl+C`. Les commandes `db:setup` et `install` ne sont nécessaires qu'à la première installation (ou après une mise à jour des données ou dépendances).
 
-Après cette mise à jour, relance `npm.cmd run db:setup` une fois pour ajouter les banques de logique, animaux, portraits flous et logos. Les photos et logos sont servis depuis `public/games/`, sans chargement d'images externes pendant une partie. Les angles à dessiner, couleurs, défis de réflexe et nuages de points sont générés à chaque manche.
+Les questions d'animaux, de portraits et de logos sont lues directement depuis leurs fichiers JSON à chaque nouveau tirage. Les images sont servies depuis `public/games/`, sans chargement externe pendant une partie. Les angles, couleurs, défis de réflexe et nuages de points sont générés à chaque manche.
 
 Chaque manche de 20 questions comprend les nouveaux modes. Une bonne réponse rapide vaut jusqu'à 10 points ; le score décroît progressivement jusqu'à 1 point à la fin du chrono. Pour la carte, l'angle, la couleur, la mémoire et le Petit bac, la précision ou le nombre de cases validées multiplie ce score. Une réponse fausse ou passée vaut 0. Le défi « dernier clic » récompense le dernier joueur à cliquer et reste ouvert jusqu'à la fin du chrono.
 
-Sources des photos conservées localement : animaux [Unsplash](https://unsplash.com/), portrait d'[Albert Einstein](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/) sur NobelPrize.org, portrait historique de [Marie Curie](https://www.geschiedenisinminifiguren.nl/per-tijdvak/1900-1950-wereldoorlogen/1900-1940/marie-curie). Les logos incomplets sont découpés à partir des [tracés de marque Simple Icons](https://github.com/simple-icons/simple-icons), conservés dans `assets/logo-sources/`. `npm.cmd run logos:build` régénère leurs versions de jeu.
+Sources des photos conservées localement : animaux [Unsplash](https://unsplash.com/) et images déjà utilisées dans le classement, portrait d'[Albert Einstein](https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/) sur NobelPrize.org, portrait historique de [Marie Curie](https://www.geschiedenisinminifiguren.nl/per-tijdvak/1900-1950-wereldoorlogen/1900-1940/marie-curie). Les logos sont issus des [tracés de marque Simple Icons](https://github.com/simple-icons/simple-icons). `npm.cmd run logos:build` régénère leurs versions de jeu.
+
+La carte du jeu « Capitales du monde » et ses points proviennent de [Natural Earth](https://github.com/nvkelso/natural-earth-vector), jeu de données du domaine public. `node scripts/build-world-capitals.mjs` régénère `public/games/world.svg` et `worldCapital.json` depuis les données conservées dans `data/natural-earth/`.
 
 Sur certains Windows, PowerShell bloque `npm.ps1` et `npm run dev` échoue avec `PSSecurityException`. Utilise `npm.cmd` comme ci-dessus : il n'est pas nécessaire de modifier la politique d'exécution de PowerShell. Dans un terminal `cmd`, `npm run dev` fonctionne aussi.
 
@@ -41,6 +43,7 @@ Pour un déploiement, configure les quatre variables `VITE_FIREBASE_*` lors du b
 ## Jouer en ligne depuis ce PC (ngrok)
 
 Les salons vivent dans la mémoire de l'API : l'application doit tourner sur un seul serveur. Pour jouer avec des amis à distance, ce PC sert de serveur et ngrok l'expose en HTTPS.
+
 
 1. Crée un compte sur [ngrok](https://dashboard.ngrok.com/signup), puis enregistre ton jeton une seule fois : `ngrok config add-authtoken TON_JETON`.
 2. Dans **Domains**, récupère ton domaine gratuit (par exemple `xxx.ngrok-free.app`) et renseigne-le dans `.env` : `NGROK_DOMAIN=xxx.ngrok-free.app`.

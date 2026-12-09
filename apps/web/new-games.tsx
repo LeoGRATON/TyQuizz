@@ -1,9 +1,10 @@
 import {useEffect,useRef,useState} from 'react';
 import {PETIT_BAC_CATEGORIES} from '../../packages/shared/quiz';
 import {project,unproject} from '../../packages/shared/map';
+import {WORLD_WIDTH,WORLD_HEIGHT} from '../../packages/shared/world';
 
-export function Bac({letter,send,save,storageKey}:{letter:string,send:(s:string)=>void,save:(s:string)=>Promise<void>,storageKey:string}){
- const [words,setWords]=useState<string[]>(()=>JSON.parse(sessionStorage.getItem(storageKey)??'null')??PETIT_BAC_CATEGORIES.map(()=>''));
+export function Bac({letter,categories=PETIT_BAC_CATEGORIES as unknown as string[],send,save,storageKey}:{letter:string,categories?:string[],send:(s:string)=>void,save:(s:string)=>Promise<void>,storageKey:string}){
+ const [words,setWords]=useState<string[]>(()=>{try{const stored=JSON.parse(sessionStorage.getItem(storageKey)??'null');return Array.isArray(stored)&&stored.length===categories.length?stored:categories.map(()=>'')}catch{return categories.map(()=>'')}});
  const latest=useRef(save);latest.current=save;
  const queue=useRef(Promise.resolve());
  useEffect(()=>{
@@ -15,13 +16,15 @@ export function Bac({letter,send,save,storageKey}:{letter:string,send:(s:string)
  },[words,storageKey]);
  return <form className="bac-game" onSubmit={event=>{event.preventDefault();send(JSON.stringify(words))}}>
   <p>Un mot commençant par <strong>{letter}</strong> dans chaque catégorie. Celui qui a le plus de cases validées est classé premier ; à égalité, le plus rapide passe devant. Ta grille est sauvegardée pendant la saisie.</p>
-  <div className="bac-grid">{PETIT_BAC_CATEGORIES.map((label,i)=><label key={label}>{label}<input maxLength={80} value={words[i]} onChange={event=>setWords(words.map((word,j)=>j===i?event.target.value:word))} placeholder={`${label} en ${letter}`}/></label>)}</div>
+  <div className="bac-grid">{categories.map((label,i)=><label key={label}>{label}<input autoFocus={i===0} maxLength={80} value={words[i]} onChange={event=>setWords(words.map((word,j)=>j===i?event.target.value:word))} placeholder={`${label} en ${letter}`}/></label>)}</div>
   <button className="primary-action" disabled={!words.some(word=>word.trim())}>Remettre ma grille →</button>
  </form>;
 }
 
-export function MapGame({send}:{send:(value:string)=>void}){
+export function MapGame({send,save}:{send:(value:string)=>void,save:(value:string)=>Promise<void>}){
  const [pin,setPin]=useState<{x:number,y:number}|null>(null);
+ const latest=useRef(save);latest.current=save;
+ useEffect(()=>{if(!pin)return;const {lat,lng}=unproject(pin.x,pin.y);const timer=setTimeout(()=>void latest.current(lat.toFixed(3)+','+lng.toFixed(3)),100);return()=>clearTimeout(timer)},[pin]);
  const [view,setView]=useState({x:0,y:0,w:320,h:300});
  function zoom(factor:number,center=pin??{x:view.x+view.w/2,y:view.y+view.h/2}){
   setView(previous=>{
@@ -44,4 +47,21 @@ export function MapGame({send}:{send:(value:string)=>void}){
   <div className="map-footer"><span className="pin-status">{pin?'Repère placé':'Clique sur la carte pour choisir un point'}</span><button className="primary-action" disabled={!pin} onClick={submit}>Valider ma position →</button></div>
   <p className="map-scale">Le plus proche est classé premier, le plus rapide départage les égalités. Au-delà de 150 km : 0 point.</p>
  </div>;
+}
+
+export function WorldCapital({point,send,save}:{point:{x:number,y:number},send:(value:string)=>void,save:(value:string)=>Promise<void>}){
+ const [answer,setAnswer]=useState(''),[zoom,setZoom]=useState(1);
+ const input=useRef<HTMLInputElement>(null),latest=useRef(save);latest.current=save;
+ useEffect(()=>{input.current?.focus({preventScroll:true})},[]);
+ useEffect(()=>{if(!answer)return;const timer=setTimeout(()=>void latest.current(answer.trim()),100);return()=>clearTimeout(timer)},[answer]);
+ const width=WORLD_WIDTH/zoom,height=WORLD_HEIGHT/zoom;
+ const x=Math.max(0,Math.min(WORLD_WIDTH-width,point.x-width/2));
+ const y=Math.max(0,Math.min(WORLD_HEIGHT-height,point.y-height/2));
+ return <form className="world-capital-game" onSubmit={event=>{event.preventDefault();send(answer.trim())}}>
+  <p>Le point indique une capitale. Zoome pour regarder la région, puis écris son nom.</p>
+  <div className="world-map-frame"><div className="world-map-zoom" aria-label="Zoom de la carte"><button type="button" disabled={zoom>=8} onClick={()=>setZoom(Math.min(8,zoom*2))} aria-label="Zoomer sur le point">+</button><button type="button" disabled={zoom<=1} onClick={()=>setZoom(Math.max(1,zoom/2))} aria-label="Dézoomer">−</button></div>
+   <svg role="img" aria-label="Carte du monde avec la capitale à identifier marquée d’un point rose" viewBox={`${x} ${y} ${width} ${height}`}><image href="/games/world.svg" width={WORLD_WIDTH} height={WORLD_HEIGHT}/><circle cx={point.x} cy={point.y} r={11/zoom} fill="rgb(255 255 255 / .42)"/><circle cx={point.x} cy={point.y} r={5/zoom} fill="#ec4c83" stroke="#fff" strokeWidth={2/zoom}/></svg>
+  </div>
+  <div className="world-answer"><label htmlFor="world-capital-answer">Nom de la capitale</label><div className="answer-row"><input ref={input} id="world-capital-answer" autoComplete="off" maxLength={100} value={answer} onChange={event=>setAnswer(event.target.value)} placeholder="Écris la capitale ici"/><button className="primary-action">Envoyer →</button></div></div>
+ </form>;
 }

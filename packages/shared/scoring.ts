@@ -7,9 +7,9 @@ export type Family='speed'|'precision'|'reflection'|'special';
 
 /** Famille de chaque jeu. Culture G passe en ⚡ Rapidité quand la question a des propositions (QCM). */
 export const FAMILY_BY_GAME:Record<GameType,Family>={
- trueFalse:'speed',moreOrLess:'speed',flag:'speed',logo:'speed',animal:'speed',whoAmI:'speed',general:'reflection',
+ trueFalse:'speed',moreOrLess:'speed',flag:'speed',logo:'speed',animal:'speed',worldCapital:'speed',whoAmI:'speed',general:'reflection',
  map:'precision',angle:'precision',color:'precision',memory:'precision',ranking:'precision',
- definition:'reflection',rebus:'reflection',logic:'reflection',blurPhoto:'reflection',
+ definition:'reflection',rebus:'reflection',logic:'reflection',blurPhoto:'reflection',math:'reflection',
  petitBac:'special',reflex:'special',
 };
 export function familyOf(game:GameType,hasChoices:boolean):Family{
@@ -25,6 +25,17 @@ export const TRUE_FALSE_PENALTY=-1;
 export const TOP_POINTS=10;
 /** Seuil de bonne réponse à la carte. */
 export const MAP_MAX_KM=150;
+/** Écart maximal (distance RGB normalisée) avant qu'une couleur ne rapporte plus aucun point. */
+export const COLOR_MAX_DISTANCE=.22;
+
+export function colorQuality(target:string,guess:string){
+ const rgb=(hex:string)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ const wanted=rgb(target),given=rgb(guess);
+ const distance=Math.hypot(...wanted.map((channel,i)=>channel-given[i]))/(Math.sqrt(3)*255);
+ return Math.max(0,1-distance/COLOR_MAX_DISTANCE);
+}
+/** La couleur est un jeu de précision pure : la vitesse ne change pas le score. */
+export function colorPoints(quality:number){return Math.round(TOP_POINTS*quality)}
 
 export function coefFor(family:Family,difficulty:Difficulty=1){
  return family==='speed'?SPEED_BONUS*(DIFFICULTY_COEF[difficulty]??1):1;

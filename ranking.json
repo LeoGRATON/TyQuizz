@@ -548,7 +548,8 @@
       {
         "label": "Minecraft (version finale)",
         "value": 2011,
-        "displayValue": "sorti en 2011"
+        "displayValue": "sorti en 2011",
+        "imageUrl": "/games/ranking/minecraft.svg"
       },
       {
         "label": "Fortnite",

@@ -23,6 +23,8 @@ Les coefs (bonus et difficulté) ne s'appliquent **que** :
 - aux jeux de la famille ⚡ Rapidité ;
 - et uniquement si la réponse est juste (jamais sur le −1 du Vrai/Faux).
 
+La Couleur suit son propre barème : `arrondi(10 × max(0, 1 − distance RGB normalisée / 0,22))`. L'ordre d'arrivée n'intervient pas.
+
 Pour les autres familles, les deux coefs valent 1.
 
 ---
@@ -64,12 +66,13 @@ Si deux joueurs restent parfaitement à égalité (même précision et même mil
 
 | Famille | Jeux | Classement par | Coefs |
 |---|---|---|---|
-| ⚡ **Rapidité** | Vrai/Faux, Plus ou moins, Drapeau, Logo, Animal, Culture G (QCM), Qui suis-je | bonne réponse, puis vitesse | ✅ bonus + difficulté |
-| 🎯 **Précision** | Carte, Angle, Couleur, Mémoire, Classement | précision, puis vitesse | ❌ |
-| 🧠 **Réflexion** (validée par le MJ) | Définition, Rébus, Logique, Photo floue, Culture G (réponse libre) | réponse validée par le MJ, puis vitesse | ❌ |
-| 🎲 **Spéciaux** | Petit bac, Réflexe | voir §5 | ❌ |
+| ⚡ **Rapidité** | Vrai/Faux, Plus ou moins, Drapeau, Logo, Animal, Capitales du monde, Culture G (QCM), Qui suis-je | bonne réponse, puis vitesse | ✅ bonus + difficulté |
+| 🎯 **Précision** | Carte, Angle, Mémoire, Classement | précision, puis vitesse | ❌ |
+| 🎨 **Couleur** | Couleur | proximité absolue avec la cible ; la vitesse ne compte pas | ❌ |
+| 🧠 **Réflexion** | Définition, Rébus, Logique, Photo floue, Culture G (réponse libre), Calcul mental | réponse juste, puis vitesse ; calcul corrigé automatiquement | ❌ |
+| 🎲 **Spéciaux** | Petit bac, Réflexe | voir §5 | Petit bac : coef sur grille complète |
 
-Pour les jeux 🧠 Réflexion, le classement est recalculé pendant la correction, à chaque validation du MJ.
+Pour les réponses libres validées par le MJ, le classement est recalculé pendant la correction. Les calculs sont corrigés automatiquement.
 
 ---
 
@@ -102,12 +105,13 @@ Ce plafond garde le bonus intéressant sans qu'une seule question décide de tou
 | Vrai/Faux | ⚡ | 20 s | bon choix (sinon **−1**) | vitesse |
 | Plus ou moins | ⚡ | 20 s | bon choix | vitesse |
 | Drapeau | ⚡ | 30 s | bon pays | vitesse |
+| Capitales du monde | ⚡ | 40 s | bon nom de capitale | vitesse |
 | Logo | ⚡ | 25 s | bonne marque | vitesse |
 | Animal | ⚡ | 25 s | bon animal | vitesse |
 | Culture G (QCM) | ⚡ | 30 s | bon choix | vitesse |
 | Carte de France | 🎯 | 30 s | à 150 km ou moins | distance la plus courte |
 | Angle | 🎯 | 25 s | moins de 45° d'erreur | erreur la plus faible |
-| Couleur | 🎯 | 30 s | couleur assez proche (précision > 0) | couleur la plus proche |
+| Couleur | 🎨 | 30 s | de 0 à 10 points selon la proximité RGB ; 0 au-delà de 0,22 de distance normalisée | précision seule, sans rapidité |
 | Mémoire | 🎯 | 15 s | moins de 10 d'écart | écart le plus faible |
 | Classement | 🎯 | 45 s | au moins 1 élément bien placé | nombre d'éléments bien placés |
 | Définition | 🧠 | 30 s | validée par le MJ | vitesse |
@@ -116,7 +120,8 @@ Ce plafond garde le bonus intéressant sans qu'une seule question décide de tou
 | Photo floue | 🧠 | 30 s | validée par le MJ | vitesse |
 | Culture G (libre) | 🧠 | 30 s | validée par le MJ | vitesse |
 | Qui suis-je | ⚡ | 45 s | bonne réponse | vitesse (= moins d'indices affichés) |
-| Petit bac | 🎲 | 60 s | au moins 1 case validée | nombre de cases validées |
+| Petit bac | 🎲 | 60 s | 1 point par case validée ; si toutes les cases sont justes, total ×1,1 (moyen) ou ×1,25 (difficile), arrondi | sans classement par vitesse |
+| Mathématiques | 🧠 | 45 s | résultat exact | vitesse |
 | Réflexe « premier » | 🎲 | 12 s | bonne touche | le plus rapide |
 | Réflexe « dernier » | 🎲 | 12 s | a cliqué | le plus tard (le dernier clic est 1er) |
 

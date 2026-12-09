@@ -1,5 +1,9 @@
 [
- {"id":"animal-001","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chien","imageUrl":"/games/animal-dog.jpg"},
- {"id":"animal-002","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chat","imageUrl":"/games/animal-cat.jpg"},
- {"id":"animal-003","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Éléphant","imageUrl":"/games/animal-elephant.jpg"}
+ {"id":"animal-chien","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chien","imageUrl":"/games/animals/chien.jpg"},
+ {"id":"animal-chat","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Chat","imageUrl":"/games/animals/chat.webp"},
+ {"id":"animal-elephant","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Éléphant","aliases":["Elephant"],"imageUrl":"/games/animals/elephant.jpg"},
+ {"id":"animal-girafe","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Girafe","imageUrl":"/games/animals/girafe.webp"},
+ {"id":"animal-lion","game":"animal","difficulty":1,"question":"Quel animal vois-tu ?","answer":"Lion","imageUrl":"/games/animals/lion.webp"},
+ {"id":"animal-loup","game":"animal","difficulty":2,"question":"Quel animal vois-tu ?","answer":"Loup","imageUrl":"/games/animals/loup.webp"},
+ {"id":"animal-ours-polaire","game":"animal","difficulty":2,"question":"Quel animal vois-tu ?","answer":"Ours polaire","aliases":["Ours blanc"],"imageUrl":"/games/animals/ours-polaire.webp"}
 ]

@@ -17,6 +17,7 @@ export function Trophy() {
 const marks: Record<Playable['game'],string> = {
  flag:'M14 55V10q9-6 18 0t20 0v23q-10 6-20 0t-18 0',
  map:'M32 54S15 35 15 23a17 17 0 1 1 34 0c0 12-17 31-17 31z M26 23a6 6 0 1 0 12 0 6 6 0 1 0-12 0',
+ worldCapital:'M32 7a25 25 0 1 0 0 50 25 25 0 1 0 0-50 M7 32h50 M32 7q-17 25 0 50M32 7q17 25 0 50M44 21a4 4 0 1 0 0 8 4 4 0 1 0 0-8',
  petitBac:'M12 12h40v40H12z M12 24h40 M12 38h40 M29 12v40',
  definition:'M12 51 27 13l15 38 M18 36h18 M44 20h12m-12 9h12',
  trueFalse:'M8 30l8 9 16-21 M39 24l16 16m0-16L39 40',
@@ -32,7 +33,8 @@ const marks: Record<Playable['game'],string> = {
  angle:'M12 51h40 M12 51V11 M12 51l33-30 M19 43q12-1 17-11',
  reflex:'M32 6v26l13-10 M32 32l-9 24',
  color:'M32 8a24 24 0 1 0 24 24q0-5-8-5h-8q-8 0-5-8 3-11-3-11z',
- memory:'M12 14h40v36H12z M20 23h2m12 0h2m8 7h2M20 39h2m12 0h2'
+ memory:'M12 14h40v36H12z M20 23h2m12 0h2m8 7h2M20 39h2m12 0h2',
+ math:'M10 19h20m-10-10v20 M37 14h18m-18 17h18 M37 43h18m-18 10h18'
 };
 export function GameMark({game}:{game:Playable['game']}) {
  return <svg viewBox="0 0 64 64" aria-hidden="true"><path d={marks[game]} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round"/></svg>

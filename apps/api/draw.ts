@@ -1,5 +1,5 @@
 import {randomInt} from 'node:crypto';
-import {PETIT_BAC_LETTERS,type Playable} from '../../packages/shared/quiz';
+import {PETIT_BAC_LETTERS,PETIT_BAC_PAIRS,PETIT_BAC_CATEGORIES,PETIT_BAC_RANDOM_CATEGORIES,type Playable} from '../../packages/shared/quiz';
 
 // Nombre de grilles de Petit bac garanties dans chaque partie de 20 questions.
 export const PETIT_BAC_PER_ROUND=2;
@@ -31,9 +31,13 @@ export function drawRound(pool:Playable[],history:readonly string[]=[]):Playable
  const letters:Playable[]=PETIT_BAC_LETTERS.map(letter=>({
   id:'petitBac-'+letter,game:'petitBac',letter,difficulty:2,durationSec:60
  }));
- // Les lettres les moins récemment jouées passent en premier : elles tournent sur toutes les parties.
- const chosen:Playable[]=[...oldestFirst(letters).slice(0,PETIT_BAC_PER_ROUND),...generated()];
- for(const game of ['logic','animal','blurPhoto','logo'] as const){
+ for(const pair of PETIT_BAC_PAIRS)letters.push({id:'petitBac-'+pair,game:'petitBac',letter:pair,difficulty:3,durationSec:60});
+ // Deux grilles au maximum ; une grille à deux lettres n'arrive qu'environ une partie sur cinq.
+ const singles=oldestFirst(letters.filter(q=>(q as Extract<Playable,{game:'petitBac'}>).letter.length===1));
+ const pairs=oldestFirst(letters.filter(q=>(q as Extract<Playable,{game:'petitBac'}>).letter.length===2));
+ const bac=randomInt(5)===0?[singles[0],pairs[0]]:singles.slice(0,PETIT_BAC_PER_ROUND);
+ const chosen:Playable[]=[...bac.map(q=>({...q,categories:[...PETIT_BAC_CATEGORIES,...shuffle([...PETIT_BAC_RANDOM_CATEGORIES]).slice(0,randomInt(2,4))]} as Playable)),...generated()];
+ for(const game of ['logic','animal','blurPhoto','logo','math','worldCapital'] as const){
   const next=oldestFirst(pool.filter(q=>q.game===game))[0];if(next)chosen.push(next);
  }
  const chosenIds=new Set(chosen.map(q=>q.id));

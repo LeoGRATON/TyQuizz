@@ -1,10 +1,7 @@
 import {mkdirSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
 import * as icons from 'simple-icons';
-import {svgPathBbox} from 'svg-path-bbox';
 
-// Banque du jeu « Logo incomplet ».
-// Les formes viennent de Simple Icons (CC0, ~3 500 logos) : chaque énigme masque une bande du tracé
-// d'origine, sans redessiner le logo. Pour ajouter une marque : une ligne ici, puis `npm run logos:build`.
+// Banque de logos sans nom de marque visible, affichés entièrement.
 // Format : slug Simple Icons | réponse | variantes acceptées (séparées par ;) | difficulté 1-3
 const BRANDS=`
 nike|Nike||1
@@ -186,22 +183,10 @@ smart|Smart||3
 paramountplus|Paramount+|Paramount Plus;Paramount|3
 `.trim().split('\n').map(line=>{const [slug,answer,aliases,difficulty]=line.split('|');return {slug,answer,aliases:aliases?aliases.split(';'):[],difficulty:Number(difficulty)}});
 
-// Masques réglés à la main (repère 24×24) quand le masque automatique ne convient pas.
-const GAPS={nike:{x:9,y:7,width:5,height:10},mcdonalds:{x:13,y:0,width:8,height:9},cocacola:{x:8,y:7,width:5,height:11},
- ubereats:{x:9,y:0,width:7,height:24},lufthansa:{x:13,y:0,width:11,height:24},snapchat:{x:9,y:0,width:6,height:24}};
+const PICTOGRAMS=new Set(`nike adidas puma mcdonalds starbucks redbull apple android playstation youtube netflix spotify facebook instagram whatsapp snapchat tiktok x paypal mastercard carrefour renault peugeot citroen volkswagen bmw audi toyota ferrari tesla airbnb gmail googlemaps googlechrome firefox wikipedia reebok underarmour steam twitch discord deezer pinterest reddit telegram messenger tripadvisor porsche lamborghini ford fiat honda hyundai kia nissan mazda volvo suzuki jeep mini opel chevrolet mitsubishi subaru skoda seat dacia bugatti maserati mclaren astonmartin ducati vespa shell hp intel amd nvidia safari applemusic shazam tinder duolingo waze dropbox ups dhl fedex hermes monster spacex airbus nikon soundcloud strava garmin fitbit signal duckduckgo ktm cadillac bentley`.split(' '));
+const WORDMARKS=new Set(`x bmw porsche bugatti astonmartin ferrari lamborghini vespa dhl ups hp intel amd airbus spacex garmin fitbit hermes nikon ford fiat kia nissan volvo jeep mini mclaren ducati fedex`.split(' '));
 
 const bySlug=new Map(Object.values(icons).filter(icon=>icon&&typeof icon==='object'&&'slug' in icon).map(icon=>[icon.slug,icon]));
-// Petit générateur déterministe : la même marque garde toujours le même masque.
-const seeded=slug=>{let h=2166136261;for(const c of slug)h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>((h=Math.imul(h^(h>>>15),2246822507)>>>0)%1000)/1000};
-const r1=n=>Math.round(n*10)/10;
-
-/** Bande cachée au milieu du logo : verticale sur un logo large (mot), sinon verticale ou horizontale. */
-function autoGap(slug,path){
- const [x0,y0,x1,y1]=svgPathBbox(path),w=x1-x0,h=y1-y0,rand=seeded(slug);
- const vertical=w/h>1.6||rand()<.5;
- if(vertical){const width=w*(w/h>1.6?.22:.3),x=x0+w*(.3+rand()*.25);return {x:r1(x),y:0,width:r1(width),height:24}}
- const height=h*.3,y=y0+h*(.3+rand()*.25);return {x:0,y:r1(y),width:24,height:r1(height)};
-}
 /** Couleur de la marque, foncée si elle est trop claire pour le fond blanc. */
 function ink(hex){
  const [r,g,b]=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255);
@@ -210,15 +195,13 @@ function ink(hex){
 
 mkdirSync('public/games/logos',{recursive:true});
 for(const file of readdirSync('public/games/logos'))rmSync('public/games/logos/'+file);
-const questions=BRANDS.map(({slug,answer,aliases,difficulty})=>{
+const questions=BRANDS.filter(({slug})=>PICTOGRAMS.has(slug)&&!WORDMARKS.has(slug)).map(({slug,answer,aliases,difficulty})=>{
  const icon=bySlug.get(slug);if(!icon)throw Error(`Logo absent de Simple Icons : ${slug}`);
- const gap=GAPS[slug]??autoGap(slug,icon.path);
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 28 28" role="img" aria-label="Logo incomplet">
-  <clipPath id="visible"><path clip-rule="evenodd" d="M-2-2h28v28h-28z M${gap.x} ${gap.y}h${gap.width}v${gap.height}h-${gap.width}z"/></clipPath>
-  <path d="${icon.path}" fill="${ink(icon.hex)}" clip-path="url(#visible)"/>
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 28 28" role="img" aria-label="Logo à identifier">
+  <path d="${icon.path}" fill="${ink(icon.hex)}"/>
 </svg>\n`;
  writeFileSync(`public/games/logos/${slug}.svg`,svg);
- return {id:'logo-'+slug,game:'logo',theme:'marques',difficulty,question:'Quelle marque se cache derrière ce logo incomplet ?',answer,...(aliases.length?{aliases}:{}),imageUrl:`/games/logos/${slug}.svg`};
+ return {id:'logo-'+slug,game:'logo',theme:'marques',difficulty,question:'À quelle marque appartient ce logo ?',answer,...(aliases.length?{aliases}:{}),imageUrl:`/games/logos/${slug}.svg`};
 });
 writeFileSync('logo.json','[\n'+questions.map(q=>' '+JSON.stringify(q)).join(',\n')+'\n]\n');
 console.log(`${questions.length} logos générés.`);

@@ -16,7 +16,7 @@ export type GameType =
   | 'rebus'        // 7. Rébus
   | 'trueFalse'    // 8. Vrai ou faux
   | 'whoAmI'       // 9. Qui suis-je
-  | 'moreOrLess';  // 10. Plus ou moins
+  | 'moreOrLess' | 'math' | 'worldCapital';  // 10. Plus ou moins, calculs et capitales
 
 /** Champs communs à toutes les questions */
 interface BaseQuestion {
@@ -57,14 +57,16 @@ export const PETIT_BAC_CATEGORIES = [
   'Sport',
   'Objet',
   'Fruit / Légume',
-  'Capitale mondiale',
 ] as const;
+export const PETIT_BAC_RANDOM_CATEGORIES = ['Pays','Ville','Marque','Film ou série','Personnage fictif','Plante','Instrument de musique','Plat ou aliment','Vêtement','Lieu','Verbe','Artiste (nom de famille)'] as const;
 
 export const PETIT_BAC_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVW'.split(''); // sans X, Y, Z
+export const PETIT_BAC_PAIRS = ['LA','RE','MA','PA','CO','CH','DE','TO','BA','CA'];
 
 export interface PetitBacQuestion extends BaseQuestion {
   game: 'petitBac';
   letter: string;        // tirée au sort à la génération de la manche
+  categories?: string[];
   durationSec: number;   // ex: 90
 }
 
@@ -97,6 +99,8 @@ export interface AngleQuestion extends BaseQuestion {game:'angle'; degrees:numbe
 export interface ReflexQuestion extends BaseQuestion {game:'reflex'; mode:'firstKey'|'lastClick'; key?:string}
 export interface ColorQuestion extends BaseQuestion {game:'color'; hex:string}
 export interface MemoryQuestion extends BaseQuestion {game:'memory'; count:number; dots:{x:number,y:number}[]}
+export interface MathQuestion extends BaseQuestion {game:'math'; question:string; answer:string; explanation?:string}
+export interface WorldCapitalQuestion extends BaseQuestion {game:'worldCapital'; answer:string; aliases?:string[]; country:string; lat:number; lng:number}
 
 // ------------------------------------------------------------
 // 5. Classement — 5 éléments à remettre dans l'ordre
@@ -179,6 +183,8 @@ export type Question =
   | DefinitionQuestion
   | BlurPhotoQuestion
   | VisualQuestion | AngleQuestion | ReflexQuestion | ColorQuestion | MemoryQuestion
+  | MathQuestion
+  | WorldCapitalQuestion
   | RankingQuestion
   | GeneralQuestion
   | RebusQuestion
@@ -193,6 +199,8 @@ export const CORRECTION_BY_GAME: Record<GameType, Correction> = {
   definition: 'gameMaster',
   blurPhoto: 'gameMaster',
   logic:'gameMaster',animal:'gameMaster',logo:'gameMaster',angle:'auto',reflex:'auto',color:'auto',memory:'auto',
+  math:'auto',
+  worldCapital:'auto',
   ranking: 'auto',
   general: 'gameMaster', // 'auto' si la question a des `choices`
   rebus: 'gameMaster',

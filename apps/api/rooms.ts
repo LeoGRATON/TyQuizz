@@ -4,14 +4,15 @@ import type {FastifyInstance} from 'fastify';
 import type {Playable} from '../../packages/shared/quiz';
 import type {Challenge,Mark,Player,Sheet,Snapshot} from '../../packages/shared/match';
 import {PETIT_BAC_CATEGORIES,haversineKm} from '../../packages/shared/quiz';
-import {MAP_MAX_KM,TRUE_FALSE_PENALTY,coefFor,familyOf,rankPoints} from '../../packages/shared/scoring';
+import {worldPoint} from '../../packages/shared/world';
+import {MAP_MAX_KM,TRUE_FALSE_PENALTY,DIFFICULTY_COEF,colorPoints,colorQuality,coefFor,familyOf,rankPoints} from '../../packages/shared/scoring';
 import {initializeApp,getApps} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 declare module 'fastify' {
  interface FastifyRequest {firebaseUid?:string;firebaseName?:string;firebaseEmail?:string}
 }
-const durations={flag:30,petitBac:60,map:30,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:12,color:30,memory:15};
-type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
+const durations={flag:30,petitBac:60,map:30,worldCapital:40,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:12,color:30,memory:15,math:45};
+type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,draftRevisions:Map<string,number>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
 type Room={admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
 type Identity={uid:string,name?:string,email?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
@@ -19,16 +20,18 @@ function normalize(s:string){return s.trim().normalize('NFD').replace(/\p{M}/gu,
 function turn(q:Playable):Turn {
  let title:string,solution:string,choices:string[]|undefined,clues:string[]|undefined,aliases:string[]=[];
  let judge:Turn['accept']|undefined,placed:Turn['placed'];
- let image:string|undefined,picture:string|undefined,detail:string|undefined,letter:string|undefined,context:string|undefined,choiceImages:Record<string,string>|undefined;
+ let image:string|undefined,picture:string|undefined,detail:string|undefined,letter:string|undefined,context:string|undefined,choiceImages:Record<string,string>|undefined,categories:string[]|undefined,sequence:string[]|undefined;
  switch(q.game){
- case 'petitBac':letter=q.letter;title='Petit bac · Lettre '+letter;solution='Un mot de la bonne catégorie commençant par '+letter;break;
+ case 'petitBac':letter=q.letter;categories=q.categories??[...PETIT_BAC_CATEGORIES];title='Petit bac · '+letter;solution='Un mot de la bonne catégorie commençant par '+letter;break;
  case 'definition':title='Que signifie « '+q.word+' » ?';solution=q.definition;break;
  case 'flag':title='À quel pays appartient ce drapeau ?';image=q.code;solution=q.answer;aliases=q.aliases;break;
  case 'map':title='Place '+q.city+' sur la carte';solution=q.city+' · '+q.department;break;
+ case 'worldCapital':title='Quelle capitale est indiquée sur la carte ?';solution=q.answer;aliases=q.aliases??[];detail=q.country;break;
  case 'trueFalse':title=q.statement;choices=['Vrai','Faux'];solution=choices[q.answer?0:1];break;
  case 'moreOrLess':title=q.question;choices=[q.a.label,q.b.label];solution=q[q.answer].label;break;
  case 'general':title=q.question;solution=q.answer;aliases=q.aliases??[];choices=q.choices;break;
- case 'logic':case 'animal':case 'logo':title=q.question;solution=q.answer;aliases=q.aliases??[];choices=q.choices;picture=q.imageUrl;detail=q.explanation;break;
+ case 'logic':case 'animal':case 'logo':title=q.game==='logic'&&q.id.startsWith('logic-suite-')?'Quel nombre complète la suite ?':q.question;solution=q.answer;aliases=q.aliases??[];choices=q.choices;picture=q.imageUrl;detail=q.explanation;sequence=q.game==='logic'?q.question.match(/-?\d+(?:\s*[,;→]\s*-?\d+){2,}/)?.[0].split(/\s*[,;→]\s*/):undefined;break;
+ case 'math':title=q.question;solution=q.answer;detail=q.explanation;break;
  case 'blurPhoto':title='Quelle personnalité se cache derrière cette photo floue ?';solution=q.answer;aliases=q.aliases??[];picture=q.imageUrl;detail=q.imageCredit;break;
  case 'angle':title='Dessine un angle de '+q.degrees+'°';solution=q.degrees+'°';break;
  case 'color':title='Reproduis cette couleur';solution=q.hex.toUpperCase();break;
@@ -45,7 +48,7 @@ function turn(q:Playable):Turn {
  judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);
  placed=s=>s.split(' → ').filter((label,i)=>values.get(label)===sorted[i]?.value).length/sorted.length;break}
  }
- return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:undefined},solution,placed,coef:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
+ return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),draftRevisions:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,categories,sequence,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,worldPoint:q.game==='worldCapital'?worldPoint(q.lat,q.lng):undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:q.game==='animal'?8:undefined},solution,placed,coef:q.game==='petitBac'?DIFFICULTY_COEF[q.difficulty]:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
 }
 function duration(r:Room){return durations[r.turns[r.index].public.game]*1000}
 function advance(r:Room,start:number){const t=r.turns[r.index];for(const [id,m] of t.drafts)if(!t.marks.has(id))t.marks.set(id,m);if(r.index+1===r.turns.length){r.phase='review';r.reviewIndex=0}else {r.index++;r.start=start+(r.turns[r.index].public.game==='reflex'?1500:0)}}
@@ -63,12 +66,14 @@ function sheet(t:Turn,players:string[]):Sheet {
   return {id,scores,score,time:lastClick?-m.elapsed:m.elapsed};
  });
  const points=rankPoints(entries,players.length,t.coef,trueFalse?TRUE_FALSE_PENALTY:0);
+ if(t.public.game==='petitBac')for(const id of players){const cells=t.marks.get(id)?.cells;points[id]=cells?cells.filter(cell=>cell.correct).length+(cells.length>0&&cells.every(cell=>cell.correct)?Math.round(cells.length*(t.coef-1)):0):0}
+ if(t.public.game==='color')for(const id of players)points[id]=colorPoints(t.marks.get(id)?.quality??0);
  for(const id of players){
   const m=t.marks.get(id);
   if(m)marks[id]={...m,points:points[id]};
   else if(trueFalse)marks[id]={value:'',correct:false,elapsed:durations.trueFalse*1000,points:TRUE_FALSE_PENALTY};
  }
- return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex'].includes(t.public.game),map:t.map,flag:t.public.image,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,marks};
+ return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex','math','worldCapital'].includes(t.public.game),map:t.map,worldPoint:t.public.worldPoint,flag:t.public.image,color:t.public.color,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,categories:t.public.categories,rankingImages:t.public.game==='ranking'?t.solution.split(' → ').map(label=>({label,url:t.public.choiceImages?.[label]??''})).filter(item=>item.url):undefined,marks};
 }
 export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,firebaseProjectId:string,verifyIdentity?:(token:string)=>Promise<Identity>){
  const verify=verifyIdentity??(async(token:string)=>{
@@ -106,6 +111,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
   const now=Date.now();tick(r,now);const b=req.body??{};
   if(action==='join'){
    if(r.phase!=='lobby')fail('La partie a déjà commencé.');
+   if([...r.playerUids.values()].includes(req.firebaseUid!))fail('Ce compte participe déjà à ce salon.',409);
    if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>32)fail('Choisis un pseudo de 1 à 32 caractères.');
    const name=b.name.trim();if([...r.players.values()].some(p=>normalize(p.name)===normalize(name)))fail('Ce pseudo est déjà pris.');
    const token=randomUUID(),id=randomUUID();r.players.set(token,{id,name,ready:false,badge:badges.get(req.firebaseUid!)});r.playerUids.set(token,req.firebaseUid!);r.activity=now;return {code,token,id};
@@ -140,10 +146,8 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
    }
    if(!skipped&&t.public.game==='color'){
     if(!/^#[0-9a-f]{6}$/i.test(value))fail('Couleur invalide.');
-    const rgb=(hex:string)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
-    const wanted=rgb(t.public.color!),given=rgb(value);
-    const distance=Math.hypot(...wanted.map((channel,i)=>channel-given[i]))/(Math.sqrt(3)*255);
-    mark.quality=Math.max(0,1-distance*2.5);mark.correct=distance<.08;
+    mark.quality=colorQuality(t.public.color!,value);
+    mark.correct=mark.quality>0;
    }
    if(!skipped&&t.public.game==='memory'){
     if(now-r.start<3000)fail('Attends la fin de l’image.');
@@ -155,11 +159,9 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     mark.correct=true;
    }
    if(!skipped&&t.placed)mark.quality=t.placed(value);
-   if(action==='draft'&&!t.public.letter)fail('Brouillon indisponible.');
-   if(action==='draft'&&!value)fail('Brouillon invalide.');
    if(!skipped&&t.public.letter){
     let words:unknown;try{words=JSON.parse(value)}catch{fail('Grille invalide.')}
-    if(!Array.isArray(words)||words.length!==PETIT_BAC_CATEGORIES.length||!words.every(w=>typeof w==='string'&&w.length<=80))fail('Grille invalide.');
+    if(!Array.isArray(words)||words.length!==t.public.categories?.length||!words.every(w=>typeof w==='string'&&w.length<=80))fail('Grille invalide.');
     mark.cells=words.map(word=>({word:word.trim(),correct:false}));mark.value='Grille';
    }
    if(!skipped&&t.map){
@@ -168,17 +170,21 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     const km=haversineKm(coords[0],coords[1],t.map.lat,t.map.lng);
     mark.distanceKm=km;mark.correct=km<=MAP_MAX_KM;mark.value=value;
    }
-   if(action==='draft')t.drafts.set(player.id,mark);else t.marks.set(player.id,mark);
+   if(action==='draft'){
+    const revision=typeof b.revision==='number'&&Number.isSafeInteger(b.revision)&&b.revision>=0?b.revision:0;
+    if(revision>=(t.draftRevisions.get(player.id)??-1)){t.drafts.set(player.id,mark);t.draftRevisions.set(player.id,revision)}
+   }else t.marks.set(player.id,mark);
    if(t.marks.size===r.players.size&&t.public.reflexMode!=='lastClick')advance(r,now);
   }else if(action==='verdict'){
    if(r.phase!=='review'||b.index!==r.reviewIndex||typeof b.player!=='string'||typeof b.correct!=='boolean')fail('Correction invalide.');
-   const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(r.turns[b.index].public.choices||r.turns[b.index].map||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;
+   const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(r.turns[b.index].public.choices||r.turns[b.index].map||['angle','color','memory','reflex','math','worldCapital'].includes(r.turns[b.index].public.game)||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;
   }else if(action==='restart'){
    // Nouvelle partie avec les mêmes joueurs, sans repasser par la salle d'attente.
    if(r.phase!=='published')fail('La partie n’est pas terminée.');
    const pool=await draw();if(pool.length!==20)fail('Il faut 20 questions actives.');
    if(r.phase!=='published')fail('Nouvelle partie déjà lancée.');
    r.turns=pool.map(turn);r.index=0;r.reviewIndex=0;r.round++;r.phase='playing';r.start=Date.now()+(r.turns[0].public.game==='reflex'?1500:0);
+  }else if(action==='previous'){if(r.phase!=='review')fail('Correction indisponible.');r.reviewIndex=Math.max(0,r.reviewIndex-1)
   }else if(action==='next'){if(r.phase!=='review')fail('Correction indisponible.');if(r.reviewIndex+1===r.turns.length){
     r.phase='published';
     const ids=[...r.players.values()].map(p=>p.id),sheets=r.turns.map(t=>sheet(t,ids));

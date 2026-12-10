@@ -17,7 +17,7 @@ function useDraft(value:string,save:(value:string)=>Promise<void>){
 function Answer({q,send,save}:Props){
  const [text,setText]=useState('');
  useDraft(text,save);
- if(q.choices?.length)return <div className="choice-grid" aria-label="Propositions de réponse">{q.choices.map((value,i)=><button type="button" className="choice-button" key={value} onClick={()=>send(value)}><span className="choice-letter" aria-hidden="true">{String.fromCharCode(65+i)}</span><span>{value}</span><span className="choice-arrow" aria-hidden="true">↗</span></button>)}</div>;
+ if(q.choices?.length)return <div className="choice-grid" aria-label="Propositions de réponse">{q.choices.map((value,i)=><button type="button" className="choice-button" key={value} onClick={()=>send(value)}><span className="choice-letter" aria-hidden="true">{String.fromCharCode(65+i)}</span><span>{value}</span></button>)}</div>;
  return <form className="answer-form" onSubmit={event=>{event.preventDefault();send(text.trim())}}>
   <label htmlFor="answer-input">Ta réponse</label>
   <div className="answer-row"><input id="answer-input" autoFocus autoComplete="off" maxLength={500} value={text} onChange={event=>setText(event.target.value)} placeholder="Écris ta réponse ici"/><button className="primary-action">Envoyer →</button></div>
@@ -65,7 +65,7 @@ function Reflex({q,send}:Props){
  const [ready,setReady]=useState(false);
  useEffect(()=>{if((q.elapsed??0)>=0){setReady(true);return}const timer=setTimeout(()=>setReady(true),-(q.elapsed??0));return()=>clearTimeout(timer)},[q.elapsed]);
  useEffect(()=>{if(q.reflexMode!=='firstKey'||!ready)return;const handler=(event:KeyboardEvent)=>{if(event.key.toUpperCase()===q.key){event.preventDefault();send(q.key!)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[q.reflexMode,q.key,send,ready]);
- return <div className="reflex-game">{q.reflexMode==='firstKey'?<><p>{ready?'Appuie sur la touche indiquée, le plus vite possible.':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send(q.key!)}><span className="choice-letter">{q.key}</span>Appuyer sur {q.key}<span className="choice-arrow" aria-hidden="true">↗</span></button><small>Sur téléphone, touche le bouton.</small></>:<><p>{ready?'Le dernier joueur à cliquer gagne. Surveille le chrono !':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send('clic')}><span className="choice-letter">●</span>Cliquer maintenant<span className="choice-arrow" aria-hidden="true">↗</span></button></>}</div>;
+ return <div className="reflex-game">{q.reflexMode==='firstKey'?<><p>{ready?'Appuie sur la touche indiquée, le plus vite possible.':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send(q.key!)}><span className="choice-letter">{q.key}</span>Appuyer sur {q.key}</button><small>Sur téléphone, touche le bouton.</small></>:<><p>{ready?'Le dernier joueur à cliquer gagne. Surveille le chrono !':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send('clic')}><span className="choice-letter">●</span>Cliquer maintenant</button></>}</div>;
 }
 
 const registry:Record<Challenge['game'],ComponentType<Props>>={

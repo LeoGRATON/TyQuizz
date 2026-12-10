@@ -3,7 +3,7 @@ import {and,desc,eq,inArray,sql} from 'drizzle-orm';
 import type {FastifyInstance} from 'fastify';
 import {db,images,questions} from './db';
 import type {Playable} from '../../packages/shared/quiz';
-import {MAX_IMAGE_BYTES,imageTypes,rebusKinds,whoAmICategories,type RebusKind,type Submission,type WhoAmICategory} from '../../packages/shared/submissions';
+import {MAX_ALIASES,MAX_IMAGE_BYTES,RANKING_SIZE,blurLevels,imageTypes,rebusKinds,whoAmICategories,type BlurLevel,type RebusKind,type Submission,type WhoAmICategory} from '../../packages/shared/submissions';
 
 const sources={pending:'submission:pending',accepted:'submission:accepted',rejected:'submission:rejected'};
 const IMAGE_PATH='/api/images/';
@@ -16,6 +16,16 @@ function text(value:unknown,label:string,max=500){
  const s=typeof value==='string'?value.trim():'';
  if(!s||s.length>max)fail(`Renseigne ${label} (${max} caractères maximum).`,400);
  return s;
+}
+function optional(value:unknown,label:string,max:number){
+ return typeof value==='string'&&value.trim()?text(value,label,max):undefined;
+}
+// Autres réponses acceptées : facultatives, nettoyées et dédoublonnées.
+function aliasList(value:unknown,answer:string){
+ if(value===undefined)return undefined;
+ if(!Array.isArray(value)||value.length>MAX_ALIASES)fail(`Donne au plus ${MAX_ALIASES} autres réponses.`,400);
+ const list=[...new Set(value.filter(v=>typeof v==='string'&&v.trim()).map(v=>text(v,'une autre réponse',100)))].filter(v=>v.toLowerCase()!==answer.toLowerCase());
+ return list.length?list:undefined;
 }
 function side(value:unknown,unit:string,label:string){
  const raw=(value??{}) as Raw;
@@ -56,6 +66,34 @@ function makeQuestion(input:unknown):{question:Playable,picture?:Image}{
    if(a.value===b.value)fail('Les deux valeurs doivent être différentes.',400);
    return {question:{...base,game:'moreOrLess',question:text(body.prompt,'la question',200),a,b,unit,answer:a.value>b.value?'a':'b'}};
   }
+  case 'ranking':{
+   const order=body.order;
+   if(order!=='asc'&&order!=='desc')fail('Choisis le sens du classement.',400);
+   if(!Array.isArray(body.items)||body.items.length!==RANKING_SIZE)fail(`Donne exactement ${RANKING_SIZE} éléments.`,400);
+   const items=body.items.map((raw,i)=>{
+    const item=(raw??{}) as Raw;
+    if(typeof item.value!=='number'||!Number.isFinite(item.value))fail(`Renseigne une valeur numérique pour l'élément ${i+1}.`,400);
+    return {label:text(item.label,`le nom de l'élément ${i+1}`,100),value:item.value,displayValue:optional(item.displayValue,`l'affichage de l'élément ${i+1}`,60)};
+   });
+   if(new Set(items.map(item=>item.value)).size!==items.length)fail('Deux éléments ont la même valeur : le classement serait ambigu.',400);
+   // Les éléments sont stockés dans le bon ordre ; le jeu les mélange à l'affichage.
+   items.sort((a,b)=>order==='asc'?a.value-b.value:b.value-a.value);
+   return {question:{...base,game:'ranking',title:text(body.title,'le titre',200),order,items}};
+  }
+  case 'logic':{
+   const answer=text(body.answer,'la réponse',200);
+   return {question:{...base,game:'logic',question:text(body.prompt,"l'énoncé"),answer,aliases:aliasList(body.aliases,answer),explanation:optional(body.explanation,"l'explication",500)}};
+  }
+  case 'animal':case 'logo':{
+   const answer=text(body.answer,'la réponse',100),picture=image(body.image);
+   const question=body.game==='animal'?'Quel animal vois-tu ?':'À quelle marque appartient ce logo ?';
+   return {picture,question:{...base,game:body.game,question,answer,aliases:aliasList(body.aliases,answer),imageUrl:IMAGE_PATH+picture.id}};
+  }
+  case 'blurPhoto':{
+   if(!Object.hasOwn(blurLevels,String(body.blur)))fail('Choisis un niveau de flou.',400);
+   const answer=text(body.answer,'la réponse',100),picture=image(body.image);
+   return {picture,question:{...base,game:'blurPhoto',answer,aliases:aliasList(body.aliases,answer),imageUrl:IMAGE_PATH+picture.id,blurPx:blurLevels[body.blur as BlurLevel].px}};
+  }
   case 'rebus':{
    if(!rebusKinds.includes(body.kind as RebusKind))fail('Type de rébus inconnu.',400);
    const answer=text(body.answer,'la réponse',200);
@@ -77,6 +115,10 @@ function summary(row:typeof questions.$inferSelect):Submission{
   case 'whoAmI':return {...base,game:q.game,prompt:q.clues[0],answer:q.answer,details:['Catégorie : '+q.category,...q.clues.map((clue,i)=>`Indice ${i+1} : ${clue}`)]};
   case 'moreOrLess':return {...base,game:q.game,prompt:q.question,answer:q[q.answer].label,details:[`A · ${q.a.label} : ${q.a.displayValue}`,`B · ${q.b.label} : ${q.b.displayValue}`]};
   case 'rebus':return {...base,game:q.game,prompt:`Rébus (${q.kind})`,answer:q.answer,image:status==='rejected'?undefined:q.imageUrl,details:q.decomposition?['Décomposition : '+q.decomposition]:undefined};
+  case 'ranking':return {...base,game:q.game,prompt:q.title,answer:q.items.map(item=>item.label).join(' › '),details:[q.order==='asc'?'Du plus petit au plus grand':'Du plus grand au plus petit',...q.items.map((item,i)=>`${i+1}. ${item.label} : ${item.displayValue??item.value}`)]};
+  case 'logic':return {...base,game:q.game,prompt:q.question,answer:q.answer,details:[...(q.aliases?.length?['Aussi accepté : '+q.aliases.join(', ')]:[]),...(q.explanation?['Explication : '+q.explanation]:[])]};
+  case 'animal':case 'logo':return {...base,game:q.game,prompt:q.game==='animal'?'Animal à identifier':'Logo à identifier',answer:q.answer,image:status==='rejected'?undefined:q.imageUrl,details:q.aliases?.length?['Aussi accepté : '+q.aliases.join(', ')]:undefined};
+  case 'blurPhoto':return {...base,game:q.game,prompt:'Photo floue',answer:q.answer,image:status==='rejected'?undefined:q.imageUrl,blurPx:q.blurPx,details:[`Flou : ${q.blurPx} px`,...(q.aliases?.length?['Aussi accepté : '+q.aliases.join(', ')]:[])]};
   default:throw Error('Format de proposition inconnu');
  }
 }
@@ -89,9 +131,10 @@ export async function decide(id:string,status:'accepted'|'rejected'){
   const rows=await tx.update(questions).set({active:status==='accepted',source:sources[status]})
    .where(and(eq(questions.id,id),eq(questions.source,sources.pending))).returning();
   if(!rows.length)fail('Cette proposition a déjà été traitée ou est introuvable.',409);
-  // Un rébus refusé ne sera jamais affiché : on libère la place occupée par son image.
+  // Une question refusée ne sera jamais affichée : on libère la place occupée par son image.
   const q=rows[0].payload;
-  if(status==='rejected'&&q.game==='rebus'&&q.imageUrl.startsWith(IMAGE_PATH))await tx.delete(images).where(eq(images.id,q.imageUrl.slice(IMAGE_PATH.length)));
+  const url='imageUrl' in q?q.imageUrl:undefined;
+  if(status==='rejected'&&url?.startsWith(IMAGE_PATH))await tx.delete(images).where(eq(images.id,url.slice(IMAGE_PATH.length)));
  });
 }
 export function registerSubmissions(app:FastifyInstance,moderators:Set<string>){

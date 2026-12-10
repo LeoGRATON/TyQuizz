@@ -202,7 +202,8 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
       if(game==='color'&&mark?.value.toLowerCase()===turn.public.color?.toLowerCase())exactColors++;
       byGame.set(game,stats);
      }
-     return {code:r.id,round:r.round,uid:r.playerUids.get(key)!,won:first!==last&&scores.get(p.id)===first,exactColors,games:[...byGame.values()]};
+     const score=scores.get(p.id)!,place=1+[...scores.values()].filter(other=>other>score).length;
+     return {code:r.id,round:r.round,uid:r.playerUids.get(key)!,won:first!==last&&score===first,exactColors,games:[...byGame.values()],score,place,players:scores.size};
     });
     await recordCompleted?.(completed);
     r.phase='published';

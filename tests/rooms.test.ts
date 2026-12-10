@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import Fastify from 'fastify';
 import {registerRooms} from '../apps/api/rooms';
 import {registerDashboard,summarizeDashboard} from '../apps/api/dashboard';
-import type {CompletedResult} from '../packages/shared/dashboard';
+import {levelFor,resultXp} from '../packages/shared/dashboard';
+import type {CompletedResult,GameStats} from '../packages/shared/dashboard';
 import type {Playable} from '../packages/shared/quiz';
 import type {Snapshot,Ticket} from '../packages/shared/match';
 import {colorPoints,colorQuality,coefFor,familyOf,placePoints,rankPoints} from '../packages/shared/scoring';
@@ -40,9 +41,34 @@ test('dashboard : participations, couronnes et étoiles par compte',async()=>{
   const loser=(await call('GET','dashboard','guest')).json();
   assert.deepEqual({participations:loser.participations,wins:loser.wins,stars:loser.stars},{participations:1,wins:0,stars:0});
   assert.deepEqual(loser.games.find((game:{game:string})=>game.game==='color'),{game:'color',played:1,correct:0,incorrect:1});
+  assert.deepEqual({score:winner.history[0].score>loser.history[0].score,place:winner.history[0].place,players:winner.history[0].players},{score:true,place:1,players:2});
+  assert.equal(loser.history[0].place,2);
+  assert.deepEqual(winner.streak,{current:1,best:1});
+  assert.equal(winner.level.xp,winner.history[0].xp);
   assert.equal((await app.inject({method:'GET',url:'/api/dashboard'})).statusCode,401);
-  assert.deepEqual(summarizeDashboard([]),{participations:0,wins:0,exactColors:0,stars:0,games:[]});
+  assert.deepEqual(summarizeDashboard([]),{participations:0,wins:0,exactColors:0,stars:0,games:[],level:{level:1,xp:0,into:0,needed:100},streak:{current:0,best:0},history:[]});
  }finally{await app.close()}
+});
+test('dashboard : chaque niveau demande le double d’XP du précédent',()=>{
+ assert.deepEqual(levelFor(99),{level:1,xp:99,into:99,needed:100});
+ assert.deepEqual(levelFor(100),{level:2,xp:100,into:0,needed:200});
+ assert.deepEqual(levelFor(299),{level:2,xp:299,into:199,needed:200});
+ assert.deepEqual(levelFor(300),{level:3,xp:300,into:0,needed:400});
+ assert.deepEqual(levelFor(700),{level:4,xp:700,into:0,needed:800});
+});
+test('dashboard : XP, séries de victoires et historique récent',()=>{
+ const game=(correct:number):GameStats[]=>[{game:'general',played:20,correct,incorrect:20-correct}];
+ const outcomes=[true,true,true,false,true,true,false,false,true,false,false,true];
+ const rows=outcomes.map((won,i)=>({won,exactColors:i===0?1:0,games:game(10),createdAt:new Date(Date.UTC(2026,0,i+1))}));
+ const data=summarizeDashboard(rows);
+ assert.equal(resultXp(rows[0]),20+100+50+15);
+ assert.equal(resultXp(rows[3]),20+100);
+ assert.deepEqual(data.streak,{current:1,best:3});
+ assert.equal(data.history.length,10);
+ assert.equal(data.history[0].at,new Date(Date.UTC(2026,0,12)).toISOString(),'la partie la plus récente vient en premier');
+ assert.equal(data.history[0].correct,10);
+ assert.equal(data.level.xp,rows.reduce((sum,row)=>sum+resultXp(row),0));
+ assert.equal(data.history[0].score,undefined,'les anciennes parties n’ont pas de score');
 });
 test('la couleur rapporte selon sa proximité, même pour le premier joueur',()=>{
  const target='#ff0080';

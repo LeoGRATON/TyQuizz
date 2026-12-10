@@ -677,3 +677,20 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 .rule-detail>svg{width:64px;height:64px;color:var(--ink);filter:drop-shadow(3px 4px 0 var(--ink))}
 .podium-icon svg{width:74%;height:74%;color:var(--ink)}
 .podium-game small{font-size:.72rem;font-weight:650;opacity:.75;font-variant-numeric:tabular-nums}
+
+/* Page Explications : bannière puis carte de contenu, comme les autres pages */
+.rules-page{display:grid;align-content:start;gap:24px;flex:1;min-width:0}
+.rules-book{flex:none;justify-content:flex-start;padding:clamp(20px,3vw,36px);border:3px solid var(--ink-deep);border-radius:22px;box-shadow:0 8px 0 var(--ink-deep)}
+.rules-summary{margin:0 0 22px;padding:14px 18px;border:2.5px solid var(--ink);border-radius:16px;background:var(--paper)}
+.rules-picker h2{font:italic 900 1.6rem/1 var(--font-display);letter-spacing:0;text-transform:uppercase}
+.rules-options{gap:8px}
+.rules-options button,.rules-picker select{margin:0;border:2.5px solid var(--ink);border-radius:14px;font-weight:650}
+.rules-options button{box-shadow:0 3px 0 var(--ink)}
+.rules-options button:hover{background:#fff;text-decoration:none}
+.rules-options button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.rules-options button[aria-pressed=true] svg{filter:none}
+.rule-detail{border:3px solid var(--ink);border-radius:18px;background:var(--sand)}
+.rule-detail h2{font:italic 900 clamp(1.8rem,2.6vw,2.4rem)/1 var(--font-display);letter-spacing:0;text-transform:uppercase}
+.rule-detail .rule-score{border-top:2px dashed var(--ink)}
+@media(max-width:850px),(max-height:620px){.rules-page{gap:16px}.rules-book .rules-picker{grid-row:1}.rules-overview .rules-summary{grid-row:2;border:2.5px solid var(--ink)}}
+@media(max-height:500px){.rules-book .rule-detail,.rules-overview .rules-summary{grid-row:1}}

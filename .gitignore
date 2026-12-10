@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .quiz-db/
+.quiz-db.backup/
 .quiz-draw-history.json*
 .env
 .npm-cache/

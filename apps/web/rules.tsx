@@ -44,7 +44,7 @@ export function Rules({onPlay}:{onPlay:()=>void}){
  const [selected,select]=useState(-1);
  const {game,description}=modes[Math.max(0,selected)];
  return <section className={'rules-book'+(selected<0?' rules-overview':'')}>
-  <PageBanner kicker="MODE D'EMPLOI" title="LES RÈGLES" accent="DU JEU" description="20 questions, plusieurs jeux, un classement à la fin." action={<button className="player-home-play" onClick={onPlay}>Jouer <span aria-hidden="true">↗</span></button>}/>
+  <PageBanner title="LES RÈGLES" accent="DU JEU" description="20 questions, plusieurs jeux, un classement à la fin." action={<button className="player-home-play" onClick={onPlay}>Jouer</button>}/>
   <p className="rules-summary">Crée ou rejoins un salon. Quand tout le monde est prêt, l’hôte lance les <strong>20 questions</strong>. À chaque question, les bonnes réponses sont classées : le premier marque 10 points (jusqu’à 15 dans les jeux de rapidité), puis les points baissent selon la place. À la fin, découvrez ensemble les réponses et les scores.</p>
   <div className="rules-games">
    <div className="rules-picker"><h2>Les jeux</h2>

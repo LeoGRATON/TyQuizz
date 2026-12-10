@@ -42,7 +42,7 @@ export function MapGame({send,save}:{send:(value:string)=>void,save:(value:strin
    const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
    setPin({x:Math.min(320,Math.max(0,point.x)),y:Math.min(300,Math.max(0,point.y))});
   }} onKeyDown={event=>{const step=event.shiftKey?1:4,offset:Record<string,[number,number]>={ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]};if(offset[event.key]){event.preventDefault();const p=pin??project(46.6,2.4);setPin({x:Math.min(320,Math.max(0,p.x+offset[event.key][0])),y:Math.min(300,Math.max(0,p.y+offset[event.key][1]))})}}}>
-   <image href="/games/france.svg" width="320" height="300"/>{pin&&<><circle cx={pin.x} cy={pin.y} r="11" fill="rgb(255 255 255 / .35)"/><circle cx={pin.x} cy={pin.y} r="6" fill="#ff668e" stroke="#fff" strokeWidth="2"/></>}
+   <image href="/games/france.svg" width="320" height="300"/>{pin&&<><circle cx={pin.x} cy={pin.y} r="11" fill="rgb(255 255 255 / .35)"/><circle cx={pin.x} cy={pin.y} r="6" fill="#f0563a" stroke="#fff" strokeWidth="2"/></>}
   </svg></div>
   <div className="map-footer"><span className="pin-status">{pin?'Repère placé':'Clique sur la carte pour choisir un point'}</span><button className="primary-action" disabled={!pin} onClick={submit}>Valider ma position →</button></div>
   <p className="map-scale">Le plus proche est classé premier, le plus rapide départage les égalités. Au-delà de 150 km : 0 point.</p>
@@ -60,7 +60,7 @@ export function WorldCapital({point,send,save}:{point:{x:number,y:number},send:(
  return <form className="world-capital-game" onSubmit={event=>{event.preventDefault();send(answer.trim())}}>
   <p>Le point indique une capitale. Zoome pour regarder la région, puis écris son nom.</p>
   <div className="world-map-frame"><div className="world-map-zoom" aria-label="Zoom de la carte"><button type="button" disabled={zoom>=8} onClick={()=>setZoom(Math.min(8,zoom*2))} aria-label="Zoomer sur le point">+</button><button type="button" disabled={zoom<=1} onClick={()=>setZoom(Math.max(1,zoom/2))} aria-label="Dézoomer">−</button></div>
-   <svg role="img" aria-label="Carte du monde avec la capitale à identifier marquée d’un point rose" viewBox={`${x} ${y} ${width} ${height}`}><image href="/games/world.svg" width={WORLD_WIDTH} height={WORLD_HEIGHT}/><circle cx={point.x} cy={point.y} r={11/zoom} fill="rgb(255 255 255 / .42)"/><circle cx={point.x} cy={point.y} r={5/zoom} fill="#ec4c83" stroke="#fff" strokeWidth={2/zoom}/></svg>
+   <svg role="img" aria-label="Carte du monde avec la capitale à identifier marquée d’un point rose" viewBox={`${x} ${y} ${width} ${height}`}><image href="/games/world.svg" width={WORLD_WIDTH} height={WORLD_HEIGHT}/><circle cx={point.x} cy={point.y} r={11/zoom} fill="rgb(255 255 255 / .42)"/><circle cx={point.x} cy={point.y} r={5/zoom} fill="#f0563a" stroke="#fff" strokeWidth={2/zoom}/></svg>
   </div>
   <div className="world-answer"><label htmlFor="world-capital-answer">Nom de la capitale</label><div className="answer-row"><input ref={input} id="world-capital-answer" autoComplete="off" maxLength={100} value={answer} onChange={event=>setAnswer(event.target.value)} placeholder="Écris la capitale ici"/><button className="primary-action">Envoyer →</button></div></div>
  </form>;

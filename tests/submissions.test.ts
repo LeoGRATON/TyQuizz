@@ -68,5 +68,38 @@ test('propositions privées, décision unique et sélection des questions active
   assert.equal((await call('mod','/'+kept.json().id+'/decision',{status:'accepted'})).statusCode,204);
   const [accepted]=await db.select().from(questions).where(eq(questions.id,kept.json().id));
   assert.deepEqual(accepted.active&&accepted.payload.game==='rebus'&&[accepted.payload.imageUrl,accepted.payload.decomposition],[kept.json().image,'chat + pot']);
+
+  // Classement : 5 éléments aux valeurs distinctes, stockés dans l'ordre attendu.
+  const items=[{label:'Arsenal',value:1886},{label:'Manchester United',value:1878,displayValue:'fondé en 1878'},{label:'PSG',value:1970},{label:'OM',value:1899},{label:'Real Madrid',value:1902}];
+  const ranking=(body:object)=>call('erin','',{game:'ranking',title:'Du plus récent au plus ancien',order:'desc',items,...body});
+  assert.equal((await ranking({items:items.slice(0,4)})).statusCode,400);
+  assert.equal((await ranking({items:[...items.slice(0,4),{label:'Doublon',value:1886}]})).statusCode,400);
+  assert.equal((await ranking({order:'random'})).statusCode,400);
+  const ranked=await ranking({});
+  assert.equal(ranked.statusCode,201);
+  const [rankingRow]=await db.select().from(questions).where(eq(questions.id,ranked.json().id));
+  assert.deepEqual(rankingRow.payload.game==='ranking'&&rankingRow.payload.items.map(item=>item.value),[1970,1902,1899,1886,1878]);
+  assert.equal(ranked.json().answer,'PSG › Real Madrid › OM › Arsenal › Manchester United');
+
+  // Logique : autres réponses nettoyées, sans doublon ni répétition de la réponse.
+  const logic=await call('erin','',{game:'logic',prompt:'Quelle est la suite de 2, 4, 8 ?',answer:'16',aliases:[' seize ','16','seize',''],explanation:'Chaque nombre double.'});
+  assert.equal(logic.statusCode,201);
+  const [logicRow]=await db.select().from(questions).where(eq(questions.id,logic.json().id));
+  assert.deepEqual(logicRow.payload.game==='logic'&&[logicRow.payload.aliases,logicRow.payload.explanation],[['seize'],'Chaque nombre double.']);
+
+  // Animaux, logo, photo floue : une vraie image est obligatoire.
+  assert.equal((await call('erin','',{game:'animal',image:'',answer:'Renard'})).statusCode,400);
+  const logo=await call('erin','',{game:'logo',image:png(64),answer:'Michelin',aliases:['Bibendum']});
+  assert.equal(logo.statusCode,201);
+  assert.equal((await app.inject({url:logo.json().image})).statusCode,200);
+  assert.equal((await call('erin','',{game:'blurPhoto',image:png(64),answer:'Zidane',blur:'extrême'})).statusCode,400);
+  const blurred=await call('erin','',{game:'blurPhoto',image:png(64),answer:'Zinédine Zidane',aliases:['Zizou'],blur:'strong'});
+  assert.equal(blurred.statusCode,201);
+  assert.equal(blurred.json().blurPx,8);
+  assert.equal((await call('mod','/'+blurred.json().id+'/decision',{status:'rejected'})).statusCode,204);
+  assert.equal((await app.inject({url:blurred.json().image})).statusCode,404);
+  assert.equal((await call('mod','/'+logo.json().id+'/decision',{status:'accepted'})).statusCode,204);
+  const [logoRow]=await db.select().from(questions).where(eq(questions.id,logo.json().id));
+  assert.deepEqual(logoRow.active&&logoRow.payload.game==='logo'&&[logoRow.payload.question,logoRow.payload.aliases],['À quelle marque appartient ce logo ?',['Bibendum']]);
  }finally{await app.close();await close();process.chdir(original);await rm(dir,{recursive:true,force:true})}
 });

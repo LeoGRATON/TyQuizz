@@ -122,8 +122,8 @@ Ce plafond garde le bonus intéressant sans qu'une seule question décide de tou
 | Qui suis-je | ⚡ | 45 s | bonne réponse | vitesse (= moins d'indices affichés) |
 | Petit bac | 🎲 | 60 s | 1 point par case validée ; si toutes les cases sont justes, total ×1,1 (moyen) ou ×1,25 (difficile), arrondi | sans classement par vitesse |
 | Mathématiques | 🧠 | 45 s | résultat exact | vitesse |
-| Réflexe « premier » | 🎲 | 12 s | bonne touche | le plus rapide |
-| Réflexe « dernier » | 🎲 | 12 s | a cliqué | le plus tard (le dernier clic est 1er) |
+| Réflexe « touche » | 🎲 | 15 s | bonne lettre (A–Z) | le plus rapide |
+| Réflexe « chrono » | 🎲 | 15 s | écart < 5 s | le plus proche de la cible (1–10 s) |
 
 ---
 

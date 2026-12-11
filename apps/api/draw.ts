@@ -18,7 +18,7 @@ function generated():Playable[]{
  const hex='#'+Array.from({length:3},()=>randomInt(32,225).toString(16).padStart(2,'0')).join('');
  return [
   {id:'angle-'+tag,game:'angle',difficulty:2,degrees:randomInt(5,356)},
-  {id:'reflex-'+tag,game:'reflex',difficulty:2,mode:randomInt(2)?'firstKey':'lastClick',key:'T'},
+  {id:'reflex-'+tag,game:'reflex',difficulty:2,...(randomInt(2)?{mode:'firstKey' as const,key:String.fromCharCode(65+randomInt(26))}:{mode:'chrono' as const,target:randomInt(1,11)})},
   {id:'color-'+tag,game:'color',difficulty:2,hex},
   {id:'memory-'+tag,game:'memory',difficulty:2,count,dots},
  ];

@@ -96,7 +96,7 @@ export interface VisualQuestion extends BaseQuestion {
   game:'logic'|'animal'|'logo'; question:string; answer:string; aliases?:string[]; choices?:string[]; imageUrl?:string; explanation?:string;
 }
 export interface AngleQuestion extends BaseQuestion {game:'angle'; degrees:number}
-export interface ReflexQuestion extends BaseQuestion {game:'reflex'; mode:'firstKey'|'lastClick'; key?:string}
+export interface ReflexQuestion extends BaseQuestion {game:'reflex'; mode:'firstKey'|'chrono'; key?:string; target?:number}
 export interface ColorQuestion extends BaseQuestion {game:'color'; hex:string}
 export interface MemoryQuestion extends BaseQuestion {game:'memory'; count:number; dots:{x:number,y:number}[]}
 export interface MathQuestion extends BaseQuestion {game:'math'; question:string; answer:string; explanation?:string}

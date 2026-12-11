@@ -280,9 +280,9 @@ test('réponse vide, correction commune et avance synchronisée',async()=>{
   assert.equal((await call('POST',`/api/rooms/${code}/previous`,'host',hostToken,{})).data.reviewIndex,0);
   assert.deepEqual(hostReview.data.review?.clues,['Indice 1','Indice 2','Indice 3','Indice 4','Indice 5']);
   assert.deepEqual(guestReview.data.review,hostReview.data.review);
-  // L'hôte s'est trompé au Vrai/Faux : −1.
-  assert.equal(hostReview.data.scores?.[created.data.id!],-1);
-  assert.ok((hostReview.data.scores?.[joined.data.id!]??0)>0);
+  // Correction 1 : seuls les points de la question 0 sont comptés (les deux ont passé).
+  assert.equal(hostReview.data.scores?.[created.data.id!],0);
+  assert.equal(hostReview.data.scores?.[joined.data.id!],0);
   assert.equal((await call('POST',`/api/rooms/${code}/next`,'guest',guestToken,{})).status,403);
   for(let i=1;i<=20;i++){
    const next=await call('POST',`/api/rooms/${code}/next`,'host',hostToken,{});

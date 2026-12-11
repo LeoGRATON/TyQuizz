@@ -12,7 +12,7 @@ import {getAuth} from 'firebase-admin/auth';
 declare module 'fastify' {
  interface FastifyRequest {firebaseUid?:string;firebaseName?:string;firebaseEmail?:string}
 }
-const durations={flag:30,petitBac:60,map:30,worldCapital:40,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:12,color:30,memory:15,math:45};
+const durations={flag:30,petitBac:60,map:30,worldCapital:40,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:15,color:30,memory:15,math:45};
 type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,draftRevisions:Map<string,number>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
 type Room={id:string,admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
 type Identity={uid:string,name?:string,email?:string,provider:string};
@@ -37,7 +37,7 @@ function turn(q:Playable):Turn {
  case 'angle':title='Dessine un angle de '+q.degrees+'°';solution=q.degrees+'°';break;
  case 'color':title='Reproduis cette couleur';solution=q.hex.toUpperCase();break;
  case 'memory':title='Combien de ronds blancs as-tu vus ?';solution=String(q.count);break;
- case 'reflex':title=q.mode==='firstKey'?'Sois le premier à appuyer sur la touche '+q.key+' !':'Sois le dernier à cliquer sur le bouton !';solution=q.mode==='firstKey'?q.key!:'Dernier clic';break;
+ case 'reflex':title=q.mode==='firstKey'?'Sois le premier à appuyer sur la touche '+q.key+' !':'Clique au bout de '+q.target+' seconde'+(q.target!>1?'s':'')+' pile !';solution=q.mode==='firstKey'?q.key!:'Clic à '+q.target+' s';break;
  case 'whoAmI':title='Qui suis-je ?';solution=q.answer;aliases=q.aliases??[];clues=q.clues;break;
  case 'rebus':title=(q.kind==='mot'?'Quel mot':q.kind==='expression'?'Quelle expression':'Quelle citation')+' se cache derrière ce rébus ?';solution=q.answer;picture=q.imageUrl;detail=q.decomposition;break;
  case 'ranking':{
@@ -49,22 +49,22 @@ function turn(q:Playable):Turn {
  judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);
  placed=s=>s.split(' → ').filter((label,i)=>values.get(label)===sorted[i]?.value).length/sorted.length;break}
  }
- return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),draftRevisions:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,categories,sequence,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,worldPoint:q.game==='worldCapital'?worldPoint(q.lat,q.lng):undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:q.game==='animal'?8:undefined},solution,placed,coef:q.game==='petitBac'?DIFFICULTY_COEF[q.difficulty]:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
+ return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),draftRevisions:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,categories,sequence,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,worldPoint:q.game==='worldCapital'?worldPoint(q.lat,q.lng):undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,target:q.game==='reflex'?q.target:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:q.game==='animal'?8:undefined},solution,placed,coef:q.game==='petitBac'?DIFFICULTY_COEF[q.difficulty]:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
 }
 function duration(r:Room){return durations[r.turns[r.index].public.game]*1000}
 function advance(r:Room,start:number){const t=r.turns[r.index];for(const [id,m] of t.drafts)if(!t.marks.has(id))t.marks.set(id,m);if(r.index+1===r.turns.length){r.phase='review';r.reviewIndex=0}else {r.index++;r.start=start+(r.turns[r.index].public.game==='reflex'?1500:0)}}
 function tick(r:Room,now:number){while(r.phase==='playing'&&now>=r.start+duration(r))advance(r,r.start+duration(r))}
 /** Barème : docs/points.md. Chaque question classe les bonnes réponses entre elles. */
 function sheet(t:Turn,players:string[]):Sheet {
- const marks:Sheet['marks']={},trueFalse=t.public.game==='trueFalse',lastClick=t.public.reflexMode==='lastClick';
+ const marks:Sheet['marks']={},trueFalse=t.public.game==='trueFalse';
  const entries=players.map(id=>{
   const m=t.marks.get(id);
   if(!m)return {id,scores:false,score:0,time:0};
   // Critère principal : cases validées, distance, précision, ou simplement bonne réponse.
   const score=m.cells?m.cells.filter(cell=>cell.correct).length:m.distanceKm!==undefined?-m.distanceKm:m.quality??(m.correct?1:0);
   const scores=m.cells||m.quality!==undefined?score>0:m.correct;
-  // Départage au plus rapide ; au « dernier clic », c'est le plus tardif qui gagne.
-  return {id,scores,score,time:lastClick?-m.elapsed:m.elapsed};
+  // Départage au plus rapide.
+  return {id,scores,score,time:m.elapsed};
  });
  const points=rankPoints(entries,players.length,t.coef,trueFalse?TRUE_FALSE_PENALTY:0);
  if(t.public.game==='petitBac')for(const id of players){const cells=t.marks.get(id)?.cells;points[id]=cells?cells.filter(cell=>cell.correct).length+(cells.length>0&&cells.every(cell=>cell.correct)?Math.round(cells.length*(t.coef-1)):0):0}
@@ -156,8 +156,14 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     const error=Math.abs(Number(value)-t.public.dots!.length);mark.quality=Math.max(0,1-error/10);mark.correct=error===0;
    }
    if(!skipped&&t.public.game==='reflex'){
-    if(t.public.reflexMode==='firstKey'&&value!==t.public.key||t.public.reflexMode==='lastClick'&&value!=='clic')fail('Action de réflexe invalide.');
+    if(t.public.reflexMode==='firstKey'&&value!==t.public.key||t.public.reflexMode==='chrono'&&value!=='clic')fail('Action de réflexe invalide.');
     mark.correct=true;
+    if(t.public.reflexMode==='chrono'){
+     // Plus on est proche de la cible, meilleure est la qualité ; 5 s d'écart ou plus = 0.
+     const error=Math.abs(mark.elapsed-t.public.target!*1000);
+     mark.quality=Math.max(0,1-error/5000);mark.correct=error<=1000;
+     mark.value='Écart '+(error/1000).toFixed(2)+' s';
+    }
    }
    if(!skipped&&t.placed)mark.quality=t.placed(value);
    if(!skipped&&t.public.letter){
@@ -175,7 +181,7 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     const revision=typeof b.revision==='number'&&Number.isSafeInteger(b.revision)&&b.revision>=0?b.revision:0;
     if(revision>=(t.draftRevisions.get(player.id)??-1)){t.drafts.set(player.id,mark);t.draftRevisions.set(player.id,revision)}
    }else t.marks.set(player.id,mark);
-   if(t.marks.size===r.players.size&&t.public.reflexMode!=='lastClick')advance(r,now);
+   if(t.marks.size===r.players.size)advance(r,now);
   }else if(action==='verdict'){
    if(r.phase!=='review'||b.index!==r.reviewIndex||typeof b.player!=='string'||typeof b.correct!=='boolean')fail('Correction invalide.');
    const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(r.turns[b.index].public.choices||r.turns[b.index].map||['angle','color','memory','reflex','math','worldCapital'].includes(r.turns[b.index].public.game)||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;
@@ -225,7 +231,9 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
   }
   if(r.phase==='review'||r.phase==='published'){
    const ids=state.players.map(p=>p.id),allSheets=r.turns.map(t=>sheet(t,ids));
-   state.scores=Object.fromEntries(state.players.map(p=>[p.id,allSheets.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
+   // Pendant la correction, seules les questions déjà corrigées comptent : le total grimpe au fil des corrections.
+   const counted=r.phase==='review'?allSheets.slice(0,r.reviewIndex+1):allSheets;
+   state.scores=Object.fromEntries(state.players.map(p=>[p.id,counted.reduce((sum,s)=>sum+(s.marks[p.id]?.points??0),0)]));
    if(r.phase==='review'){state.reviewIndex=r.reviewIndex;state.review=allSheets[r.reviewIndex]}
   }
   return state;

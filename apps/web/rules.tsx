@@ -6,7 +6,7 @@ import {PageBanner} from './page-banner';
 
 /** Résumé du barème de docs/points.md pour chaque jeu. */
 function scoreRule(game:(typeof modes)[number]['game']){
- if(game==='reflex')return 'Premier T : le plus rapide est classé premier. Dernier clic : le dernier à cliquer avant la fin est classé premier. Jusqu’à 10 points.';
+ if(game==='reflex')return 'Touche : le plus rapide à appuyer sur la lettre demandée est classé premier. Chrono : le plus proche du temps demandé est classé premier (5 s d’écart ou plus = 0). Jusqu’à 10 points.';
  if(game==='petitBac')return '1 point par case validée. Si toute la grille est juste, le coefficient de difficulté s’ajoute au total.';
  if(game==='math')return 'Une bonne réponse rapporte des points selon la vitesse. Jusqu’à 10 points.';
  if(game==='color')return 'De 0 à 10 points selon la proximité avec la couleur cible. Une couleur trop éloignée vaut 0 ; la vitesse ne compte pas.';
@@ -35,7 +35,7 @@ export const modes=[
  {game:'logo',description:'Identifie la marque à partir de son symbole complet, puis écris son nom.'},
  {game:'math',description:'Calcule les carrés de 1 à 100, les racines carrées exactes jusqu’à 100 et les identités remarquables.'},
  {game:'angle',description:'Crée à l’œil l’angle demandé en faisant glisser le repère sur le cercle.'},
- {game:'reflex',description:'Appuie le plus vite possible sur la touche demandée, ou sois le dernier à cliquer selon le défi.'},
+ {game:'reflex',description:'Appuie le plus vite possible sur la lettre demandée, ou clique au bout du temps indiqué sans voir le compteur.'},
  {game:'color',description:'Utilise le nuancier et la teinte pour reproduire la couleur affichée.'},
  {game:'memory',description:'Mémorise le nombre de ronds blancs pendant 3 secondes, puis donne ton estimation.'},
 ] as const;

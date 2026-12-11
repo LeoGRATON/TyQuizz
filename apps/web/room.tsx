@@ -21,13 +21,24 @@ export async function request<T>(path:string,body?:object,token?:string):Promise
  return data;
 }
 
+/** Fait défiler un nombre de l'ancienne valeur vers la nouvelle (ease-out, 0,9 s). */
+function CountUp({value}:{value:number}){
+ const [shown,setShown]=useState(value);const from=useRef(value);
+ useEffect(()=>{
+  const start=from.current,t0=performance.now();let frame=0;
+  const step=(t:number)=>{const k=Math.min(1,(t-t0)/900),v=Math.round(start+(value-start)*(1-(1-k)**3));from.current=v;setShown(v);if(k<1)frame=requestAnimationFrame(step)};
+  frame=requestAnimationFrame(step);return()=>cancelAnimationFrame(frame);
+ },[value]);
+ return <>{shown}</>;
+}
+
 function Scoreboard({state,myId}:{state:Snapshot,myId?:string}){
  const scores=state.scores??{};
  const ranked=[...state.players].sort((a,b)=>(scores[b.id]??0)-(scores[a.id]??0)||a.name.localeCompare(b.name,'fr'));
  return <section className="score-panel" aria-label="Classement et points">
   <div className="score-panel-head"><span className="eyebrow">TABLEAU DES SCORES</span><span>{state.players.length} joueur{state.players.length>1?'s':''}</span></div>
-  <div className="my-score"><span>Mes points</span><strong>{myId?scores[myId]??0:0}</strong><small>pts</small></div>
-  <ol className="score-list">{ranked.map((player,i)=><li className={player.id===myId?'is-me':''} key={player.id}><span className="score-rank">{String(i+1).padStart(2,'0')}</span><span className="score-name">{player.badge&&<PlayerBadge badge={player.badge}/>}{player.name}{player.id===myId&&<small> · toi</small>}</span><strong>{scores[player.id]??0}</strong></li>)}</ol>
+  <div className="my-score"><span>Mes points</span><strong><CountUp value={myId?scores[myId]??0:0}/></strong><small>pts</small></div>
+  <ol className="score-list">{ranked.map((player,i)=>{const gain=state.phase==='review'?state.review?.marks[player.id]?.points:undefined;return <li className={player.id===myId?'is-me':''} key={player.id}><span className="score-rank">{String(i+1).padStart(2,'0')}</span><span className="score-name">{player.badge&&<PlayerBadge badge={player.badge}/>}{player.name}{player.id===myId&&<small> · toi</small>}</span>{gain?<span key={state.reviewIndex} className={'score-gain'+(gain<0?' is-negative':'')}>{gain>0?'+':''}{gain}</span>:null}<strong><CountUp value={scores[player.id]??0}/></strong></li>})}</ol>
  </section>;
 }
 
@@ -107,8 +118,8 @@ export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>voi
   {!state?<div className="status-card"><p>Connexion au salon…</p></div>:<>
    {state.phase==='lobby'&&<div className="game-layout lobby-layout"><div className="lobby-card"><span className="eyebrow">SALLE D’ATTENTE</span><h1>Prêts pour jouer ?</h1><p>Partage ce code avec les autres joueurs. Chacun doit se déclarer prêt avant le départ.</p><div className="lobby-code"><div><small>CODE DU SALON</small><strong>{ticket.code}</strong></div><button type="button" className="secondary-action" onClick={()=>void copyCode()}>{copied?'Copié !':'Copier le code'}</button></div><div className="lobby-count"><strong>{state.players.filter(player=>player.ready).length} / {state.players.length}</strong><span>joueurs prêts</span></div><div className="lobby-players">{state.players.map(player=><span className={player.ready?'is-ready':''} key={player.id}>{player.badge&&<PlayerBadge badge={player.badge}/>}{player.name} <small>{player.ready?'Prêt':'En attente'}</small></span>)}</div><p className="lobby-rules">À chaque question, les bonnes réponses sont classées : le premier marque le plus de points. Les réponses et les points sont dévoilés à la fin de la manche.</p><div className="lobby-actions"><button className={me?.ready?'secondary-action':'primary-action'} disabled={busy} onClick={()=>void act('ready',{ready:!me?.ready})}>{me?.ready?'Annuler ma préparation':'Je suis prêt'}</button>{state.admin?<button className="primary-action" disabled={busy||!allReady} onClick={()=>void act('start')}>Lancer les 20 questions →</button>:<p className="waiting-note">{allReady?'En attente du départ donné par l’hôte…':'En attente des autres joueurs…'}</p>}</div></div></div>}
    {state.phase==='playing'&&state.question&&<div className="game-layout playing-layout"><div className="game-main">
-    <div className="round-hud"><div className="round-counter"><span className="eyebrow">QUESTION</span><strong>{String(state.index+1).padStart(2,'0')}<small> / {state.total}</small></strong></div><div className={'round-timer'+(timeLeft<=10?' is-urgent':'')} role="timer" aria-label={`Temps restant : ${timeLeft} secondes`}><span>Temps restant</span><strong>{timeLeft}<small> s</small></strong></div></div>
-    <div className="timer-track" role="progressbar" aria-label="Temps restant" aria-valuenow={timeLeft} aria-valuemax={duration} aria-valuemin={0}><span style={{width:remaining+'%'}}/></div>
+    <div className="round-hud"><div className="round-counter"><span className="eyebrow">QUESTION</span><strong>{String(state.index+1).padStart(2,'0')}<small> / {state.total}</small></strong></div>{state.question.reflexMode!=='chrono'&&<div className={'round-timer'+(timeLeft<=10?' is-urgent':'')} role="timer" aria-label={`Temps restant : ${timeLeft} secondes`}><span>Temps restant</span><strong>{timeLeft}<small> s</small></strong></div>}</div>
+    {state.question.reflexMode!=='chrono'&&<div className="timer-track" role="progressbar" aria-label="Temps restant" aria-valuenow={timeLeft} aria-valuemax={duration} aria-valuemin={0}><span style={{width:remaining+'%'}}/></div>}
     <div className="question-card">{state.answered?<>
      <div className={'answer-confirmation'+(state.question.clues?' with-clues':'')}><span aria-hidden="true">✓</span><h2>Réponse enregistrée</h2><p>{state.question.clues?'Voici tous les indices, en attendant les autres joueurs.':'La question suivante arrive quand tout le monde a répondu ou à la fin du chrono.'}</p></div>
      {state.question.clues&&<Clues clues={state.question.clues}/>}

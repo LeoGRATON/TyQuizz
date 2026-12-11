@@ -61,11 +61,28 @@ function Memory({q,send,save}:Props){
  useDraft(value,save);
  return <div className="memory-game">{visible?<><p>Observe les ronds blancs pendant 3 secondes.</p><div className="memory-board" role="img" aria-label="Ronds blancs à mémoriser">{q.dots?.map((dot,i)=><span key={i} style={{left:dot.x+'%',top:dot.y+'%'}}/>)}</div></>:<form className="answer-form" onSubmit={event=>{event.preventDefault();if(value)send(value)}}><label htmlFor="memory-answer">Combien de ronds blancs as-tu vus ?</label><div className="answer-row"><input id="memory-answer" autoFocus type="number" min="0" max="99" required value={value} onChange={event=>setValue(event.target.value)} placeholder="Écris le nombre ici"/><button className="primary-action">Envoyer →</button></div><p>Tu peux appuyer sur Entrée pour valider.</p></form>}</div>;
 }
-function Reflex({q,send}:Props){
+function FirstKey({q,send}:Props){
  const [ready,setReady]=useState(false);
  useEffect(()=>{if((q.elapsed??0)>=0){setReady(true);return}const timer=setTimeout(()=>setReady(true),-(q.elapsed??0));return()=>clearTimeout(timer)},[q.elapsed]);
- useEffect(()=>{if(q.reflexMode!=='firstKey'||!ready)return;const handler=(event:KeyboardEvent)=>{if(event.key.toUpperCase()===q.key){event.preventDefault();send(q.key!)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[q.reflexMode,q.key,send,ready]);
- return <div className="reflex-game">{q.reflexMode==='firstKey'?<><p>{ready?'Appuie sur la touche indiquée, le plus vite possible.':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send(q.key!)}><span className="choice-letter">{q.key}</span>Appuyer sur {q.key}</button><small>Sur téléphone, touche le bouton.</small></>:<><p>{ready?'Le dernier joueur à cliquer gagne. Surveille le chrono !':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send('clic')}><span className="choice-letter">●</span>Cliquer maintenant</button></>}</div>;
+ useEffect(()=>{if(!ready)return;const handler=(event:KeyboardEvent)=>{if(event.key.toUpperCase()===q.key){event.preventDefault();send(q.key!)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[q.key,send,ready]);
+ return <div className="reflex-game"><p>{ready?'Appuie sur la touche indiquée, le plus vite possible.':'Prépare-toi…'}</p><button className="reflex-target choice-button" disabled={!ready} onClick={()=>send(q.key!)}><span className="choice-letter">{q.key}</span>Appuyer sur {q.key}</button><small>Sur téléphone, touche le bouton.</small></div>;
+}
+/** Durée max pendant laquelle le compteur reste visible après le top départ. */
+const CHRONO_VISIBLE_MS=1500;
+function Chrono({q,send}:Props){
+ const target=(q.target??5)*1000,hideAt=Math.min(CHRONO_VISIBLE_MS,target/3);
+ // Instant du top départ dans l'horloge locale (q.elapsed est négatif pendant le « Prépare-toi »).
+ const [startAt]=useState(()=>performance.now()-(q.elapsed??0));
+ const [now,setNow]=useState(()=>performance.now());
+ useEffect(()=>{let frame=0;const loop=()=>{const t=performance.now();setNow(t);if(t-startAt<hideAt)frame=requestAnimationFrame(loop)};frame=requestAnimationFrame(loop);return()=>cancelAnimationFrame(frame)},[startAt,hideAt]);
+ const elapsed=now-startAt,ready=elapsed>=0,visible=ready&&elapsed<hideAt;
+ return <div className="reflex-game">
+  <p>{ready?`Clique quand tu penses que ${q.target} seconde${q.target!>1?'s':''} se sont écoulées. Le plus proche gagne !`:'Prépare-toi…'}</p>
+  <div className={'reflex-chrono'+(visible?'':' is-hidden')} aria-live="off">{visible?(elapsed/1000).toFixed(1):ready?'?.?':'0.0'}<small> s</small></div>
+  <button className="reflex-target choice-button" disabled={!ready} onClick={()=>send('clic')}><span className="choice-letter">⏱</span>Stop à {q.target} s</button>
+ </div>;
+}
+function Reflex(props:Props){return props.q.reflexMode==='chrono'?<Chrono {...props}/>:<FirstKey {...props}/>;
 }
 
 const registry:Record<Challenge['game'],ComponentType<Props>>={

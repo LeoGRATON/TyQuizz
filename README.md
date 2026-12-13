@@ -52,6 +52,22 @@ Les salons vivent dans la mémoire de l'API : l'application doit tourner sur un 
 
 Le PC doit rester allumé pendant la partie. La base reste `.quiz-db/` sur ce PC.
 
+## Héberger sur un VPS avec Coolify
+
+Le `Dockerfile` construit le site et lance `scripts/start.mjs` : mise à jour des questions (seed), API et site sur le port 4173. Les salons vivant en mémoire, garde **une seule instance**.
+
+1. **Base de données** : dans le projet Coolify, ajoute une ressource **PostgreSQL**. Copie son URL de connexion interne (`postgres://…`).
+2. **Application** : ajoute une ressource depuis le dépôt GitHub, branche à déployer, **Build Pack : Dockerfile**, port exposé **4173**. Renseigne ton domaine (`https://quiz.mondomaine.fr`) ; Coolify gère le certificat HTTPS.
+3. **Variables d'environnement** :
+   - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` : coche **Build Variable** (elles sont intégrées au site au build).
+   - `FIREBASE_PROJECT_ID` : même valeur que `VITE_FIREBASE_PROJECT_ID`.
+   - `DATABASE_URL` : l'URL interne PostgreSQL de l'étape 1.
+   - `QUIZ_MODERATOR_EMAILS` : adresses des modérateurs, séparées par une virgule.
+   - `PUBLIC_HOST` (facultatif) : le domaine sans `https://`, si Coolify ne fournit pas `COOLIFY_FQDN`.
+4. **Stockage** : ajoute un volume persistant monté sur `/data` (historique des tirages, pour éviter les répétitions de questions).
+5. **Firebase** : ajoute le domaine dans **Authentication > Settings > Authorized domains**.
+6. **Deploy**. Chaque nouveau déploiement rejoue le seed : les questions ajoutées aux fichiers JSON sont importées automatiquement.
+
 ## Questions proposées par les joueurs
 
 Les joueurs connectés ouvrent **Proposer**, choisissent le jeu et envoient la question et sa réponse. Ils retrouvent ensuite le statut de leurs propositions. La proposition est enregistrée dans la base avec `active=false`. Seule une acceptation l’active pour le prochain tirage.

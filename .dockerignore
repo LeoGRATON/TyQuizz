@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.quiz-db
+.quiz-db.backup
+.quiz-draw-history.json*
+.npm-cache
+*.log
+prompt
+inspirations
+.chrome-cdp

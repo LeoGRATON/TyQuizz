@@ -14,7 +14,8 @@ import {loadEnv} from 'vite';
 const app=Fastify({logger:{level:'warn'}});
 const firebaseProjectId=process.env.FIREBASE_PROJECT_ID || loadEnv(process.env.NODE_ENV || 'development',process.cwd(),'').VITE_FIREBASE_PROJECT_ID;
 if(!firebaseProjectId)throw new Error('VITE_FIREBASE_PROJECT_ID ou FIREBASE_PROJECT_ID est requis pour démarrer l’API.');
-const historyFile='.quiz-draw-history.json';
+// QUIZ_HISTORY_FILE permet de garder l'historique des tirages sur un volume persistant (Docker/Coolify).
+const historyFile=process.env.QUIZ_HISTORY_FILE||'.quiz-draw-history.json';
 let history:string[]=existsSync(historyFile)?JSON.parse(readFileSync(historyFile,'utf8')):[];
 await ensureDashboardTable();
 registerRooms(app,async()=>{

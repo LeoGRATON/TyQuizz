@@ -76,7 +76,7 @@ function Review({state,busy,act,myId}:{myId?:string,state:Snapshot,busy:boolean,
     <circle cx={pin.x} cy={pin.y} r="4" fill="#128545" stroke="white" strokeWidth="1.5"/>
    </svg><figcaption><span className="solution-key">Ville recherchée</span>{pins.length?pins.map(p=><span key={p.id} className="player-key" style={{'--pin':p.color} as CSSProperties}>{p.name} · {p.km} km</span>):<span>Aucun repère placé</span>}</figcaption></figure>}{sheet.clues&&<div className="review-clues"><span className="eyebrow">LES INDICES</span><ol>{sheet.clues.map((clue,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{clue}</li>)}</ol></div>}<p className="official-answer">Réponse officielle {sheet.color&&<span className="review-color-swatch" style={{backgroundColor:sheet.color}} aria-label={'Couleur cible '+sheet.color}/>}<strong>{sheet.solution}</strong>{sheet.detail&&<small> · {sheet.detail}</small>}</p>{sheet.rankingImages&&<ol className={"review-ranking"+(perfectRanking?" is-perfect":"")}>{sheet.rankingImages.map((item,i)=><li key={item.label} style={{"--rank-index":i} as CSSProperties}><img src={item.url} alt=""/><span>{item.label}</span></li>)}</ol>}</div>
    <ul className="review-list">{state.players.map(player=>{const mark=sheet.marks[player.id];return <li key={player.id}>
-   <div className="review-player"><strong>{player.name}</strong>{mark?.cells?.length&&mark.cells.every(cell=>cell.correct)?<span className="grand-chelem">Grand chelem</span>:null}{sheet.color&&mark?.value.toLowerCase()===sheet.color.toLowerCase()&&<span className="perfect-label">Couleur parfaite</span>}{sheet.rankingImages&&mark?.quality===1&&<span className="perfect-label">Ordre parfait</span>}{mark?.distanceKm!==undefined&&<span>Écart : {Math.round(mark.distanceKm)} km</span>}</div>
+   <div className="review-player"><strong>{player.name}</strong>{mark?.cells?.length&&mark.cells.every(cell=>cell.correct)?<span className="grand-chelem">Grand chelem</span>:null}{sheet.color&&mark?.value.toLowerCase()===sheet.color.toLowerCase()&&<span className="perfect-label">Couleur parfaite</span>}{sheet.rankingImages&&mark?.quality===1&&<span className="perfect-label">Ordre parfait</span>}{sheet.away?.includes(player.id)&&<span className="away-label" title="A changé d’onglet ou d’application avant de répondre">👀 A quitté l’écran</span>}{mark?.distanceKm!==undefined&&<span>Écart : {Math.round(mark.distanceKm)} km</span>}</div>
     {mark?.cells?<ul className="review-cells">{mark.cells.map((cell,k)=><li key={k}><span className="review-response">{(sheet.categories??PETIT_BAC_CATEGORIES)[k]} · {cell.word||'—'}</span><div className="review-actions"><strong>{cell.correct?'✓':'—'}</strong>{state.admin&&cell.word&&<VerdictButton valid={cell.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,cell:k,correct:!cell.correct})}/>}</div></li>)}<li><strong>Total : {mark.points} pts</strong></li></ul>
     :<div className="review-answer"><span className="review-response">{sheet.color&&mark?.value?<span className="review-color-swatch" style={{backgroundColor:mark.value}} aria-label={'Couleur choisie '+mark.value}/>:null}{mark?.distanceKm!==undefined?'Repère placé':mark?.value||'Aucune réponse'}{mark&&mark.distanceKm===undefined&&mark.value?` · ${(mark.elapsed/1000).toFixed(2)} s`:''}</span><div className="review-actions"><strong>{mark?.points??0} pts</strong>{state.admin&&sheet.editable&&mark?.value&&mark.distanceKm===undefined&&<VerdictButton valid={mark.correct} disabled={busy} onClick={()=>void act('verdict',{index,player:player.id,correct:!mark.correct})}/>}</div></div>}
    </li>})}</ul>
@@ -101,6 +101,16 @@ export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>voi
   }
   void poll();return ()=>{active=false;clearTimeout(timer)};
  },[path,ticket.token]);
+ // Anti-triche : signale au serveur, une fois par question, que le joueur a quitté l'écran avant de répondre.
+ const watching=state?.phase==='playing'&&!state.answered?state.round+'-'+state.index:'';
+ useEffect(()=>{
+  if(!watching||!state)return;
+  const index=state.index;let sent=false;
+  const report=()=>{if(sent)return;sent=true;void request(path+'away',{index},ticket.token).catch(()=>{})};
+  const onVisibility=()=>{if(document.hidden)report()};
+  document.addEventListener('visibilitychange',onVisibility);window.addEventListener('blur',report);
+  return()=>{document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('blur',report)};
+ },[watching]);
  async function act(action:string,body:object={}){
   if(working.current)return;
   working.current=true;version.current++;lock(true);setError('');
@@ -112,7 +122,8 @@ export function Room({ticket,leave}:{ticket:Ticket,leave:(expired?:boolean)=>voi
  const me=state?.players.find(player=>player.id===ticket.id);
  const allReady=!!state?.players.length&&state.players.every(player=>player.ready);
  async function copyCode(){try{await navigator.clipboard.writeText(ticket.code);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setError('Copie impossible. Sélectionne le code pour le copier.')}}
- return <section className={'game-shell phase-'+(state?.phase??'loading')}>
+ // Anti-triche : pas de menu clic droit / appui long (« Rechercher avec Google Lens », « Ouvrir l'image »…) ni de glisser d'image, sauf dans les champs de saisie.
+ return <section className={'game-shell phase-'+(state?.phase??'loading')} onContextMenu={event=>{if(!(event.target as HTMLElement).closest('input,textarea'))event.preventDefault()}} onDragStart={event=>{if((event.target as HTMLElement).tagName==='IMG')event.preventDefault()}}>
   <div className="game-toolbar"><button className="text-action" onClick={()=>leave()}>← Retour au jeu</button><span>Partie classique</span></div>
   {error&&<p className="game-error" role="alert">{error}</p>}
   {!state?<div className="status-card"><p>Connexion au salon…</p></div>:<>

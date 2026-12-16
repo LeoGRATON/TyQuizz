@@ -13,7 +13,7 @@ declare module 'fastify' {
  interface FastifyRequest {firebaseUid?:string;firebaseName?:string;firebaseEmail?:string}
 }
 const durations={flag:30,petitBac:60,map:30,worldCapital:40,definition:30,ranking:45,whoAmI:45,general:30,moreOrLess:20,trueFalse:20,rebus:45,logic:30,animal:25,blurPhoto:30,logo:25,angle:25,reflex:15,color:30,memory:15,math:45};
-type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,draftRevisions:Map<string,number>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>};
+type Turn={map?:Sheet['map'],detail?:string,drafts:Map<string,Mark>,draftRevisions:Map<string,number>,public:Challenge,solution:string,accept:(s:string)=>boolean,placed?:(s:string)=>number,coef:number,marks:Map<string,Mark>,away:Set<string>};
 type Room={id:string,admin:string,adminUid:string,players:Map<string,Player>,playerUids:Map<string,string>,phase:Snapshot['phase'],turns:Turn[],index:number,reviewIndex:number,round:number,start:number,activity:number};
 type Identity={uid:string,name?:string,email?:string,provider:string};
 function fail(message:string,statusCode=400):never {throw Object.assign(new Error(message),{statusCode})}
@@ -49,7 +49,7 @@ function turn(q:Playable):Turn {
  judge=s=>s.split(' → ').every((label,i)=>values.get(label)===sorted[i]?.value);
  placed=s=>s.split(' → ').filter((label,i)=>values.get(label)===sorted[i]?.value).length/sorted.length;break}
  }
- return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),draftRevisions:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,categories,sequence,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,worldPoint:q.game==='worldCapital'?worldPoint(q.lat,q.lng):undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,target:q.game==='reflex'?q.target:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:q.game==='animal'?8:undefined},solution,placed,coef:q.game==='petitBac'?DIFFICULTY_COEF[q.difficulty]:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
+ return {map:q.game==='map'?{lat:q.lat,lng:q.lng,department:q.department}:undefined,detail,drafts:new Map(),draftRevisions:new Map(),public:{game:q.game,title,context,choices,choiceImages,clues,image,picture,letter,categories,sequence,angle:q.game==='angle'?q.degrees:undefined,color:q.game==='color'?q.hex:undefined,worldPoint:q.game==='worldCapital'?worldPoint(q.lat,q.lng):undefined,dots:q.game==='memory'?q.dots:undefined,reflexMode:q.game==='reflex'?q.mode:undefined,key:q.game==='reflex'?q.key:undefined,target:q.game==='reflex'?q.target:undefined,blurPx:q.game==='blurPhoto'?q.blurPx:q.game==='animal'?8:undefined},solution,placed,coef:q.game==='petitBac'?DIFFICULTY_COEF[q.difficulty]:coefFor(familyOf(q.game,!!choices),q.difficulty),marks:new Map(),away:new Set(),accept:judge??(s=>[solution,...aliases].some(a=>choices?normalize(a)===normalize(s):matchesText(s,a)))};
 }
 function duration(r:Room){return durations[r.turns[r.index].public.game]*1000}
 function advance(r:Room,start:number){const t=r.turns[r.index];for(const [id,m] of t.drafts)if(!t.marks.has(id))t.marks.set(id,m);if(r.index+1===r.turns.length){r.phase='review';r.reviewIndex=0}else {r.index++;r.start=start+(r.turns[r.index].public.game==='reflex'?1500:0)}}
@@ -74,7 +74,7 @@ function sheet(t:Turn,players:string[]):Sheet {
   if(m)marks[id]={...m,points:points[id]};
   else if(trueFalse)marks[id]={value:'',correct:false,elapsed:durations.trueFalse*1000,points:TRUE_FALSE_PENALTY};
  }
- return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex','math','worldCapital'].includes(t.public.game),map:t.map,worldPoint:t.public.worldPoint,flag:t.public.image,color:t.public.color,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,categories:t.public.categories,rankingImages:t.public.game==='ranking'?t.solution.split(' → ').map(label=>({label,url:t.public.choiceImages?.[label]??''})).filter(item=>item.url):undefined,marks};
+ return {editable:!t.public.choices&&!t.map&&!['angle','color','memory','reflex','math','worldCapital'].includes(t.public.game),map:t.map,worldPoint:t.public.worldPoint,flag:t.public.image,color:t.public.color,picture:t.public.picture,title:t.public.title,solution:t.solution,detail:t.detail,clues:t.public.clues,categories:t.public.categories,rankingImages:t.public.game==='ranking'?t.solution.split(' → ').map(label=>({label,url:t.public.choiceImages?.[label]??''})).filter(item=>item.url):undefined,marks,away:players.filter(id=>t.away.has(id))};
 }
 export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,firebaseProjectId:string,verifyIdentity?:(token:string)=>Promise<Identity>,recordCompleted?:(rows:CompletedResult[])=>Promise<void>){
  const verify=verifyIdentity??(async(token:string)=>{
@@ -182,6 +182,10 @@ export function registerRooms(app:FastifyInstance,draw:()=>Promise<Playable[]>,f
     if(revision>=(t.draftRevisions.get(player.id)??-1)){t.drafts.set(player.id,mark);t.draftRevisions.set(player.id,revision)}
    }else t.marks.set(player.id,mark);
    if(t.marks.size===r.players.size)advance(r,now);
+  }else if(action==='away'){
+   // Anti-triche : le joueur a quitté l'écran (autre onglet, autre appli, Google Lens…) avant d'avoir répondu.
+   if(!player||r.phase!=='playing'||b.index!==r.index)fail('Question fermée.');
+   const t=r.turns[r.index];if(!t.marks.has(player.id))t.away.add(player.id);
   }else if(action==='verdict'){
    if(r.phase!=='review'||b.index!==r.reviewIndex||typeof b.player!=='string'||typeof b.correct!=='boolean')fail('Correction invalide.');
    const m=r.turns[b.index]?.marks.get(b.player);if(!m)fail('Réponse absente.');if(r.turns[b.index].public.choices||r.turns[b.index].map||['angle','color','memory','reflex','math','worldCapital'].includes(r.turns[b.index].public.game)||(!m.value&&!m.cells))fail('Réponse évaluée automatiquement.');if(m.cells){if(typeof b.cell!=='number'||!m.cells[b.cell]?.word)fail('Case vide ou invalide.');m.cells[b.cell].correct=b.correct}else m.correct=b.correct;

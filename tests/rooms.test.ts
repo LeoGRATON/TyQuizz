@@ -423,3 +423,31 @@ test('les nouvelles banques ont des réponses et des images disponibles',()=>{
   }
  }
 });
+test('anti-triche : départ de l’écran signalé avant la réponse uniquement',async()=>{
+ const app=Fastify();
+ const pool:Playable[]=Array.from({length:20},(_,i)=>({id:'general-away-'+i,game:'general' as const,difficulty:1 as const,question:'Question '+i,answer:'Oui'}));
+ registerRooms(app,async()=>pool,'test-project',async token=>({uid:token,provider:'google.com'}));
+ await app.ready();
+ try{
+  const call=async(method:'GET'|'POST',path:string,uid:string,token?:string,body:object={})=>app.inject({method,url:'/api/'+path,headers:{'x-firebase-token':uid,...(token?{authorization:'Bearer '+token}:{})},payload:method==='POST'?body:undefined});
+  const host=(await call('POST','rooms','host')).json() as Ticket;
+  const guest=(await call('POST',`rooms/${host.code}/join`,'guest',undefined,{name:'Invité'})).json() as Ticket;
+  assert.equal((await call('POST',`rooms/${host.code}/away`,'guest',guest.token,{index:0})).statusCode,400,'pas de signalement hors question');
+  await call('POST',`rooms/${host.code}/ready`,'host',host.token,{ready:true});
+  await call('POST',`rooms/${host.code}/ready`,'guest',guest.token,{ready:true});
+  await call('POST',`rooms/${host.code}/start`,'host',host.token);
+  assert.equal((await call('POST',`rooms/${host.code}/away`,'guest',guest.token,{index:0})).statusCode,200);
+  await call('POST',`rooms/${host.code}/answer`,'host',host.token,{index:0,value:'Oui'});
+  await call('POST',`rooms/${host.code}/away`,'host',host.token,{index:0});
+  assert.equal((await call('POST',`rooms/${host.code}/away`,'guest',guest.token,{index:1})).statusCode,400,'seulement la question en cours');
+  for(let i=0;i<20;i++){
+   if(i>0)await call('POST',`rooms/${host.code}/answer`,'host',host.token,{index:i,value:'Oui'});
+   await call('POST',`rooms/${host.code}/answer`,'guest',guest.token,{index:i,value:'Oui'});
+  }
+  const review=(await call('GET',`rooms/${host.code}/state`,'host',host.token)).json() as Snapshot;
+  assert.equal(review.phase,'review');
+  assert.deepEqual(review.review?.away,[guest.id],'l’hôte a quitté après avoir répondu : non signalé');
+  await call('POST',`rooms/${host.code}/next`,'host',host.token);
+  assert.deepEqual(((await call('GET',`rooms/${host.code}/state`,'guest',guest.token)).json() as Snapshot).review?.away,[]);
+ }finally{await app.close()}
+});

@@ -701,3 +701,7 @@ main.site-page .topline{min-height:28px;margin-bottom:12px}
 .rule-detail .rule-score{border-top:2px dashed var(--ink)}
 @media(max-width:850px),(max-height:620px){.rules-page{gap:16px}.rules-book .rules-picker{grid-row:1}.rules-overview .rules-summary{grid-row:2;border:2.5px solid var(--ink)}}
 @media(max-height:500px){.rules-book .rule-detail,.rules-overview .rules-summary{grid-row:1}}
+/* Anti-triche : pas d’appui long (menu iOS « Rechercher », « Enregistrer »…), de sélection ni de glisser sur les images du jeu. */
+.game-shell img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+/* Anti-triche : joueur qui a quitté l’écran pendant la question, affiché à l’admin et à tous pendant la correction. */
+.away-label{display:inline-block;padding:4px 10px 2px;border:2.5px solid var(--ink);border-radius:8px;background:var(--orange-soft);color:var(--orange-deep)!important;font:italic 900 .85rem/1 var(--font-display)!important;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 var(--ink)}
